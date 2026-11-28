@@ -214,6 +214,77 @@ select:focus,.text-input:focus,textarea:focus{border-color:var(--teal);}
 }
 .btn-secondary{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);}
 a.btn-secondary{text-decoration:none;}
+/* ===== Visor de la etapa (visitante de Castilla) ===== */
+.vz{margin-bottom:14px;}
+.vz-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #e3e9f2;border-radius:14px;padding:8px 12px;margin-bottom:8px;}
+.vz-back{background:#eef2f8;border:0;border-radius:999px;padding:8px 14px;font-weight:700;color:#14305a;font-size:.9rem;cursor:pointer;}
+.vz-title{display:flex;flex-direction:column;line-height:1.2;}
+.vz-title b{font-size:1.15rem;color:#14305a;}
+.vz-title span{font-size:.82rem;color:var(--ink-soft);}
+.vz-count{margin-left:auto;background:#e6f4ea;color:#1e7a3a;font-weight:700;font-size:.85rem;border-radius:999px;padding:5px 12px;}
+.vz .mapa-vhs-detail{background:transparent;padding:0;margin-top:0;}
+.vz .mapa-vhs-detail > h4{display:none;}
+.vz .etapa5-header-sub{font-size:.9rem;color:var(--ink-soft);margin:0 0 6px;}
+.vz #etapa5-zoom{border-radius:14px;height:62dvh;min-height:300px;}
+@media (min-width:900px){.vz #etapa5-zoom{height:calc(100dvh - 190px);min-height:520px;max-height:900px;}}
+.vz .lote-hotspot{flex-direction:column;}
+.vz .lote-hotspot-area{display:none;font-weight:700;line-height:1.05;white-space:nowrap;font-size:calc(var(--nf,10px)*0.44);color:#12301f;text-shadow:0 0 2px #fff,0 0 3px #fff;pointer-events:none;}
+.vz .zoom-near .lote-hotspot-area{display:block;}
+.vz .lote-hotspot.active{background:#14305a !important;border:2px solid #fff;}
+.vz .lote-hotspot.active .lote-hotspot-num,.vz .lote-hotspot.active .lote-hotspot-area{color:#fff !important;text-shadow:none !important;}
+.vz-card{background:#fff;border:1px solid #e3e9f2;border-radius:18px;box-shadow:0 10px 28px -12px rgba(20,48,90,.4);padding:16px;margin:0 !important;}
+.vz-card-head{display:flex;align-items:center;justify-content:space-between;}
+.vz-card-x{background:#eef2f8;border:0;border-radius:50%;width:30px;height:30px;font-size:.9rem;color:#14305a;cursor:pointer;}
+.vz-id{font-size:1.5rem;font-weight:800;color:#14305a;margin-top:6px;line-height:1.15;}
+.vz-sub{font-size:.85rem;color:var(--ink-soft);margin-top:2px;}
+.vz-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;}
+.vz-facts div{background:#f3f6fb;border-radius:12px;padding:8px 10px;}
+.vz-facts span{display:block;font-size:.72rem;color:var(--ink-soft);}
+.vz-facts b{font-size:1rem;color:#14305a;}
+.vz-note{font-size:.85rem;color:var(--ink-soft);margin:0 0 12px;line-height:1.35;}
+a.vz-cta{display:block;text-align:center;background:#2e7d32;color:#fff;font-weight:800;border-radius:12px;padding:14px;text-decoration:none;font-size:1rem;}
+.vz-empty{background:#fff;border:1px dashed #cfd9e6;border-radius:18px;padding:18px;color:var(--ink-soft);}
+.vz-empty b{display:block;font-size:1.2rem;color:#14305a;margin-bottom:4px;}
+.vz-empty p{margin:0 0 10px;line-height:1.4;}
+.vz-leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin-bottom:10px;}
+.vz-empty small{display:block;font-size:.8rem;}
+@media (min-width:900px){
+  .vz{width:min(1800px,calc(100vw - 32px));margin-left:calc(50% - min(900px,50vw - 16px));}
+  .vz .mapa-vhs-detail{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:14px;align-items:start;}
+  .vz .mapa-vhs-detail > .vz-card,.vz .mapa-vhs-detail > .vz-empty{grid-column:2;grid-row:1 / span 12;position:sticky;top:12px;}
+  .vz .mapa-vhs-detail > *{grid-column:1;}
+  .vz .mapa-vhs-detail > .vz-card,.vz .mapa-vhs-detail > .vz-empty{grid-column:2;}
+  .vz .mapa-vhs-detail > button[data-action="etapa5-full-abrir"]{display:none;}
+}
+@media (max-width:899px){
+  .vz.vz-sel{padding-bottom:230px;}
+  .vz .vz-card{position:fixed;left:0;right:0;bottom:0;z-index:70;border-radius:20px 20px 0 0;border-bottom:0;max-height:48dvh;overflow:auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px -10px rgba(20,48,90,.45);}
+  .vz .vz-id{font-size:1.3rem;}
+  .vz .vz-note{display:none;}
+  .vz-count{display:none;}
+  .vz .vz-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
+  .vz .vz-chips .chip{flex:0 0 auto;}
+  .vz-top{padding:6px 10px;}
+  .vz .mapa-vhs-detail{display:flex;flex-direction:column;}
+  .vz #etapa5-zoom{order:1;height:340px;min-height:0;}
+  .vz .lote-hint-small{order:2;font-size:.82rem;margin:8px 0 4px;}
+  .vz .lote-legend{order:3;margin:0 0 6px;}
+  .vz .lote-filtros{order:4;}
+  .vz .etapa5-header-sub{order:0;font-size:.85rem;margin:0 0 6px;}
+  .vz .mapa-vhs-detail > button[data-action="etapa5-full-abrir"]{display:none;}
+  .vz .mapa-vhs-detail > .vz-empty{order:5;margin-top:10px;}
+  .vz .mapa-vhs-detail > .vz-card{order:6;}
+}
+/* Mapa general con panel acoplado (Sullana) */
+.mg-otras{font-size:.78rem;color:var(--ink-soft);margin:14px 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+.mg-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.mg-btn small{font-weight:600;opacity:.95;}
+.vz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:8px;}
+.vz-chips .chip{padding:6px 12px;font-size:.85rem;}
+@media (min-width:900px){
+  .mg.mg-dock{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start;}
+  .mg.mg-dock .mg-panel{position:sticky;top:16px;right:auto;bottom:auto;width:auto;box-shadow:0 6px 20px -10px rgba(20,48,90,.25);}
+}
 /* Visitante: mejor contraste en textos secundarios y en los numeros de lote */
 html[data-visita="1"]{--ink-faint:#5d6f80;--ink-soft:#44566a;}
 html[data-visita="1"] .lote-summary-grid span,html[data-visita="1"] .lote-summary-label{font-size:.78rem;}
@@ -1358,7 +1429,7 @@ html .lote-dot-sep{background:#f6d085;}
   .mg-et h3{font-size:1.5rem;}
   .mg .mapa-zoom-controls{bottom:auto;top:10px;}
   .mg .mapa-zoom-outer:not(.mapa-full){background:#cdbd9f !important;}
-  .mg .mapa-zoom-outer:not(.mapa-full)::before{content:'';position:absolute;inset:-24px;background:url(planos/castilla-general.jpg) center 55%/cover;filter:blur(16px) saturate(.9) brightness(.92);}
+  .mg .mapa-zoom-outer:not(.mapa-full)::before{content:'';position:absolute;inset:-24px;background:var(--mgbg,url(planos/castilla-general.jpg)) center 55%/cover;filter:blur(16px) saturate(.9) brightness(.92);}
   .mg .mapa-zoom-outer.mapa-full .mapa-zoom-controls{top:auto;bottom:10px;}
 }
 .sep-aviso{background:#fff;border:1px solid #e3e9f2;border-radius:14px;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);padding:12px 14px;margin:0 0 10px;font-size:.92rem;line-height:1.5;color:#1f2933;}
@@ -2608,6 +2679,21 @@ var VHS_WA_VISITA = { castilla: '51933570995', sullana: '51934042610', ejidos: '
 var TERRENO_REFERENCIAL = '62.5 m²';
 function areaProySpan(){ return '<span>'+TERRENO_REFERENCIAL+'</span>'; }
 function cargarAreaProy(){}
+var ETAPA_EN_VENTA = { castilla: '16', sullana: '5', ejidos: '4' };
+function vzProy(){ var pr = planoProy(); return esVisitante() && (pr === 'castilla' || pr === 'sullana' || pr === 'ejidos'); }
+// Lotes disponibles de la etapa en venta (se cuentan de los lotes reales)
+var dispEtapaCache = {};
+function dispEtapaTxt(proy){ var n = dispEtapaCache[proy]; return n ? n+(n === 1 ? ' lote disponible' : ' lotes disponibles') : ''; }
+function dispEtapaSpan(proy){ return '<span data-disp-etapa="'+proy+'">'+dispEtapaTxt(proy)+'</span>'; }
+function cargarDispEtapa(proy){
+  if (!ETAPA_EN_VENTA[proy] || dispEtapaCache[proy] !== undefined) return;
+  dispEtapaCache[proy] = null;
+  sb.rpc('ec_lotes_etapa2', { p_proyecto: proy, p_etapa: ETAPA_EN_VENTA[proy] }).then(function(res){
+    var n = 0; (res && res.data || []).forEach(function(r){ if (String(r.estado).toLowerCase() === 'disponible') n++; });
+    dispEtapaCache[proy] = n;
+    [].slice.call(document.querySelectorAll('[data-disp-etapa="'+proy+'"]')).forEach(function(el){ el.textContent = dispEtapaTxt(proy); });
+  }, function(){ dispEtapaCache[proy] = 0; });
+}
 function msgLoteWa(m, l, nomProy, etapa, area){
   var a = parseFloat(area);
   return 'Hola, estoy interesado en el lote Mz. '+m+', Lt. '+String(l).padStart(2,'0')+' de '+nomProy+' (Etapa '+etapa+(a > 0 ? ', '+a.toFixed(2)+' m²' : '')+').';
@@ -5246,7 +5332,7 @@ function renderMapaEtapa5Html(etapaN){
         var estTxt = estInfo(l.e).txt.toLowerCase();
         return '<div role="button" tabindex="0" aria-label="Manzana '+esc(l.m)+', lote '+esc(String(l.l))+', '+estTxt+'" class="lote-hotspot '+cls+mine+(isSel?' active':'')+(dim?' lote-hotspot-dim':'')+'" '+
           'style="top:'+l.t+'%;left:'+l.le+'%;width:'+l.w+'%;height:'+l.h+'%;'+(l.cp?'clip-path:'+l.cp+';':'')+'" '+
-          'data-action="interesado-lote" data-value="'+key+'">'+(mine?'<span class="lote-hotspot-mine-label">Tu casa</span>':'')+'<span class="lote-hotspot-num" aria-hidden="true">'+esc(String(l.l))+'</span></div>';
+          'data-action="interesado-lote" data-value="'+key+'">'+(mine?'<span class="lote-hotspot-mine-label">Tu casa</span>':'')+'<span class="lote-hotspot-num" aria-hidden="true">'+esc(String(l.l))+'</span>'+(vzProy() ? '<span class="lote-hotspot-area" aria-hidden="true">'+(parseFloat(l.a) > 0 ? Math.round(parseFloat(l.a)*10)/10+' m²' : '')+'</span>' : '')+'</div>';
       }).join('')+
       (etapaPlanoCfg().limpio ? limpioBordesSvg()+redondasSvg() : '')+
       ETAPA5_CALLES.map(function(c){
@@ -5269,6 +5355,14 @@ function renderMapaEtapa5Html(etapaN){
     ((isFull || (ui.etapa5Zoom && ui.etapa5Zoom.scale > 1.05)) ? etapaLeyendaOverlay() : '')+
   '</div>';
 
+  if (vzProy() && !ui.interesadoLoteSel && !ETAPA5_LOTES_PLANO.length){
+    html += '<div class="vz-empty"><b>Plano de la Etapa '+esc(ETAPA_ACTUAL)+'</b><p>Esta etapa está casi vendida. Para conocer la disponibilidad actual, habla con un asesor.</p>'+
+      '<a class="btn vz-cta" href="'+waVisita(planoProy(), 'Hola, quiero información sobre la Etapa '+ETAPA_ACTUAL+' de '+(PROY_NOMBRES[planoProy()] || 'Vive Hogar')+'.')+'" target="_blank" rel="noopener">Hablar con un asesor</a></div>';
+  } else if (vzProy() && !ui.interesadoLoteSel){
+    html += '<div class="vz-empty"><b>Elige tu casa</b><p>Toca un lote verde del plano para ver su manzana, su área y hablar con un asesor.</p>'+
+      '<div class="vz-leyenda"><span><i class="lote-dot lote-dot-ok"></i> Disponible</span><span><i class="lote-dot lote-dot-neutral"></i> No disponible</span><span><i class="lote-dot lote-dot-area"></i> Parque</span></div>'+
+      '<small>Acerca el plano para ver el número y el área de cada lote.</small></div>';
+  }
   if (ui.interesadoLoteSel){
     var selParts = ui.interesadoLoteSel.split('|');
     var lote = ETAPA5_LOTES_PLANO.filter(function(l){ return l.m === selParts[0] && String(l.l) === selParts[1]; })[0];
@@ -5301,6 +5395,23 @@ function renderMapaEtapa5Html(etapaN){
           '<p style="font-size:0.82rem;color:var(--ink-soft);margin-bottom:10px;">Mira tus cuotas, las fechas de pago y cómo pagar.</p>'+
           '<button type="button" class="btn btn-primary btn-block" data-action="nav" data-value="cuotas">Ver mis cuotas →</button>'+
         '</div>'+
+      '</div>';
+      lote = null;
+    }
+    if (lote && vzProy()){
+      var vMsg = msgLoteWa(lote.m, lote.l, PROY_NOMBRES[planoProy()], ETAPA_ACTUAL, lote.a);
+      html += '<div class="lote-detail-card vz-card">'+
+        '<div class="vz-card-head"><span class="cuota-chip cuota-chip-ok">Disponible</span>'+
+          '<button type="button" class="vz-card-x" data-action="interesado-lote" data-value="'+esc(lote.m+'|'+lote.l)+'" aria-label="Cerrar">✕</button></div>'+
+        '<div class="vz-id">Mz. '+esc(lote.m)+' · Lt. '+esc(String(lote.l).padStart(2,'0'))+'</div>'+
+        '<div class="vz-sub">Etapa '+esc(ETAPA_ACTUAL)+' · '+esc(PROY_NOMBRES[planoProy()] || '')+'</div>'+
+        '<div class="vz-facts">'+
+          '<div><span>Área de este lote</span><b>'+parseFloat(lote.a).toFixed(2)+' m²</b></div>'+
+          '<div><span>Vista</span><b>'+(lote.v ? esc(lote.v.charAt(0).toUpperCase()+lote.v.slice(1).toLowerCase()) : 'Interior')+'</b></div>'+
+          '<div><span>Vivienda</span><b>25 m²</b></div>'+
+        '</div>'+
+        '<p class="vz-note">Un asesor te cuenta los precios y las formas de pago.</p>'+
+        '<a class="btn vz-cta" href="'+waVisita(planoProy(), vMsg)+'" target="_blank" rel="noopener">Hablar con un asesor</a>'+
       '</div>';
       lote = null;
     }
@@ -5609,6 +5720,33 @@ function comoLlegarHtml(slug){
     '<a class="btn btn-secondary btn-block" style="margin-top:8px;" href="'+(SV_FIJO[slug] || 'https://www.google.com/maps/@'+pr.lat+','+pr.lng+',3a,75y,90h,90t/data=!3m4!1e1!3m2!1s0!2e0')+'" target="_blank" rel="noopener">Explorar con Street View</a>'+
   '</div>';
 }
+// Visor de la etapa (visitante de Castilla): barra superior, plano de lotes a todo el ancho y panel del lote a la derecha (hoja inferior en movil)
+function renderVisorEtapaVisita(etapaN){
+  var cuerpo = renderMapaEtapa5Html(etapaN);
+  var listo = etapa5LotesEstado === 'listo';
+  var nDisp = (listo && ETAPA5_LOTES_PLANO.length) ? ETAPA5_LOTES_PLANO.filter(function(l){ return l.e === 'DISPONIBLE'; }).length : null;
+  var chips = ui.interesadoProyecto === 'sullana' ? ['1','2','3','4','5'] : (ui.interesadoProyecto === 'ejidos' ? ['1','2','3','4'] : []);
+  return '<div class="vz'+(ui.interesadoLoteSel ? ' vz-sel' : '')+'" id="mapa-proyecto-panel"><div id="qm-lotes">'+
+    '<div class="vz-top">'+
+      '<button type="button" class="vz-back" data-action="interesado-etapa" data-value="'+esc(etapaN)+'">← Mapa general</button>'+
+      '<div class="vz-title"><b>Etapa '+esc(etapaN)+'</b><span>'+esc(PROY_NOMBRES[ui.interesadoProyecto] || '')+'</span></div>'+
+      (chips.length ? '<div class="vz-chips">'+chips.map(function(n){ return '<button type="button" class="chip'+(String(etapaN) === n ? ' active' : '')+'" data-action="interesado-etapa" data-value="'+n+'"'+(String(etapaN) === n ? ' aria-current="true"' : '')+'>Etapa '+n+'</button>'; }).join('')+'</div>' : '')+
+      (nDisp !== null ? '<span class="vz-count">'+nDisp+(nDisp === 1 ? ' lote disponible' : ' lotes disponibles')+'</span>' : '')+
+    '</div>'+
+    '<div class="vz-body">'+cuerpo+'</div>'+
+  '</div></div>';
+}
+// Mapa general con panel acoplado (Sullana y Ejidos): mapa grande, panel con la etapa en venta y las demas etapas
+function renderMapaGeneralDock(proy, etapaVenta, otras, bg){
+  cargarDispEtapa(proy);
+  return '<div class="mg mg-dock" id="mapa-proyecto-panel" style="--mgbg:url('+bg+')"><div class="mg-map">'+renderMapaGeneralVisor()+'</div>'+
+    '<aside class="mg-panel"><img class="mg-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
+      '<div class="mg-et"><h3>Elige una etapa</h3></div>'+
+      '<p>Toca una etapa en el mapa para ver su plano de lotes.</p>'+
+      '<button type="button" class="qm-btn qm-e mg-btn" data-action="interesado-etapa" data-value="'+etapaVenta+'"><span>Ver Etapa '+etapaVenta+'<br><small>'+dispEtapaSpan(proy)+'</small></span><span>→</span></button>'+
+      '<div class="mg-otras">Otras etapas</div><div class="mg-chips">'+otras.map(function(n){ return '<button type="button" class="chip" data-action="interesado-etapa" data-value="'+n+'">Etapa '+n+'</button>'; }).join('')+'</div>'+
+    '</aside></div><div id="qm-lotes"></div>';
+}
 function renderInteresadoMapa(){
   var proy = ui.interesadoProyecto;
   var esAsesor = modoAsesor();
@@ -5620,7 +5758,10 @@ function renderInteresadoMapa(){
     html += renderAsesorPanelHtml();
   } else {
   if (!esVisitante()) html += '<button type="button" class="back-btn" data-action="interesado-cambiar-proyecto">← Ver otros proyectos</button>';
-  if (esVisitante()){
+  var enVisor = esVisitante() && (proy === 'castilla' || proy === 'sullana' || proy === 'ejidos') && !!ui.interesadoEtapaSel && etapaTienePlano(ui.interesadoEtapaSel);
+  if (esVisitante() && enVisor){
+    html += '';
+  } else if (esVisitante()){
     html += '<button type="button" class="back-btn" data-action="interesado-volver-bienvenida">← '+esc(nombreProy)+'</button>'+
       '<div class="lp-maphead"><h2>Mapa general del proyecto</h2><p>Conoce la distribución de etapas y revisa la etapa disponible.</p></div>';
   } else {
@@ -5640,9 +5781,15 @@ function renderInteresadoMapa(){
 
   }
 
-  if (proy === 'sullana' && !esAsesor) html += renderBarraConfianza();
+  if (proy === 'sullana' && !esAsesor && !enVisor) html += renderBarraConfianza();
 
-  if (proy === 'sullana'){
+  if (proy === 'sullana' && esVisitante()){
+    if (enVisor){
+      html += renderVisorEtapaVisita(String(ui.interesadoEtapaSel));
+    } else {
+      html += renderMapaGeneralDock('sullana', '5', ['1','2','3','4'], 'planos/sullana-general.jpg');
+    }
+  } else if (proy === 'sullana'){
     var dosCol = !!(ui.interesadoEtapaSel && etapaTienePlano(ui.interesadoEtapaSel));   // en pantalla ancha: plano general a la izquierda y de la etapa a la derecha
     html += '<div class="panel panel-flat'+(dosCol ? ' mapa-wide' : (!ui.interesadoEtapaSel ? ' mapa-wide mapa-solo' : ''))+'" id="mapa-proyecto-panel"><h4>Mapa del proyecto</h4>'+
       '<div class="map-hint-banner">👆 Selecciona una etapa para explorar los lotes disponibles</div>'+
@@ -5673,7 +5820,9 @@ function renderInteresadoMapa(){
 
   } else if (proy === 'castilla'){
     var dosColC = !!(ui.interesadoEtapaSel && etapaTienePlano(ui.interesadoEtapaSel));
-    if (esVisitante()){
+    if (esVisitante() && dosColC){
+      html += renderVisorEtapaVisita(String(ui.interesadoEtapaSel));
+    } else if (esVisitante()){
       html += '<div class="mg" id="mapa-proyecto-panel"><div class="mg-map">'+renderMapaGeneralVisor()+'</div>'+
         '<aside class="mg-panel"><img class="mg-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
           '<div class="mg-et"><h3>Etapa 16</h3><span class="mg-tag">A la venta</span></div>'+
@@ -5704,6 +5853,9 @@ function renderInteresadoMapa(){
       '</div><div class="mapa-col-etapa">'+
       (dosColL ? renderMapaEtapa5Html(String(ui.interesadoEtapaSel)) : '')+
     '</div></div></div>';
+  } else if (proy === 'ejidos' && esVisitante()){
+    if (enVisor) html += renderVisorEtapaVisita(String(ui.interesadoEtapaSel));
+    else html += renderMapaGeneralDock('ejidos', '4', ['1','2','3'], 'planos/ejidos-general.jpg');
   } else if (proy === 'ejidos'){
     var dosColE = !!(ui.interesadoEtapaSel && etapaTienePlano(ui.interesadoEtapaSel));
     html += '<div class="panel panel-flat'+(dosColE ? ' mapa-wide' : ' mapa-wide mapa-solo')+'" id="mapa-proyecto-panel"><h4>Mapa del proyecto</h4>'+
@@ -5766,7 +5918,7 @@ function renderInteresadoMapa(){
   if (!esAsesor) html += comoLlegarHtml(proy);
   html += '</div>';
   if (esVisitante() && !ui.interesadoLoteSel) html += '<a class="wa-fab" href="'+asesorHref+'" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a '+esc(nombreProy)+'"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.200-.5-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.400s1.100 2.800 1.200 3c.1.2 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-2.900-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg></a>';
-  if (!esAsesor && ui.interesadoLoteSel) html += '<a class="asesor-bar" href="'+asesorHref+'" target="_blank" rel="noopener">Hablar con un asesor'+(ui.interesadoLoteSel ? ' · Mz. '+esc(String(ui.interesadoLoteSel).split('|')[0])+' Lt. '+esc(String(String(ui.interesadoLoteSel).split('|')[1]).padStart(2,'0')) : '')+'</a>';
+  if (!esAsesor && ui.interesadoLoteSel && !(esVisitante() && (proy === 'castilla' || proy === 'sullana' || proy === 'ejidos'))) html += '<a class="asesor-bar" href="'+asesorHref+'" target="_blank" rel="noopener">Hablar con un asesor'+(ui.interesadoLoteSel ? ' · Mz. '+esc(String(ui.interesadoLoteSel).split('|')[0])+' Lt. '+esc(String(String(ui.interesadoLoteSel).split('|')[1]).padStart(2,'0')) : '')+'</a>';
   return html;
 }
 
@@ -6489,7 +6641,7 @@ document.addEventListener('click', async function(ev){
     ui.interesadoManzanaSel = null;
     ui.interesadoLoteSel = null;
     render();
-    if (esVisitante() && etapaVal && ui.interesadoProyecto === 'castilla') setTimeout(function(){ var d = document.getElementById('qm-lotes'); if (d) d.scrollIntoView({block:'start', behavior:'smooth'}); }, 120);
+    if (esVisitante() && etapaVal && (ui.interesadoProyecto === 'castilla' || ui.interesadoProyecto === 'sullana' || ui.interesadoProyecto === 'ejidos')) setTimeout(function(){ var d = document.getElementById('qm-lotes'); if (d) d.scrollIntoView({block:'start', behavior:'smooth'}); }, 120);
   } else if (action === 'interesado-manzana'){
     var mzVal = t.getAttribute('data-value');
     ui.interesadoManzanaSel = (ui.interesadoManzanaSel === mzVal) ? null : mzVal;
@@ -7807,7 +7959,13 @@ function computeEtapa5FitZoom(outer){
   if (nfs.length) inner.style.setProperty('--nf', nfs[Math.floor(nfs.length*0.1)].toFixed(2)+'px');
   var ch;
   if (isFull) ch = outer.clientHeight;
-  else {
+  else if (outer.closest('.vz')){
+    var anchoVz = window.matchMedia('(min-width:900px)').matches;
+    var fitVz = (bbox.height/100)*ih*(cw/((bbox.width/100)*iw*1.04));
+    ch = anchoVz ? Math.round(Math.max(520, Math.min(window.innerHeight - 190, 900))) : 340;
+    outer.style.minHeight = '0';
+    outer.style.height = ch+'px';
+  } else {
     // Alto del visor = alto del plano completo ajustado al ancho (sin espacios vacíos), entre 300px y 78% de la pantalla
     var fitH = (bbox.height/100)*ih*(cw/((bbox.width/100)*iw*1.04));
     ch = Math.round(Math.max(200, Math.min(fitH + 12, window.innerHeight*0.78)));
@@ -7851,6 +8009,7 @@ function applyEtapa5Zoom(){
   if (outer){
     outer.classList.toggle('zoom-far', z.scale * inner.offsetWidth < 480);
     outer.classList.toggle('zoom-close', z.scale * inner.offsetWidth >= 900);
+    outer.classList.toggle('zoom-near', z.scale * inner.offsetWidth >= 2400);
   }
 }
 
@@ -8085,7 +8244,7 @@ function genClamp(z, cw, ch){
   var iw = inner ? inner.offsetWidth : cw, ih = inner ? inner.offsetHeight : ch;
   var contentW = iw*z.scale, contentH = ih*z.scale;
   var corr = 0;   // mapa del visitante en pantalla ancha: el plano se corre a la izquierda para dejar sitio a la tarjeta flotante
-  if (contentW <= cw && inner && inner.closest('.mg') && window.matchMedia('(min-width:900px)').matches) corr = -Math.max(0, Math.min((cw - contentW)/2 - 8, cw*0.1));
+  if (contentW <= cw && inner && inner.closest('.mg') && !inner.closest('.mg-dock') && window.matchMedia('(min-width:900px)').matches) corr = -Math.max(0, Math.min((cw - contentW)/2 - 8, cw*0.1));
   var x = contentW <= cw ? (cw - contentW)/2 + corr : Math.min(0, Math.max(cw - contentW, z.x));
   var y = contentH <= ch ? (ch - contentH)/2 : Math.min(0, Math.max(ch - contentH, z.y));
   return {scale:z.scale, x:x, y:y};
@@ -8113,9 +8272,10 @@ function genFit(outer){
     var contain = Math.min(cwm/iwm, chm/ihm);                      // plano completo (limite al alejar)
     ui.genFitScale = contain;
     // Encuadre inicial: todas las etapas (y 16) a la vista; en escritorio el plano queda a la izquierda y la tarjeta flota en el espacio libre de la derecha
-    var sIni = ancho ? Math.min(cwm/iwm, chm/(0.82*ihm)) : cwm/iwm;
+    var esCast = ui.interesadoProyecto === 'castilla';
+    var sIni = esCast ? (ancho ? Math.min(cwm/iwm, chm/(0.82*ihm)) : cwm/iwm) : contain;
     sIni = Math.max(contain, sIni);
-    var yc = ancho ? 0.435 : 0.46;
+    var yc = esCast ? (ancho ? 0.435 : 0.46) : 0.5;
     return genClamp({scale:sIni, x:0, y:chm/2 - yc*ihm*sIni}, cwm, chm);
   }
   if (!isFull){
@@ -8779,7 +8939,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261128-130136';
+var APP_BUILD = '20261128-133144';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
