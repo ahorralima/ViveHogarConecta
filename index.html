@@ -7932,6 +7932,8 @@ function initEtapa5ZoomDrag(){
 
 var etapa5LastW = window.innerWidth;
 window.addEventListener('resize', function(){
+  var og = document.getElementById('gen-zoom');
+  if (og && og.closest('.mg') && !og.classList.contains('mapa-full') && ui.genResizeW !== window.innerWidth){ ui.genResizeW = window.innerWidth; ui.genZoom = genFit(og); genApply(); }
   if (window.innerWidth === etapa5LastW) return;
   etapa5LastW = window.innerWidth;
   var o = document.getElementById('etapa5-zoom');
@@ -8071,8 +8073,6 @@ function genApply(){
   if (!inner) return;
   var z = ui.genZoom || {scale:1,x:0,y:0};
   inner.style.transform = 'translate('+z.x+'px,'+z.y+'px) scale('+z.scale+')';
-  var og = document.getElementById('gen-zoom');
-  if (og && og.closest('.mg') && !og.classList.contains('mapa-full') && ui.genResizeW !== window.innerWidth){ ui.genResizeW = window.innerWidth; ui.genZoom = genFit(og); genApply(); }
   inner.style.setProperty('--zs', String(1/z.scale));
 }
 function genFit(outer){
@@ -8080,6 +8080,22 @@ function genFit(outer){
   if (!outer || !inner) return {scale:1,x:0,y:0};
   var isFull = outer.classList.contains('mapa-full');
   inner.style.transform = 'none';
+  var enMg = !isFull && !!outer.closest('.mg');   // mapa general del visitante de Castilla: encuadre propio (ancho completo)
+  if (enMg){
+    var ancho = window.matchMedia('(min-width:900px)').matches;
+    outer.style.width = ''; outer.style.margin = ''; outer.style.minHeight = '0';
+    var iwm = inner.offsetWidth, ihm = inner.offsetHeight;
+    var altoMax = ancho ? Math.max(460, Math.min(window.innerHeight - 150, 900)) : Math.max(360, Math.min(Math.round(window.innerHeight*0.62), ihm*outer.clientWidth/iwm));
+    outer.style.height = altoMax+'px';
+    var cwm = outer.clientWidth, chm = outer.clientHeight;
+    var contain = Math.min(cwm/iwm, chm/ihm);                      // plano completo (limite al alejar)
+    ui.genFitScale = contain;
+    // Encuadre inicial: todas las etapas (y 16) a la vista; en escritorio el plano queda a la izquierda y la tarjeta flota en el espacio libre de la derecha
+    var sIni = ancho ? Math.min(cwm/iwm, chm/(0.82*ihm)) : cwm/iwm;
+    sIni = Math.max(contain, sIni);
+    var yc = ancho ? 0.435 : 0.46;
+    return genClamp({scale:sIni, x:0, y:chm/2 - yc*ihm*sIni}, cwm, chm);
+  }
   if (!isFull){
     // La caja toma la forma del plano (sin franjas grises); en pantallas anchas se angosta y se centra
     outer.style.width = ''; outer.style.margin = ''; outer.style.height = 'auto'; outer.style.minHeight = '0';
@@ -8217,22 +8233,6 @@ function pdfPlanoCanvas(mz, loteNum){
       });
       if (!elegido) return cv;
       var pts = poly(elegido), mx = 0, my = 0;
-  var enMg = !isFull && !!outer.closest('.mg');   // mapa general del visitante de Castilla: encuadre propio (ancho completo)
-  if (enMg){
-    var ancho = window.matchMedia('(min-width:900px)').matches;
-    outer.style.width = ''; outer.style.margin = ''; outer.style.minHeight = '0';
-    var iwm = inner.offsetWidth, ihm = inner.offsetHeight;
-    var altoMax = ancho ? Math.max(460, Math.min(window.innerHeight - 150, 900)) : Math.max(360, Math.min(Math.round(window.innerHeight*0.62), ihm*outer.clientWidth/iwm));
-    outer.style.height = altoMax+'px';
-    var cwm = outer.clientWidth, chm = outer.clientHeight;
-    var contain = Math.min(cwm/iwm, chm/ihm);                      // plano completo (limite al alejar)
-    ui.genFitScale = contain;
-    // Encuadre inicial: todas las etapas (y 16) a la vista; en escritorio el plano queda a la izquierda y la tarjeta flota en el espacio libre de la derecha
-    var sIni = ancho ? Math.min(cwm/iwm, chm/(0.82*ihm)) : cwm/iwm;
-    sIni = Math.max(contain, sIni);
-    var yc = ancho ? 0.435 : 0.46;
-    return genClamp({scale:sIni, x:0, y:chm/2 - yc*ihm*sIni}, cwm, chm);
-  }
       pts.forEach(function(q){ mx += q[0]; my += q[1]; }); mx /= pts.length; my /= pts.length;
       var R = W*0.028;
       cx.beginPath(); cx.arc(mx, my, R, 0, Math.PI*2); cx.fillStyle = 'rgba(248,177,50,0.28)'; cx.fill();
@@ -8757,7 +8757,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261128-120736';
+var APP_BUILD = '20261128-121946';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
