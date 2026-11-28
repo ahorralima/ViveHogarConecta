@@ -213,6 +213,14 @@ select:focus,.text-input:focus,textarea:focus{border-color:var(--teal);}
   .btn-secondary:hover,.btn-ghost:hover{background:var(--surface-2);}
 }
 .btn-secondary{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);}
+a.btn-secondary{text-decoration:none;}
+/* Visitante: mejor contraste en textos secundarios y en los numeros de lote */
+html[data-visita="1"]{--ink-faint:#5d6f80;--ink-soft:#44566a;}
+html[data-visita="1"] .lote-summary-grid span,html[data-visita="1"] .lote-summary-label{font-size:.78rem;}
+html[data-visita="1"] .mapa-real .lote-hotspot.lote-ok .lote-hotspot-num,html[data-visita="1"] .lote-hotspot.lote-ok .lote-hotspot-num{color:#0b3a20;font-weight:800;text-shadow:0 0 2px #fff,0 0 3px #fff;}
+html[data-visita="1"] .mapa-real .lote-hotspot.lote-neutral .lote-hotspot-num,html[data-visita="1"] .lote-hotspot.lote-neutral .lote-hotspot-num{color:#3a424a;text-shadow:0 0 2px #fff;}
+html[data-visita="1"] .lote-hotspot.lote-warn .lote-hotspot-num{color:#3a2400;text-shadow:0 0 2px #fff;}
+html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
 .btn-danger{background:transparent;color:var(--danger);border:1px solid var(--danger);}
 .btn-link-danger{background:none;border:none;color:var(--ink-faint);font-size:0.8rem;text-decoration:underline;padding:4px;}
 .btn-link-inline{background:none;border:none;color:var(--paprika);font-size:0.85rem;text-decoration:underline;padding:0;font-weight:600;}
@@ -1293,11 +1301,14 @@ select:focus,.text-input:focus,textarea:focus{border-color:var(--teal);}
 .lp-desc{color:#5b6b82;font-size:1rem;line-height:1.4;margin:4px auto 0;max-width:520px;}
 .lp-foto{border-radius:20px;overflow:hidden;box-shadow:0 8px 24px -10px rgba(20,48,90,.3);margin-bottom:14px;}
 .lp-foto img{width:100%;display:block;aspect-ratio:998/356;object-fit:cover;}
+.lp-foto{position:relative;}
+.lp-foto-nota{position:absolute;left:10px;bottom:8px;background:rgba(15,30,50,.62);color:#fff;font-size:.72rem;padding:3px 9px;border-radius:999px;line-height:1.3;}
 .lp-stats{display:grid;grid-template-columns:repeat(3,1fr);background:#eef5ee;border-radius:18px;padding:12px 6px;margin-bottom:14px;}
 .lp-stats div{display:flex;align-items:center;gap:8px;justify-content:center;color:#2e7d32;padding:0 6px;border-left:1px solid #d5e4d5;}
 .lp-stats div:first-child{border-left:0;}
 .lp-stats span{display:flex;flex-direction:column;font-size:.78rem;color:#4b5d4b;line-height:1.15;}
 .lp-stats b{font-size:1.15rem;color:#2e7d32;}
+.lp-stats b span{white-space:nowrap;font-size:.98rem;}
 .lp-casa{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;background:#fff;border:1px solid #e3e9f2;border-radius:20px;padding:12px;margin-bottom:14px;}
 .lp-casa img{width:100%;max-height:340px;object-fit:contain;border-radius:12px;display:block;}
 .lp-casa h3{margin:0 0 8px;font-size:1.25rem;color:#14305a;}
@@ -2593,6 +2604,31 @@ function betaVisitante(){
 }
 function esVisitante(){ return betaVisitante() && appGate === 'interesado' && !modoAsesor() && !ui.miCasaKey; }
 var VHS_WA_VISITA = { castilla: '51933570995', sullana: '51934042610', ejidos: '51965302079' };
+// Superficie de terreno por proyecto: sale de los lotes reales (area minima de los lotes disponibles de la etapa en venta). No se escribe a mano.
+var ETAPA_EN_VENTA = { castilla: '16', sullana: '5', ejidos: '4' };
+var areaProyCache = {};
+function areaProyTxt(proy){
+  var a = areaProyCache[proy];
+  return a ? 'Desde '+String(a).replace(/\.0+$/,'')+' m²' : 'Según el lote';
+}
+function areaProySpan(proy, minus){ var t = areaProyTxt(proy); return '<span data-area-proy="'+proy+'"'+(minus ? ' data-minus="1"' : '')+'>'+(minus ? t.toLowerCase() : t)+'</span>'; }
+function cargarAreaProy(proy){
+  if (!ETAPA_EN_VENTA[proy] || areaProyCache[proy] === 0 || areaProyCache[proy]) return;
+  areaProyCache[proy] = 0;
+  sb.rpc('ec_lotes_etapa2', { p_proyecto: proy, p_etapa: ETAPA_EN_VENTA[proy] }).then(function(res){
+    var min = null;
+    (res && res.data || []).forEach(function(r){
+      var a = parseFloat(r.area);
+      if (String(r.estado).toLowerCase() === 'disponible' && a > 0 && (min === null || a < min)) min = a;
+    });
+    areaProyCache[proy] = min ? Math.round(min*100)/100 : null;
+    [].slice.call(document.querySelectorAll('[data-area-proy="'+proy+'"]')).forEach(function(el){ var t = areaProyTxt(proy); el.textContent = el.getAttribute('data-minus') ? t.toLowerCase() : t; });
+  }, function(){ areaProyCache[proy] = null; });
+}
+function msgLoteWa(m, l, nomProy, etapa, area){
+  var a = parseFloat(area);
+  return 'Hola, estoy interesado en el lote Mz. '+m+', Lt. '+String(l).padStart(2,'0')+' de '+nomProy+' (Etapa '+etapa+(a > 0 ? ', '+a.toFixed(2)+' m²' : '')+').';
+}
 function waVisita(proy, texto){ return 'https://wa.me/'+(VHS_WA_VISITA[proy] || VHS_WHATSAPP)+'?text='+encodeURIComponent(texto); }
 // Flujo "sin DNI / voucher después" (Sullana y Ejidos): se separa con nombre y apellido; el voucher se sube dentro de las 5 horas
 function sepSinDni(){ var sl = modoAsesor() ? planoProy() : miProySlug(); return sl === 'sullana' || sl === 'ejidos'; }
@@ -4798,7 +4834,7 @@ function cuotasMax(){ return VHS_CUOTAS_MAX.sullana; }   // el plano de lotes po
 // contra lo que ya existe en la app (ver análisis de la conversación).
 // Nada de fechas, plazos ni requisitos inventados.
 var VHS_FAQ_SULLANA = [
-  {q:'¿Qué estoy comprando exactamente?', a:'Cada lote incluye una vivienda de 25 m² sobre 62.5 m² de terreno, con luz, agua y desagüe instalados, y título de propiedad a tu nombre.'},
+  {q:'¿Qué estoy comprando exactamente?', a:'Cada lote incluye una vivienda de 25 m² sobre el terreno cuya superficie figura en la ficha de ese lote (varía según el lote), con luz, agua y desagüe instalados, y título de propiedad a tu nombre.'},
   {q:'¿Cuánto necesito para empezar?', a:'Necesitas cubrir la inicial del lote que elijas — el Bono Familiar Habitacional ('+fmtMoney(VHS_BFH_SULLANA)+') se descuenta directo del precio. El monto exacto varía según el lote; lo ves apenas lo seleccionas en el mapa.'},
   {q:'¿Cómo funcionan las cuotas?', a:'Son cuotas fijas que no varían con las tasas de interés del mercado. Puedes simular tu cuota mensual directamente en la ficha de cada lote, eligiendo el número de meses.'},
   {q:'¿Las imágenes del proyecto son reales o renders?', a:'Usamos ambas, siempre etiquetadas: 📷 "Foto real" para lo que ya existe hoy (sala de ventas, maqueta), y 🎨 "Así se proyecta" para los renders 3D de cómo se verá el proyecto terminado.'},
@@ -4884,16 +4920,17 @@ function renderProyectoLanding(){
   var proy = ui.interesadoProyecto, inf = QM_PROY_INFO[proy] || QM_PROY_INFO.castilla;
   var nom = (PROY_NOMBRES[proy] || '').replace('Vive Hogar ','');
   var ic = 'width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  cargarAreaProy(proy);
   var html = '<div class="qm lp">';
   html += '<div class="lp-top"><button type="button" class="back-btn" data-action="interesado-cambiar-proyecto">← Ver otros proyectos</button></div>';
   html += '<div class="lp-head"><img class="qm-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
     '<h1>Vive Hogar <span class="lp-'+inf.cls+'">'+esc(nom)+'</span></h1>'+
     '<div class="qm-loc" style="justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#d32f2f"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'+esc(inf.loc)+'</div>'+
     '<p class="lp-desc">'+esc(inf.txt)+'</p></div>';
-  html += '<div class="lp-foto"><img src="casas/hero-calle2.jpg?v=1" alt="Casas Vive Hogar" /></div>';
+  html += '<div class="lp-foto"><img src="casas/hero-calle2.jpg?v=1" alt="Casas Vive Hogar" /><small class="lp-foto-nota">Imagen referencial de la casa Vive Hogar</small></div>';
   html += '<div class="lp-stats">'+
     '<div><svg '+ic+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>25 m²</b>de vivienda</span></div>'+
-    '<div><svg '+ic+'><path d="M4 8l16-2v12L4 17z"/></svg><span><b>62.5 m²</b>de terreno (referencial)</span></div>'+
+    '<div><svg '+ic+'><path d="M4 8l16-2v12L4 17z"/></svg><span><b>'+areaProySpan(proy)+'</b>de terreno</span></div>'+
     '<div><svg '+ic+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span><b>Con título</b>de propiedad</span></div>'+
   '</div>';
   var chk = '<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2e7d32"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -5081,7 +5118,7 @@ function renderMapaEtapa5Html(etapaN){
       '<span><i class="lote-dot lote-dot-area"></i> Parque</span></div>';
   } else {
   html += '<div class="etapa5-header-sub">'+(etapa5Disponibles === 0 ? 'Por ahora no hay lotes disponibles en esta etapa (los demás están vendidos o separados)' : 'Elige tu casa · '+etapa5Disponibles+(etapa5Disponibles === 1 ? ' lote disponible' : ' lotes disponibles'))+'</div>';
-  html += '<p class="lote-hint-small">'+(modoAsesor() ? '👆 Muestra el plano al cliente: toca una casa <strong>'+'verde'+'</strong> (disponible) para ver su precio y separarla' : '👆 Toca un lote para ver sus características')+'</p>';
+  html += '<p class="lote-hint-small">'+(modoAsesor() ? '👆 Muestra el plano al cliente: toca una casa <strong>'+'verde'+'</strong> (disponible) para ver su precio y separarla' : 'Toca un lote para ver sus características. Acerca el mapa para ver los números de lote.')+'</p>';
   var nSep = ETAPA5_LOTES_PLANO.filter(function(l){ return l.e === 'SEPARADO' || l.e === 'BLOQUEADO'; }).length;
   var nVen = ETAPA5_LOTES_PLANO.filter(function(l){ return l.e === 'VENDIDO'; }).length;
   if (!esVisitante()){
@@ -5285,18 +5322,18 @@ function renderMapaEtapa5Html(etapaN){
       lote = null;
     }
     if (lote && esVisitante()){
-      var vMsg = 'Hola, estoy interesado en el lote Mz. '+lote.m+', Lt. '+String(lote.l).padStart(2,'0')+' de '+PROY_NOMBRES[planoProy()]+' (Etapa '+ETAPA_ACTUAL+').';
+      var vMsg = msgLoteWa(lote.m, lote.l, PROY_NOMBRES[planoProy()], ETAPA_ACTUAL, lote.a);
       html += '<div class="lote-detail-card" style="margin-top:12px;">'+
         '<div class="lote-summary-strip">'+
           '<div class="lote-summary-label">Tu casa elegida</div>'+
           '<div class="lote-summary-top"><span class="cuota-chip cuota-chip-ok">Disponible</span>'+
           '<span class="lote-summary-id">Mz. '+esc(lote.m)+' · Lt. '+esc(String(lote.l).padStart(2,'0'))+'</span></div>'+
           '<div class="lote-summary-sub">Etapa '+esc(ETAPA_ACTUAL)+' · Vista '+(lote.v ? 'a '+esc(lote.v.toLowerCase()) : 'interior')+'</div>'+
-          '<div class="lote-summary-grid"><div><span>Área del terreno</span><strong>'+parseFloat(lote.a).toFixed(2)+' m²</strong></div></div>'+
+          '<div class="lote-summary-grid"><div><span>Área de este lote</span><strong>'+parseFloat(lote.a).toFixed(2)+' m²</strong></div></div>'+
         '</div>'+
         '<div style="padding:12px 16px 16px;">'+
           '<p style="font-size:0.82rem;color:var(--ink-soft);margin-bottom:10px;">¿Te gustó esta casa? Un asesor te cuenta los precios y las formas de pago.</p>'+
-          '<a class="btn btn-primary btn-block" href="'+waVisita(planoProy(), vMsg)+'" target="_blank" rel="noopener">💬 Hablar con un asesor</a>'+
+          '<a class="btn btn-secondary btn-block" href="'+waVisita(planoProy(), vMsg)+'" target="_blank" rel="noopener">Escribir a un asesor sobre este lote</a>'+
         '</div></div>';
       lote = null;
     }
@@ -5560,13 +5597,13 @@ function renderLoteSheetEtapa5(){
       '<p class="ls-note">'+(ui.miCasaKey ? 'Solo puedes ver el detalle de tu casa.' : 'Esta casa ya no está disponible.')+'</p>'+
     '</div>';
   }
-  var msg = 'Hola, estoy interesado en el lote Mz. '+lote.m+', Lt. '+String(lote.l).padStart(2,'0')+' de '+PROY_NOMBRES[planoProy()]+' (Etapa '+ETAPA_ACTUAL+').';
+  var msg = msgLoteWa(lote.m, lote.l, PROY_NOMBRES[planoProy()], ETAPA_ACTUAL, lote.a);
   return '<div class="lote-sheet">'+
     '<div class="ls-head"><span class="cuota-chip cuota-chip-'+est.c+'">'+est.t+'</span>'+
       '<strong class="ls-id">Mz '+esc(lote.m)+' · Lt '+esc(String(lote.l).padStart(2,'0'))+'</strong>'+close+'</div>'+
     '<div class="ls-row"><div class="ls-meta">'+parseFloat(lote.a).toFixed(2)+' m²'+(lote.v ? ' · Vista '+esc(lote.v.toLowerCase()) : '')+'</div>'+
       ((disp && !esVisitante()) ? '<div class="ls-price">'+precioHtml(lote)+'</div>' : '')+'</div>'+
-    (modoAsesor() ? '' : '<a class="btn btn-block ls-wa" href="'+waVisita(planoProy(), msg)+'" target="_blank" rel="noopener">💬 Hablar con un asesor</a>')+
+    (modoAsesor() ? '' : '<a class="btn btn-block ls-wa" href="'+waVisita(planoProy(), msg)+'" target="_blank" rel="noopener">Hablar con un asesor</a>')+
     ((disp || modoAsesor()) ? '<button type="button" class="ls-link" data-action="etapa5-full-cerrar" data-value="ficha">'+(modoAsesor() ? (disp ? 'Ver detalle, simular cuotas y separar' : 'Ver detalle') : (esVisitante() ? 'Ver detalle de la casa' : 'Ver detalle y simular cuotas'))+'</button>' : '')+
   '</div>';
 }
@@ -5595,6 +5632,7 @@ function renderInteresadoMapa(){
   var nombreProy = PROY_NOMBRES[proy] || 'Vive Hogar Castilla';
   if (esAsesor && ui.cosVer && ui.cosPuede) return '<div class="interesado-screen cob-wrap" style="padding-bottom:64px;">'+renderCostosHtml()+'</div>';
   if (esAsesor && esCobranza()) return '<div class="interesado-screen cob-wrap" style="padding-bottom:64px;">'+renderCobranzaHtml()+'</div>';
+  cargarAreaProy(proy);
   var html = '<div class="interesado-screen" style="padding-bottom:64px;">';
   if (esAsesor){
     html += renderAsesorPanelHtml();
@@ -5612,9 +5650,9 @@ function renderInteresadoMapa(){
   html += '<div class="panel panel-flat qm-casa"><h4>Así es tu casa</h4>'+
     '<div class="qm-casa-tiles">'+
       '<div><b>25 m²</b><span>de vivienda</span></div>'+
-      '<div><b>62.5 m²</b><span>de terreno</span></div>'+
+      '<div><b>'+areaProySpan(proy)+'</b><span>de terreno</span></div>'+
     '</div>'+
-    '<p>Una casa propia sobre un terreno de 62.5 m², con luz, agua y desagüe ya instalados, y con título de propiedad a tu nombre.</p>'+
+    '<p>Una casa propia sobre un terreno cuya superficie exacta figura en la ficha de cada lote, con luz, agua y desagüe ya instalados, y con título de propiedad a tu nombre.</p>'+
   '</div>';
   }
 
@@ -5658,7 +5696,7 @@ function renderInteresadoMapa(){
         '<aside class="mg-panel"><img class="mg-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
           '<div class="mg-et"><h3>Etapa 16</h3><span class="mg-tag">A la venta</span></div>'+
           '<p>Conoce las viviendas disponibles en esta etapa.</p>'+
-          '<p class="mg-dato">Casas de <b>25 m²</b> sobre terrenos de alrededor de <b>62.5 m²</b>, con título de propiedad.</p>'+
+          '<p class="mg-dato">Casas de <b>25 m²</b> sobre terrenos <b>'+areaProySpan('castilla', true)+'</b>, con título de propiedad.</p>'+
           '<button type="button" class="qm-btn qm-e mg-btn" data-action="interesado-etapa" data-value="16">Ver viviendas disponibles <span>→</span></button>'+
         '</aside></div>'+
         '<div id="qm-lotes">'+(dosColC ? '<div class="panel panel-flat mapa-wide"><div class="mapa-col-etapa">'+renderMapaEtapa5Html(String(ui.interesadoEtapaSel))+'</div></div>' : '')+'</div>';
@@ -5720,7 +5758,8 @@ function renderInteresadoMapa(){
   var asesorMsg = 'Hola, quiero información sobre '+nombreProy;
   if (proyTienePlanos(proy) && etapaTienePlano(ui.interesadoEtapaSel) && ui.interesadoLoteSel){
     var asesorLoteParts = ui.interesadoLoteSel.split('|');
-    asesorMsg = 'Hola, estoy interesado en el lote Mz. '+asesorLoteParts[0]+', Lt. '+String(asesorLoteParts[1]).padStart(2,'0')+' de '+nombreProy+' (Etapa '+ETAPA_ACTUAL+').';
+    var asesorLote = (ETAPA5_LOTES_PLANO || []).filter(function(x){ return String(x.m) === asesorLoteParts[0] && String(x.l) === asesorLoteParts[1]; })[0];
+    asesorMsg = msgLoteWa(asesorLoteParts[0], asesorLoteParts[1], nombreProy, ETAPA_ACTUAL, asesorLote ? asesorLote.a : null);
   } else if (ui.interesadoEtapaSel){
     asesorMsg += ' (Etapa '+ui.interesadoEtapaSel+')';
   } else if (ui.interesadoManzanaSel){
@@ -5738,14 +5777,14 @@ function renderInteresadoMapa(){
   else if (esAsesor && !asesorSoloLectura) html += renderMisVentasHtml() + renderVentasMesHtml() + renderVentas2nfHtml() + (miProySlug() === 'castilla' ? renderVentaManualAsesorHtml() : '');
   if (esAsesor) html += renderApagadoHtml();
   if ((esAsesor && (proy === 'sullana' || proy === 'castilla' || proy === 'ejidos')) || esVisitante()){
-    html += '<div class="panel panel-flat"><h4 style="margin-bottom:6px;">🏠 Así puede quedar tu casa</h4>'+
+    html += '<div class="panel panel-flat"><h4 style="margin-bottom:6px;">'+(esAsesor ? '🏠 ' : '')+'Así puede quedar tu casa</h4>'+
       '<p style="font-size:0.85rem;color:var(--ink-soft);margin-bottom:10px;">'+(esAsesor ? 'Para mostrarle al cliente su casa en potencia. ' : 'Mira cómo puede quedar tu casa. ')+'Imágenes referenciales.</p>'+galeriaCasaHtml()+
-      '<a class="btn btn-primary btn-block" style="margin-top:12px;" href="casa360/">🚶 Entrar a mi casa 3D →</a></div>';
+      '<a class="btn btn-primary btn-block" style="margin-top:12px;" href="casa360/">'+(esAsesor ? '🚶 ' : '')+'Entrar a mi casa 3D →</a></div>';
   }
   if (!esAsesor) html += comoLlegarHtml(proy);
   html += '</div>';
-  if (esVisitante()) html += '<a class="wa-fab'+(ui.interesadoLoteSel ? ' wa-fab-alto' : '')+'" href="'+asesorHref+'" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a '+esc(nombreProy)+'"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.200-.5-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.400s1.100 2.800 1.200 3c.1.2 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-2.900-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg></a>';
-  if (!esAsesor && ui.interesadoLoteSel) html += '<a class="asesor-bar" href="'+asesorHref+'" target="_blank" rel="noopener">💬 Hablar con un asesor</a>';
+  if (esVisitante() && !ui.interesadoLoteSel) html += '<a class="wa-fab" href="'+asesorHref+'" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a '+esc(nombreProy)+'"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.200-.5-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.400s1.100 2.800 1.200 3c.1.2 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-2.900-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg></a>';
+  if (!esAsesor && ui.interesadoLoteSel) html += '<a class="asesor-bar" href="'+asesorHref+'" target="_blank" rel="noopener">Hablar con un asesor'+(ui.interesadoLoteSel ? ' · Mz. '+esc(String(ui.interesadoLoteSel).split('|')[0])+' Lt. '+esc(String(String(ui.interesadoLoteSel).split('|')[1]).padStart(2,'0')) : '')+'</a>';
   return html;
 }
 
@@ -5823,6 +5862,7 @@ function render(){
   if (apagadaOn) return;
   renderApp();
   document.documentElement.setAttribute('data-plano', (typeof planoProy === 'function') ? planoProy() : '');
+  document.documentElement.setAttribute('data-visita', esVisitante() ? '1' : '');
   var planoAbierto = !!document.getElementById('etapa5-zoom') || !!document.getElementById('etapa5-carga');
   if (!planoAbierto) ui.etapa5Full = false;
   document.body.style.overflow = (planoAbierto && ui.etapa5Full) ? 'hidden' : '';
@@ -8757,7 +8797,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261128-121946';
+var APP_BUILD = '20261128-125016';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
