@@ -1340,10 +1340,15 @@ html .lote-dot-sep{background:#f6d085;}
 .mg-dato b{color:#2e7d32;}
 .mg-btn{margin-top:12px;width:100%;padding:15px;font-size:1.05rem;}
 @media (min-width:900px){
-  .mg{grid-template-columns:minmax(0,7fr) minmax(260px,3fr);align-items:start;gap:18px;}
-  .mg-panel{padding:20px;position:sticky;top:16px;}
-  .mg-logo{display:block;}
-  .mg-et h3{font-size:1.7rem;}
+  /* Escritorio y tablet horizontal: el mapa ocupa casi todo el ancho y la tarjeta de la Etapa 16 flota en su esquina inferior derecha */
+  .mg{display:block;position:relative;width:min(1800px,calc(100vw - 32px));margin-left:calc(50% - min(900px,50vw - 16px));}
+  .mg-panel{position:absolute;right:16px;bottom:16px;width:min(320px,34%);z-index:40;padding:18px;box-shadow:0 12px 32px -8px rgba(20,48,90,.45);}
+  .mg-logo{display:block;width:120px;}
+  .mg-et h3{font-size:1.5rem;}
+  .mg .mapa-zoom-controls{bottom:auto;top:10px;}
+  .mg .mapa-zoom-outer:not(.mapa-full){background:#cdbd9f !important;}
+  .mg .mapa-zoom-outer:not(.mapa-full)::before{content:'';position:absolute;inset:-24px;background:url(planos/castilla-general.jpg) center 55%/cover;filter:blur(16px) saturate(.9) brightness(.92);}
+  .mg .mapa-zoom-outer.mapa-full .mapa-zoom-controls{top:auto;bottom:10px;}
 }
 .sep-aviso{background:#fff;border:1px solid #e3e9f2;border-radius:14px;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);padding:12px 14px;margin:0 0 10px;font-size:.92rem;line-height:1.5;color:#1f2933;}
 </style>
@@ -8055,7 +8060,9 @@ function genClamp(z, cw, ch){
   var inner = document.getElementById('gen-zoom-inner');
   var iw = inner ? inner.offsetWidth : cw, ih = inner ? inner.offsetHeight : ch;
   var contentW = iw*z.scale, contentH = ih*z.scale;
-  var x = contentW <= cw ? (cw - contentW)/2 : Math.min(0, Math.max(cw - contentW, z.x));
+  var corr = 0;   // mapa del visitante en pantalla ancha: el plano se corre a la izquierda para dejar sitio a la tarjeta flotante
+  if (contentW <= cw && inner && inner.closest('.mg') && window.matchMedia('(min-width:900px)').matches) corr = -Math.max(0, Math.min((cw - contentW)/2 - 8, cw*0.1));
+  var x = contentW <= cw ? (cw - contentW)/2 + corr : Math.min(0, Math.max(cw - contentW, z.x));
   var y = contentH <= ch ? (ch - contentH)/2 : Math.min(0, Math.max(ch - contentH, z.y));
   return {scale:z.scale, x:x, y:y};
 }
@@ -8064,6 +8071,8 @@ function genApply(){
   if (!inner) return;
   var z = ui.genZoom || {scale:1,x:0,y:0};
   inner.style.transform = 'translate('+z.x+'px,'+z.y+'px) scale('+z.scale+')';
+  var og = document.getElementById('gen-zoom');
+  if (og && og.closest('.mg') && !og.classList.contains('mapa-full') && ui.genResizeW !== window.innerWidth){ ui.genResizeW = window.innerWidth; ui.genZoom = genFit(og); genApply(); }
   inner.style.setProperty('--zs', String(1/z.scale));
 }
 function genFit(outer){
@@ -8208,6 +8217,22 @@ function pdfPlanoCanvas(mz, loteNum){
       });
       if (!elegido) return cv;
       var pts = poly(elegido), mx = 0, my = 0;
+  var enMg = !isFull && !!outer.closest('.mg');   // mapa general del visitante de Castilla: encuadre propio (ancho completo)
+  if (enMg){
+    var ancho = window.matchMedia('(min-width:900px)').matches;
+    outer.style.width = ''; outer.style.margin = ''; outer.style.minHeight = '0';
+    var iwm = inner.offsetWidth, ihm = inner.offsetHeight;
+    var altoMax = ancho ? Math.max(460, Math.min(window.innerHeight - 150, 900)) : Math.max(360, Math.min(Math.round(window.innerHeight*0.62), ihm*outer.clientWidth/iwm));
+    outer.style.height = altoMax+'px';
+    var cwm = outer.clientWidth, chm = outer.clientHeight;
+    var contain = Math.min(cwm/iwm, chm/ihm);                      // plano completo (limite al alejar)
+    ui.genFitScale = contain;
+    // Encuadre inicial: todas las etapas (y 16) a la vista; en escritorio el plano queda a la izquierda y la tarjeta flota en el espacio libre de la derecha
+    var sIni = ancho ? Math.min(cwm/iwm, chm/(0.82*ihm)) : cwm/iwm;
+    sIni = Math.max(contain, sIni);
+    var yc = ancho ? 0.435 : 0.46;
+    return genClamp({scale:sIni, x:0, y:chm/2 - yc*ihm*sIni}, cwm, chm);
+  }
       pts.forEach(function(q){ mx += q[0]; my += q[1]; }); mx /= pts.length; my /= pts.length;
       var R = W*0.028;
       cx.beginPath(); cx.arc(mx, my, R, 0, Math.PI*2); cx.fillStyle = 'rgba(248,177,50,0.28)'; cx.fill();
@@ -8732,7 +8757,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261127-180050';
+var APP_BUILD = '20261128-120736';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
