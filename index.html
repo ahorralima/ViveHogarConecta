@@ -2604,26 +2604,24 @@ function betaVisitante(){
 }
 function esVisitante(){ return betaVisitante() && appGate === 'interesado' && !modoAsesor() && !ui.miCasaKey; }
 var VHS_WA_VISITA = { castilla: '51933570995', sullana: '51934042610', ejidos: '51965302079' };
-// Superficie de terreno por proyecto: sale de los lotes reales (area minima de los lotes disponibles de la etapa en venta). No se escribe a mano.
+// Terreno referencial de los proyectos (dato comercial confirmado por Marcelo). El area exacta de cada lote sale de la base y se muestra en la ficha del lote.
+var TERRENO_REFERENCIAL = '62.5 m²';
+function areaProySpan(){ return '<span>'+TERRENO_REFERENCIAL+'</span>'; }
+function cargarAreaProy(){}
+// Area real de la etapa en venta (sale de los lotes disponibles; no se escribe a mano)
 var ETAPA_EN_VENTA = { castilla: '16', sullana: '5', ejidos: '4' };
-var areaProyCache = {};
-function areaProyTxt(proy){
-  var a = areaProyCache[proy];
-  return a ? 'Desde '+String(a).replace(/\.0+$/,'')+' m²' : 'Según el lote';
-}
-function areaProySpan(proy, minus){ var t = areaProyTxt(proy); return '<span data-area-proy="'+proy+'"'+(minus ? ' data-minus="1"' : '')+'>'+(minus ? t.toLowerCase() : t)+'</span>'; }
-function cargarAreaProy(proy){
-  if (!ETAPA_EN_VENTA[proy] || areaProyCache[proy] === 0 || areaProyCache[proy]) return;
-  areaProyCache[proy] = 0;
+var areaEtapaCache = {};
+function areaEtapaTxt(proy){ var a = areaEtapaCache[proy]; return a ? 'desde '+String(a).replace(/\.0+$/,'')+' m²' : 'según el lote'; }
+function areaEtapaSpan(proy){ return '<span data-area-etapa="'+proy+'">'+areaEtapaTxt(proy)+'</span>'; }
+function cargarAreaEtapa(proy){
+  if (!ETAPA_EN_VENTA[proy] || areaEtapaCache[proy] !== undefined) return;
+  areaEtapaCache[proy] = 0;
   sb.rpc('ec_lotes_etapa2', { p_proyecto: proy, p_etapa: ETAPA_EN_VENTA[proy] }).then(function(res){
     var min = null;
-    (res && res.data || []).forEach(function(r){
-      var a = parseFloat(r.area);
-      if (String(r.estado).toLowerCase() === 'disponible' && a > 0 && (min === null || a < min)) min = a;
-    });
-    areaProyCache[proy] = min ? Math.round(min*100)/100 : null;
-    [].slice.call(document.querySelectorAll('[data-area-proy="'+proy+'"]')).forEach(function(el){ var t = areaProyTxt(proy); el.textContent = el.getAttribute('data-minus') ? t.toLowerCase() : t; });
-  }, function(){ areaProyCache[proy] = null; });
+    (res && res.data || []).forEach(function(r){ var a = parseFloat(r.area); if (String(r.estado).toLowerCase() === 'disponible' && a > 0 && (min === null || a < min)) min = a; });
+    areaEtapaCache[proy] = min ? Math.round(min*100)/100 : null;
+    [].slice.call(document.querySelectorAll('[data-area-etapa="'+proy+'"]')).forEach(function(el){ el.textContent = areaEtapaTxt(proy); });
+  }, function(){ areaEtapaCache[proy] = null; });
 }
 function msgLoteWa(m, l, nomProy, etapa, area){
   var a = parseFloat(area);
@@ -4834,7 +4832,7 @@ function cuotasMax(){ return VHS_CUOTAS_MAX.sullana; }   // el plano de lotes po
 // contra lo que ya existe en la app (ver análisis de la conversación).
 // Nada de fechas, plazos ni requisitos inventados.
 var VHS_FAQ_SULLANA = [
-  {q:'¿Qué estoy comprando exactamente?', a:'Cada lote incluye una vivienda de 25 m² sobre el terreno cuya superficie figura en la ficha de ese lote (varía según el lote), con luz, agua y desagüe instalados, y título de propiedad a tu nombre.'},
+  {q:'¿Qué estoy comprando exactamente?', a:'Cada lote incluye una vivienda de 25 m² sobre un terreno referencial de 62.5 m² (la superficie exacta figura en la ficha de ese lote), con luz, agua y desagüe instalados, y título de propiedad a tu nombre.'},
   {q:'¿Cuánto necesito para empezar?', a:'Necesitas cubrir la inicial del lote que elijas — el Bono Familiar Habitacional ('+fmtMoney(VHS_BFH_SULLANA)+') se descuenta directo del precio. El monto exacto varía según el lote; lo ves apenas lo seleccionas en el mapa.'},
   {q:'¿Cómo funcionan las cuotas?', a:'Son cuotas fijas que no varían con las tasas de interés del mercado. Puedes simular tu cuota mensual directamente en la ficha de cada lote, eligiendo el número de meses.'},
   {q:'¿Las imágenes del proyecto son reales o renders?', a:'Usamos ambas, siempre etiquetadas: 📷 "Foto real" para lo que ya existe hoy (sala de ventas, maqueta), y 🎨 "Así se proyecta" para los renders 3D de cómo se verá el proyecto terminado.'},
@@ -4930,7 +4928,7 @@ function renderProyectoLanding(){
   html += '<div class="lp-foto"><img src="casas/hero-calle2.jpg?v=1" alt="Casas Vive Hogar" /><small class="lp-foto-nota">Imagen referencial de la casa Vive Hogar</small></div>';
   html += '<div class="lp-stats">'+
     '<div><svg '+ic+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>25 m²</b>de vivienda</span></div>'+
-    '<div><svg '+ic+'><path d="M4 8l16-2v12L4 17z"/></svg><span><b>'+areaProySpan(proy)+'</b>de terreno</span></div>'+
+    '<div><svg '+ic+'><path d="M4 8l16-2v12L4 17z"/></svg><span><b>'+areaProySpan(proy)+'</b>de terreno referencial</span></div>'+
     '<div><svg '+ic+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span><b>Con título</b>de propiedad</span></div>'+
   '</div>';
   var chk = '<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2e7d32"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -5632,7 +5630,7 @@ function renderInteresadoMapa(){
   var nombreProy = PROY_NOMBRES[proy] || 'Vive Hogar Castilla';
   if (esAsesor && ui.cosVer && ui.cosPuede) return '<div class="interesado-screen cob-wrap" style="padding-bottom:64px;">'+renderCostosHtml()+'</div>';
   if (esAsesor && esCobranza()) return '<div class="interesado-screen cob-wrap" style="padding-bottom:64px;">'+renderCobranzaHtml()+'</div>';
-  cargarAreaProy(proy);
+  cargarAreaEtapa(proy);
   var html = '<div class="interesado-screen" style="padding-bottom:64px;">';
   if (esAsesor){
     html += renderAsesorPanelHtml();
@@ -5650,9 +5648,9 @@ function renderInteresadoMapa(){
   html += '<div class="panel panel-flat qm-casa"><h4>Así es tu casa</h4>'+
     '<div class="qm-casa-tiles">'+
       '<div><b>25 m²</b><span>de vivienda</span></div>'+
-      '<div><b>'+areaProySpan(proy)+'</b><span>de terreno</span></div>'+
+      '<div><b>'+areaProySpan(proy)+'</b><span>de terreno referencial</span></div>'+
     '</div>'+
-    '<p>Una casa propia sobre un terreno cuya superficie exacta figura en la ficha de cada lote, con luz, agua y desagüe ya instalados, y con título de propiedad a tu nombre.</p>'+
+    '<p>Una casa propia sobre un terreno referencial de 62.5 m² (la superficie exacta de cada lote figura en su ficha), con luz, agua y desagüe ya instalados, y con título de propiedad a tu nombre.</p>'+
   '</div>';
   }
 
@@ -5696,7 +5694,7 @@ function renderInteresadoMapa(){
         '<aside class="mg-panel"><img class="mg-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
           '<div class="mg-et"><h3>Etapa 16</h3><span class="mg-tag">A la venta</span></div>'+
           '<p>Conoce las viviendas disponibles en esta etapa.</p>'+
-          '<p class="mg-dato">Casas de <b>25 m²</b> sobre terrenos <b>'+areaProySpan('castilla', true)+'</b>, con título de propiedad.</p>'+
+          '<p class="mg-dato">Casas de <b>25 m²</b> sobre terrenos de esta etapa <b>'+areaEtapaSpan('castilla')+'</b>, con título de propiedad.</p>'+
           '<button type="button" class="qm-btn qm-e mg-btn" data-action="interesado-etapa" data-value="16">Ver viviendas disponibles <span>→</span></button>'+
         '</aside></div>'+
         '<div id="qm-lotes">'+(dosColC ? '<div class="panel panel-flat mapa-wide"><div class="mapa-col-etapa">'+renderMapaEtapa5Html(String(ui.interesadoEtapaSel))+'</div></div>' : '')+'</div>';
@@ -8797,7 +8795,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261128-125016';
+var APP_BUILD = '20261128-125732';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
