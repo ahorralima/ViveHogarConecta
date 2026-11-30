@@ -1545,6 +1545,9 @@ a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32
 .lp-futura{margin:6px 0 12px;}
 .lp-futura .lp-ae-bar{display:block;width:96px;height:8px;border-radius:6px;background:#7b2d8e;margin:0 0 10px;}
 .lp-futura h3{margin:0;color:#14305a;font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1.05;}
+/* acerca "Proyectos" al boton en la portada de interesado */
+@media (min-width:900px){.qm-nav:not(.lpc-nav) nav{margin-left:auto;margin-right:32px;}}
+@media (min-width:900px){.lpc-feat-list b{white-space:nowrap;}}
 .qm-pie{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;background:#fff;border-radius:20px;box-shadow:0 6px 22px -10px rgba(20,48,90,.25);padding:12px 4px;}
 .qm-pie div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#2e7d32;padding:0 4px;border-left:1px solid #e3e9f2;}
 .qm-pie div:first-child{border-left:0;}
@@ -5404,8 +5407,8 @@ function renderProyectoLanding(){
       '<h1>Tu nuevo hogar<br>empieza aquí</h1>'+
       '<button type="button" class="lpc-go" data-action="interesado-ver-mapa">Explorar etapas <span>›</span></button></div></div>';
     html += '<div class="lpc-feat" id="lpc-feat"><div class="lpc-feat-list">'+
-      '<div><svg '+icF+' style="color:#2e7d32"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><b>Viviendas<br>para tu familia</b></div>'+
-      '<div><svg '+icF+' style="color:#7b2d8e"><path d="M4 18h16"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 8V6"/></svg><b>Proyecto<br>en desarrollo</b></div>'+
+      '<div><svg '+icF+' style="color:#2e7d32"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><b>+4,000<br>casas entregadas</b></div>'+
+      '<div><svg '+icF+' style="color:#7b2d8e"><path d="M3 18.500h18"/><path d="M5 18.500v-2.500a7 7 0 0 1 14 0v2.500"/><path d="M9.500 9.300V6h5v3.300"/><path d="M12 6v3.600"/></svg><b>Proyecto<br>en desarrollo</b></div>'+
       '<div><svg '+icF+' style="color:#2e7d32"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><b>Conoce<br>cada etapa</b></div>'+
       '</div><div class="lpc-feat-photo"><img src="casas/dron-castilla-2-t.jpg" alt="Vista aérea de Castilla" loading="lazy" /></div></div>';
     html += '<div class="lp-stats lpc-stats">'+
@@ -9419,7 +9422,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-124555';
+var APP_BUILD = '20261130-124848';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
