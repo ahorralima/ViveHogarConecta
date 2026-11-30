@@ -1331,10 +1331,9 @@ html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
 .qm-nav-cta{border:0;background:#2e7d32;color:#fff;font-weight:700;font-family:inherit;font-size:.9rem;padding:11px 18px;border-radius:12px;cursor:pointer;}
 @media (min-width:900px){.qm-nav nav{display:flex;}.qm-nav-logo{height:54px;}.qm-nav-cta{font-size:1rem;padding:13px 22px;}}
 /* Inicio visitante: hero + chips + proyectos (rediseño visor) */
-.qm-hero{position:relative;overflow:hidden;margin:0 0 22px;background:#cfd9e6;width:100vw;margin-left:calc(50% - 50vw);max-width:100vw;}
-@media (max-width:899px){.qm-hero{border-radius:0 0 22px 22px;}}
-.qm-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;}
-.qm-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.72) 45%,rgba(255,255,255,0) 80%);z-index:1;}
+.qm-hero{position:relative;overflow:hidden;margin:0 0 22px;background:#cfd9e6;border-radius:22px;}
+.qm-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 55%;filter:saturate(1.08) contrast(1.04);}
+.qm-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.6) 30%,rgba(255,255,255,0) 55%);z-index:1;}
 .qm-hero-in{position:relative;z-index:2;padding:18px 18px 8px;max-width:760px;box-sizing:border-box;}
 .qm-hero-in .qm-logo{margin:0 0 8px;height:60px;}
 .qm-hero-in h2{margin:0;font-size:1.9rem;line-height:1.12;color:#14305a;}
@@ -1348,11 +1347,11 @@ html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
 .qm-sec{margin:4px 0 14px;}.qm-sec h3{margin:0;font-size:1.5rem;color:#14305a;}.qm-sec p{margin:4px 0 0;color:#5b6b82;font-size:.95rem;}
 @media (min-width:900px){
   .qm-hero{min-height:360px;display:flex;flex-direction:column;justify-content:space-between;}
-  .qm-hero-in{padding:34px max(40px,calc(50vw - 590px)) 0;}
+  .qm-hero-in{padding:34px 40px 0;}
   .qm-hero-in .qm-logo{height:70px;}
   .qm-hero-in h2{font-size:3rem;}
   .qm-hero-in p{font-size:1.15rem;}
-  .qm-chips{grid-template-columns:repeat(4,1fr);gap:14px;padding:18px max(28px,calc(50vw - 590px)) 28px;}
+  .qm-chips{grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 28px 24px;}
   .qm-chips span{font-size:.82rem;}.qm-chips b{font-size:1rem;}
   .qm-sec h3{font-size:1.8rem;}
 }
@@ -8983,7 +8982,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-100742';
+var APP_BUILD = '20261130-101224';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
