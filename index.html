@@ -1403,6 +1403,38 @@ html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
   .lp-acts>*{flex:1;}
   .lp .lp-go-bot{display:none;}
 }
+/* Mapa general con lista de etapas a la izquierda (pantalla 4 del mockup) */
+.mgl-panel{display:flex;flex-direction:column;gap:10px;padding:12px;}
+.mgl-item{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1px solid #e3e9f2;border-radius:14px;padding:14px 14px;font-family:inherit;cursor:pointer;text-align:left;box-shadow:0 4px 12px -10px rgba(20,48,90,.3);}
+.mgl-item b{color:#14305a;font-size:1.05rem;}
+.mgl-item i{margin-left:auto;font-style:normal;color:#14305a;font-weight:700;}
+.mgl-item.on{border:2px solid #7b2d8e;}.mgl-item.on b{color:#7b2d8e;}
+.mgl-badge{font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef1f6;color:#5b6b82;}
+.mgl-badge:empty{display:none;}
+.mgl-badge.venta{background:#dff3e0;color:#1b6b24;}.mgl-badge.disp{background:#e6eefb;color:#254e8f;}.mgl-badge.vend{background:#eee;color:#666;}
+@media (min-width:900px){.mg.mg-dock.mg-lista{grid-template-columns:340px minmax(0,1fr);}.mg.mg-lista .mg-panel{order:-1;}}
+/* Visor de etapa: barra lateral de filtros, ficha con foto y tres botones (pantallas 5 a 8 del mockup) */
+.vz-venta{font-style:normal;font-size:.72rem;font-weight:700;background:#dff3e0;color:#1b6b24;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;}
+.vz-side-t{display:block;width:100%;font-size:.9rem;color:#14305a;}
+.vz .lote-legend{flex-direction:column;align-items:flex-start;gap:8px;}
+.vz .lote-filtros{background:#fff;border:1px solid #e3e9f2;}
+.vz-radios{flex-direction:column;align-items:stretch;gap:2px;}
+.vz-radios .chip{background:transparent;border:0;box-shadow:none;border-radius:8px;text-align:left;padding:8px 6px 8px 28px;position:relative;font-size:.9rem;color:#233;}
+.vz-radios .chip::before{content:"";position:absolute;left:6px;top:50%;width:14px;height:14px;margin-top:-8px;border:2px solid #9aa8bd;border-radius:50%;box-sizing:border-box;}
+.vz-radios .chip.active{background:transparent;color:#7b2d8e;font-weight:700;}
+.vz-radios .chip.active::before{border-color:#7b2d8e;background:radial-gradient(#7b2d8e 40%,transparent 45%);}
+.vz-photo{margin:-16px -16px 12px;border-radius:18px 18px 0 0;overflow:hidden;}
+.vz-photo img{width:100%;display:block;aspect-ratio:16/8;object-fit:cover;object-position:center 60%;}
+a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32;background:#fff;font-weight:700;border-radius:12px;padding:11px;text-decoration:none;margin-top:8px;}
+@media (max-width:899px){.vz-photo{display:none;}.vz .vz-note{display:none;}.vz .lote-legend{flex-direction:row;flex-wrap:wrap;}.vz-radios{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;}.vz-radios .chip{white-space:nowrap;}.vz .vz-card{max-height:56dvh;}a.vz-cta2{padding:9px;margin-top:6px;}.vz-side-t{display:none;}}
+@media (min-width:900px){
+  .vz .mapa-vhs-detail{grid-template-columns:230px minmax(0,1fr) 360px;grid-template-rows:auto auto 1fr;}
+  .vz .mapa-vhs-detail > .etapa5-header-sub,.vz .mapa-vhs-detail > .lote-hint-small{display:none;}
+  .vz .mapa-vhs-detail > .lote-legend{grid-column:1;grid-row:1;margin:0 0 10px;background:#fff;border:1px solid #e3e9f2;border-radius:14px;padding:12px;}
+  .vz .mapa-vhs-detail > .lote-filtros{grid-column:1;grid-row:2;margin:0;}
+  .vz .mapa-vhs-detail > #etapa5-zoom{grid-column:2;grid-row:1 / span 3;}
+  .vz .mapa-vhs-detail > .vz-card,.vz .mapa-vhs-detail > .vz-empty{grid-column:3;grid-row:1 / span 3;}
+}
 .qm-pie{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;background:#fff;border-radius:20px;box-shadow:0 6px 22px -10px rgba(20,48,90,.25);padding:12px 4px;}
 .qm-pie div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#2e7d32;padding:0 4px;border-left:1px solid #e3e9f2;}
 .qm-pie div:first-child{border-left:0;}
@@ -2772,6 +2804,25 @@ function cargarDispEtapa(proy){
     dispEtapaCache[proy] = n;
     [].slice.call(document.querySelectorAll('[data-disp-etapa="'+proy+'"]')).forEach(function(el){ el.textContent = dispEtapaTxt(proy); });
   }, function(){ dispEtapaCache[proy] = 0; });
+}
+var dispEtapasCache = {};
+function badgeEtapa(proy, n){
+  var d = (dispEtapasCache[proy] || {})[n];
+  if (String(ETAPA_EN_VENTA[proy]) === String(n)) return {c:'venta', t:'A la venta'};
+  if (d === undefined) return {c:'', t:''};
+  return d > 0 ? {c:'disp', t:d+(d === 1 ? ' disponible' : ' disponibles')} : {c:'vend', t:'Vendida'};
+}
+function cargarDispEtapas(proy, lista){
+  dispEtapasCache[proy] = dispEtapasCache[proy] || {};
+  lista.forEach(function(n){
+    if (dispEtapasCache[proy][n] !== undefined) return;
+    dispEtapasCache[proy][n] = null;
+    sb.rpc('ec_lotes_etapa2', { p_proyecto: proy, p_etapa: n }).then(function(res){
+      var c = 0; (res && res.data || []).forEach(function(r){ if (String(r.estado).toLowerCase() === 'disponible') c++; });
+      dispEtapasCache[proy][n] = c;
+      [].slice.call(document.querySelectorAll('[data-mgl-badge="'+proy+'-'+n+'"]')).forEach(function(el){ var b = badgeEtapa(proy, n); el.className = 'mgl-badge '+b.c; el.textContent = b.t; });
+    }, function(){ dispEtapasCache[proy][n] = 0; });
+  });
 }
 function msgLoteWa(m, l, nomProy, etapa, area){
   var a = parseFloat(area);
@@ -5302,7 +5353,7 @@ function renderMapaEtapa5Html(etapaN){
     (ui.etapa5BuscarMsg ? '<div class="e5-b-msg">'+esc(ui.etapa5BuscarMsg)+'</div>' : '');
   }
   html += '<div class="lote-legend">'+
-    (esVisitante() ? '<span><i class="lote-dot lote-dot-ok"></i> Disponible</span><span><i class="lote-dot lote-dot-neutral"></i> No disponible</span>'
+    (esVisitante() ? '<b class="vz-side-t">Disponibilidad</b><span><i class="lote-dot lote-dot-ok"></i> Disponibles ('+etapa5Disponibles+')</span><span><i class="lote-dot lote-dot-neutral"></i> No disponibles ('+(ETAPA5_LOTES_PLANO.length - etapa5Disponibles)+')</span>'
       : '<span><i class="lote-dot lote-dot-ok"></i> Disponible</span><span><i class="lote-dot lote-dot-sep"></i> Separada</span><span><i class="lote-dot lote-dot-neutral"></i> Vendida</span>'+
         '<span><i class="lote-dot lote-dot-sel"></i> Seleccionado</span>')+
     '<span><i class="lote-dot lote-dot-area"></i> Parque</span>'+
@@ -5370,7 +5421,7 @@ function renderMapaEtapa5Html(etapaN){
   var coincidencias = filtrosActivos ? ETAPA5_LOTES_PLANO.filter(loteCoincide).length : 0;
   if (!vistaCliente){
   html += '<div class="lote-filtros">'+
-    '<div class="lote-filtros-row"><span class="lote-filtros-label">Vista</span><div class="chip-row">'+
+    '<div class="lote-filtros-row"><span class="lote-filtros-label">Vista</span><div class="chip-row vz-radios">'+
       [['','Todas'],['Esquina','Esquina'],['Parque','Vista al parque'],['Lateral Parque','Lateral al parque'],['Pasaje','Pasaje']].map(function(o){
         return '<button type="button" class="chip'+(fVista===o[0]?' active':'')+'" data-action="etapa5-filtro" data-key="vista" data-value="'+esc(o[0])+'">'+esc(o[1])+'</button>';
       }).join('')+
@@ -5502,7 +5553,10 @@ function renderMapaEtapa5Html(etapaN){
     }
     if (lote && vzProy()){
       var vMsg = msgLoteWa(lote.m, lote.l, PROY_NOMBRES[planoProy()], ETAPA_ACTUAL, lote.a);
+      var vTel = '+'+(VHS_WA_VISITA[planoProy()] || VHS_WHATSAPP);
+      var vVisita = 'Hola, quiero agendar una visita para ver el lote Mz. '+lote.m+', Lt. '+String(lote.l).padStart(2,'0')+' de '+(PROY_NOMBRES[planoProy()] || '')+' (Etapa '+ETAPA_ACTUAL+').';
       html += '<div class="lote-detail-card vz-card">'+
+        '<div class="vz-photo"><img src="casas/entrega-fachada.jpg" alt="Casa Vive Hogar" /></div>'+
         '<div class="vz-card-head"><span class="cuota-chip cuota-chip-ok">Disponible</span>'+
           '<button type="button" class="vz-card-x" data-action="interesado-lote" data-value="'+esc(lote.m+'|'+lote.l)+'" aria-label="Cerrar">✕</button></div>'+
         '<div class="vz-id">Mz. '+esc(lote.m)+' · Lt. '+esc(String(lote.l).padStart(2,'0'))+'</div>'+
@@ -5514,6 +5568,8 @@ function renderMapaEtapa5Html(etapaN){
         '</div>'+
         '<p class="vz-note">Un asesor te cuenta los precios y las formas de pago.</p>'+
         '<a class="btn vz-cta" href="'+waVisita(planoProy(), vMsg)+'" target="_blank" rel="noopener">Hablar con un asesor</a>'+
+        '<a class="vz-cta2" href="'+waVisita(planoProy(), vVisita)+'" target="_blank" rel="noopener">Agendar una visita</a>'+
+        '<a class="vz-cta2" href="tel:'+vTel+'">Llamar ahora</a>'+
       '</div>';
       lote = null;
     }
@@ -5828,10 +5884,15 @@ function renderVisorEtapaVisita(etapaN){
   var listo = etapa5LotesEstado === 'listo';
   var nDisp = (listo && ETAPA5_LOTES_PLANO.length) ? ETAPA5_LOTES_PLANO.filter(function(l){ return l.e === 'DISPONIBLE'; }).length : null;
   var chips = ui.interesadoProyecto === 'sullana' ? ['1','2','3','4','5'] : (ui.interesadoProyecto === 'ejidos' ? ['1','2','3','4'] : []);
+  var mzs = {}; ETAPA5_LOTES_PLANO.forEach(function(l){ mzs[l.m] = 1; });
+  var mzl = Object.keys(mzs).sort(function(a, b){ return (parseInt(String(a).replace(/\D/g, ''), 10) || 0) - (parseInt(String(b).replace(/\D/g, ''), 10) || 0) || String(a).localeCompare(String(b)); });
+  var subTot = (listo && ETAPA5_LOTES_PLANO.length) ? ETAPA5_LOTES_PLANO.length+' lotes totales'+(mzl.length > 1 ? ' · Manzanas '+mzl[0]+' a '+mzl[mzl.length-1] : '') : '';
+  var esVenta = String(ETAPA_EN_VENTA[ui.interesadoProyecto]) === String(etapaN);
   return '<div class="vz'+(ui.interesadoLoteSel ? ' vz-sel' : '')+'" id="mapa-proyecto-panel"><div id="qm-lotes">'+
+    '<div class="lp-crumb"><a href="#" data-action="interesado-cambiar-proyecto">Proyectos</a> <i>›</i> <a href="#" data-action="interesado-volver-bienvenida">'+esc(PROY_NOMBRES[ui.interesadoProyecto] || '')+'</a> <i>›</i> <b>Etapa '+esc(etapaN)+'</b></div>'+
     '<div class="vz-top">'+
       '<button type="button" class="vz-back" data-action="interesado-etapa" data-value="'+esc(etapaN)+'">← Mapa general</button>'+
-      '<div class="vz-title"><b>Etapa '+esc(etapaN)+'</b><span>'+esc(PROY_NOMBRES[ui.interesadoProyecto] || '')+'</span></div>'+
+      '<div class="vz-title"><b>Etapa '+esc(etapaN)+(esVenta ? ' <em class="vz-venta">A la venta</em>' : '')+'</b><span>'+(subTot ? esc(subTot) : esc(PROY_NOMBRES[ui.interesadoProyecto] || ''))+'</span></div>'+
       (chips.length ? '<div class="vz-chips">'+chips.map(function(n){ return '<button type="button" class="chip'+(String(etapaN) === n ? ' active' : '')+'" data-action="interesado-etapa" data-value="'+n+'"'+(String(etapaN) === n ? ' aria-current="true"' : '')+'>Etapa '+n+'</button>'; }).join('')+'</div>' : '')+
       (nDisp !== null ? '<span class="vz-count">'+nDisp+(nDisp === 1 ? ' lote disponible' : ' lotes disponibles')+'</span>' : '')+
     '</div>'+
@@ -5849,6 +5910,17 @@ function renderMapaGeneralDock(proy, etapaVenta, otras, bg){
       '<div class="mg-otras">Otras etapas</div><div class="mg-chips">'+otras.map(function(n){ return '<button type="button" class="chip" data-action="interesado-etapa" data-value="'+n+'">Etapa '+n+'</button>'; }).join('')+'</div>'+
     '</aside></div><div id="qm-lotes"></div>';
 }
+function renderMapaGeneralLista(proy, etapas, bg){
+  cargarDispEtapas(proy, etapas);
+  var venta = String(ETAPA_EN_VENTA[proy]);
+  var items = etapas.map(function(n){
+    var b = badgeEtapa(proy, n);
+    return '<button type="button" class="mgl-item'+(String(n) === venta ? ' on' : '')+'" data-action="interesado-etapa" data-value="'+n+'">'+
+      '<b>Etapa '+n+'</b><span class="mgl-badge '+b.c+'" data-mgl-badge="'+proy+'-'+n+'">'+b.t+'</span><i>→</i></button>';
+  }).join('');
+  return '<div class="mg mg-dock mg-lista" id="mapa-proyecto-panel" style="--mgbg:url('+bg+')"><div class="mg-map">'+renderMapaGeneralVisor()+'</div>'+
+    '<aside class="mg-panel mgl-panel">'+items+'</aside></div><div id="qm-lotes"></div>';
+}
 function renderInteresadoMapa(){
   var proy = ui.interesadoProyecto;
   var esAsesor = modoAsesor();
@@ -5864,8 +5936,8 @@ function renderInteresadoMapa(){
   if (esVisitante() && enVisor){
     html += '';
   } else if (esVisitante()){
-    html += '<button type="button" class="back-btn" data-action="interesado-volver-bienvenida">← '+esc(nombreProy)+'</button>'+
-      '<div class="lp-maphead"><h2>Mapa general del proyecto</h2><p>Conoce la distribución de etapas y revisa la etapa disponible.</p></div>';
+    html += '<div class="lp-crumb"><a href="#" data-action="interesado-cambiar-proyecto">Proyectos</a> <i>›</i> <a href="#" data-action="interesado-volver-bienvenida">'+esc(nombreProy)+'</a> <i>›</i> <b>Mapa general</b></div>'+
+      '<div class="lp-maphead"><h2>Mapa general – '+esc(nombreProy)+'</h2><p>Conoce la distribución de etapas y revisa la disponibilidad.</p></div>';
   } else {
   html += '<div class="qm-ph">'+
     '<img class="qm-ph-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
@@ -5889,7 +5961,7 @@ function renderInteresadoMapa(){
     if (enVisor){
       html += renderVisorEtapaVisita(String(ui.interesadoEtapaSel));
     } else {
-      html += renderMapaGeneralDock('sullana', '5', ['1','2','3','4'], 'planos/sullana-general.jpg');
+      html += renderMapaGeneralLista('sullana', ['1','2','3','4','5'], 'planos/sullana-general.jpg');
     }
   } else if (proy === 'sullana'){
     var dosCol = !!(ui.interesadoEtapaSel && etapaTienePlano(ui.interesadoEtapaSel));   // en pantalla ancha: plano general a la izquierda y de la etapa a la derecha
@@ -9049,7 +9121,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-102938';
+var APP_BUILD = '20261130-103654';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
