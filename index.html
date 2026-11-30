@@ -1548,6 +1548,26 @@ a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32
 /* acerca "Proyectos" al boton en la portada de interesado */
 @media (min-width:900px){.qm-nav:not(.lpc-nav) nav{margin-left:auto;margin-right:32px;}}
 @media (min-width:900px){.lpc-feat-list b{white-space:nowrap;}}
+/* Plano general de Castilla: fondo de arena clara con lineas topograficas muy sutiles (en lugar del fondo difuminado) */
+/* Galeria de fachadas: tarjetas completas en pantalla ancha; en telefono se desliza con flechas visibles */
+.renders-wrap{position:relative;}
+.renders-nav{display:none;}
+@media (min-width:700px){
+  .renders-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));overflow:visible;scroll-snap-type:none;gap:12px;}
+  .renders-gallery-item{width:auto;}
+  .renders-gallery-item img{height:180px;}
+}
+@media (max-width:699px){
+  .renders-gallery-item{width:78%;}
+  .renders-nav{display:flex;position:absolute;top:70px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(0,0,0,.3);align-items:center;justify-content:center;font-size:1.5rem;line-height:1;color:#14305a;cursor:pointer;z-index:2;}
+  .renders-prev{left:4px;}.renders-next{right:4px;}
+}
+/* Boton Entrar a mi casa 3D con los colores de la marca (verde y morado) */
+.btn-casa3d{background:linear-gradient(90deg,#2e7d32 0%,#7b2d8e 100%) !important;color:#fff !important;border:0;font-weight:800;text-decoration:none;}
+/* Como llegar: tarjeta propia (el mapa incrustado de Google salia vacio) */
+.ubic-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);padding:18px 16px;background:#f2e8d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='420' viewBox='0 0 640 420'%3E%3Cg fill='none' stroke='%23cdb88f' stroke-opacity='.32' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 40 C80 20 160 60 240 40 S400 20 480 44 S600 56 640 40'/%3E%3Cpath d='M0 78 C90 60 150 96 240 80 S390 62 480 84 S590 96 640 78'/%3E%3Cpath d='M0 120 C70 108 170 140 250 122 S410 104 490 126 S600 138 640 120'/%3E%3Cpath d='M0 170 C100 150 150 190 250 172 S400 150 490 176 S590 190 640 170'/%3E%3Cpath d='M0 214 C60 200 180 236 260 216 S420 196 500 220 S600 232 640 214'/%3E%3Cpath d='M0 262 C110 244 160 280 250 264 S400 242 490 268 S590 280 640 262'/%3E%3Cpath d='M0 310 C70 296 170 330 260 312 S410 294 500 316 S600 326 640 310'/%3E%3Cpath d='M0 360 C100 344 150 378 250 362 S400 342 490 366 S590 376 640 360'/%3E%3C/g%3E%3C/svg%3E");background-size:640px 420px;display:flex;align-items:center;gap:14px;}
+.ubic-card svg{flex:none;}
+.ubic-card b{display:block;color:#14305a;font-size:1.05rem;}.ubic-card span{color:#5b6b82;font-size:.88rem;}
 .qm-pie{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;background:#fff;border-radius:20px;box-shadow:0 6px 22px -10px rgba(20,48,90,.25);padding:12px 4px;}
 .qm-pie div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#2e7d32;padding:0 4px;border-left:1px solid #e3e9f2;}
 .qm-pie div:first-child{border-left:0;}
@@ -1657,6 +1677,9 @@ html .lote-dot-sep{background:#f6d085;}
   .mg .mapa-zoom-outer.mapa-full .mapa-zoom-controls{top:auto;bottom:10px;}
 }
 .sep-aviso{background:#fff;border:1px solid #e3e9f2;border-radius:14px;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);padding:12px 14px;margin:0 0 10px;font-size:.92rem;line-height:1.5;color:#1f2933;}
+/* Plano general de Castilla: arena clara con lineas topograficas sutiles (va al final para ganar al fondo difuminado) */
+.mg .mapa-zoom-outer:not(.mapa-full){background:#f2e8d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='420' viewBox='0 0 640 420'%3E%3Cg fill='none' stroke='%23cdb88f' stroke-opacity='.32' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 40 C80 20 160 60 240 40 S400 20 480 44 S600 56 640 40'/%3E%3Cpath d='M0 78 C90 60 150 96 240 80 S390 62 480 84 S590 96 640 78'/%3E%3Cpath d='M0 120 C70 108 170 140 250 122 S410 104 490 126 S600 138 640 120'/%3E%3Cpath d='M0 170 C100 150 150 190 250 172 S400 150 490 176 S590 190 640 170'/%3E%3Cpath d='M0 214 C60 200 180 236 260 216 S420 196 500 220 S600 232 640 214'/%3E%3Cpath d='M0 262 C110 244 160 280 250 264 S400 242 490 268 S590 280 640 262'/%3E%3Cpath d='M0 310 C70 296 170 330 260 312 S410 294 500 316 S600 326 640 310'/%3E%3Cpath d='M0 360 C100 344 150 378 250 362 S400 342 490 366 S590 376 640 360'/%3E%3C/g%3E%3C/svg%3E") !important;background-size:640px 420px !important;}
+.mg .mapa-zoom-outer:not(.mapa-full)::before{display:none !important;content:none !important;}
 </style>
 </head>
 <body>
@@ -2784,7 +2807,7 @@ function renderMiCasa(){
     html += '<div class="panel panel-flat"><h4 style="margin-bottom:6px;">Opciones para tu casa</h4>'+
       '<p style="font-size:0.85rem;color:var(--ink-soft);margin-bottom:10px;">Mira cómo puede quedar tu vivienda. Imágenes y recorrido 3D <strong>referenciales</strong>: la casa que se entrega puede variar en acabados y detalles.</p>'+
       galeriaCasaHtml()+
-      '<a class="btn btn-primary btn-block" style="margin-top:12px;" href="casa360/">🚶 Entrar a mi casa 3D →</a>'+
+      '<a class="btn btn-primary btn-casa3d btn-block" style="margin-top:12px;" href="casa360/">🚶 Entrar a mi casa 3D →</a>'+
       '<p style="font-size:0.78rem;color:var(--ink-faint);margin-top:6px;text-align:center;">Recorre la casa por dentro, cuarto por cuarto.</p></div>';
   }
 
@@ -5196,9 +5219,9 @@ var CASA_RENDERS_NUEVOS = [
 ];
 function galeriaCasaHtml(){
   var items = CASA_RENDERS_NUEVOS.slice();
-  return '<div class="renders-gallery">'+items.map(function(it){
+  return '<div class="renders-wrap"><button type="button" class="renders-nav renders-prev" data-action="gal-scroll" data-value="-1" aria-label="Anterior">‹</button><button type="button" class="renders-nav renders-next" data-action="gal-scroll" data-value="1" aria-label="Siguiente">›</button><div class="renders-gallery">'+items.map(function(it){
     return '<div class="renders-gallery-item"><div class="media-img-wrap"><a href="'+(it.go||it.src)+'"'+(it.go?'':' target="_blank" rel="noopener"')+'><img src="'+it.src+'" alt="'+esc(it.t)+'" loading="lazy" /></a><span class="media-badge media-badge-render">🏠 Así puede quedar tu casa</span>'+(it.go?'<span class="media-badge" style="top:auto;bottom:8px;left:8px;background:rgba(232,89,12,0.95);color:#fff;">🚶 Toca para recorrer</span>':'')+'</div><span class="media-caption">'+esc(it.t)+(it.go?' · recorrido 3D':'')+'</span></div>';
-  }).join('')+'</div>';
+  }).join('')+'</div></div>';
 }
 function rendersParaVista(vista){
   var labels = VISTA_RENDER_MAP[vista] || ['Fachada de las viviendas'];
@@ -6171,7 +6194,7 @@ function comoLlegarHtml(slug){
     '<p style="color:var(--ink-soft);font-size:0.92rem;margin-bottom:3px;font-weight:700;">Conoce dónde está tu próximo hogar.</p>'+
     '<p style="font-size:0.85rem;color:var(--ink-faint);margin-bottom:6px;">Consulta la ubicación del proyecto y explora sus alrededores con Google Maps y Street View.</p>'+
     '<p class="ubicacion-tag">📍 '+esc(pr.ciudad === 'Piura' ? 'Piura' : pr.ciudad+', Piura')+'</p>'+
-    '<div class="streetview-wrap"><iframe src="https://maps.google.com/maps?q='+pr.lat+','+pr.lng+'&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'+
+    '<div class="ubic-card"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.600-6-10.500a6 6 0 0 1 12 0C18 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.200"/></svg><div><b>'+esc(PROY_NOMBRES[slug] || 'Vive Hogar')+'</b><span>'+esc(pr.ciudad === 'Piura' ? 'Piura' : pr.ciudad+', Piura')+'</span></div></div>'+
     (slug === 'sullana' ? renderEntornoChips() : '')+
     '<a class="btn btn-secondary btn-block" style="margin-top:10px;" href="https://www.google.com/maps?q='+pr.lat+','+pr.lng+'" target="_blank" rel="noopener">Ver ubicación en Google Maps</a>'+
     '<a class="btn btn-secondary btn-block" style="margin-top:8px;" href="'+(SV_FIJO[slug] || 'https://www.google.com/maps/@'+pr.lat+','+pr.lng+',3a,75y,90h,90t/data=!3m4!1e1!3m2!1s0!2e0')+'" target="_blank" rel="noopener">Explorar con Street View</a>'+
@@ -6379,7 +6402,7 @@ function renderInteresadoMapa(){
   if ((esAsesor && (proy === 'sullana' || proy === 'castilla' || proy === 'ejidos')) || esVisitante()){
     html += '<div class="panel panel-flat"><h4 style="margin-bottom:6px;">'+(esAsesor ? '🏠 ' : '')+'Así puede quedar tu casa</h4>'+
       '<p style="font-size:0.85rem;color:var(--ink-soft);margin-bottom:10px;">'+(esAsesor ? 'Para mostrarle al cliente su casa en potencia. ' : 'Mira cómo puede quedar tu casa. ')+'Imágenes referenciales.</p>'+galeriaCasaHtml()+
-      '<a class="btn btn-primary btn-block" style="margin-top:12px;" href="casa360/">'+(esAsesor ? '🚶 ' : '')+'Entrar a mi casa 3D →</a></div>';
+      '<a class="btn btn-primary btn-casa3d btn-block" style="margin-top:12px;" href="casa360/">'+(esAsesor ? '🚶 ' : '')+'Entrar a mi casa 3D →</a></div>';
   }
   if (!esAsesor) html += comoLlegarHtml(proy);
   html += '</div>';
@@ -6555,6 +6578,9 @@ document.addEventListener('click', async function(ev){
   } else if (action === 'boletas-ver'){
     ui.boletasAbierto = true; ui.boletasMax = 10;
     if (!ui.boletasData || ui.boletasError) cargarBoletas(); else render();
+  } else if (action === 'gal-scroll'){
+    var gw = t.closest('.renders-wrap'), gg = gw && gw.querySelector('.renders-gallery');
+    if (gg) gg.scrollBy({left: Number(value) * Math.round(gg.clientWidth * 0.8), behavior: 'smooth'});
   } else if (action === 'lp-foto-abrir'){
     ui.lpFoto = Number(value); render();
   } else if (action === 'lp-foto-cerrar'){
@@ -9424,7 +9450,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-125753';
+var APP_BUILD = '20261130-130744';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
