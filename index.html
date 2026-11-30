@@ -1538,6 +1538,10 @@ a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32
   .lp-casa2-i{width:70px;height:70px;}.lp-casa2-i svg{width:36px;height:36px;}
   .lp-casa2-g{gap:26px 24px;}.lp-casa2-g b{font-size:1.1rem;}
 }
+/* Portada interesado: logo mas grande, menu reducido */
+.qm-hero-top-ph{}
+.qm-nav:not(.lpc-nav) .qm-nav-logo{height:62px;}
+@media (min-width:900px){.qm-nav:not(.lpc-nav) .qm-nav-logo{height:84px;}.qm-nav:not(.lpc-nav) nav a{font-size:1.1rem;}.qm-nav:not(.lpc-nav){padding-top:10px;padding-bottom:10px;}}
 .qm-pie{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;background:#fff;border-radius:20px;box-shadow:0 6px 22px -10px rgba(20,48,90,.25);padding:12px 4px;}
 .qm-pie div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#2e7d32;padding:0 4px;border-left:1px solid #e3e9f2;}
 .qm-pie div:first-child{border-left:0;}
@@ -5320,7 +5324,7 @@ function renderInteresadoElegir(){
   html += '<button type="button" class="back-btn" data-action="gate-back">← Volver</button>';
   var ic3 = 'width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
   html += '<div class="qm-nav"><img class="qm-nav-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
-    '<nav><a href="#qm-proys" data-qm-scroll="qm-proys">Proyectos</a><a href="#qm-confianza" data-qm-scroll="qm-confianza">Sobre nosotros</a><a href="#qm-confianza" data-qm-scroll="qm-confianza">Confianza</a><a href="'+waVisita('castilla','Hola, quiero información sobre Vive Hogar.')+'" target="_blank" rel="noopener">Contacto</a></nav>'+
+    '<nav><a href="#qm-proys" data-qm-scroll="qm-proys">Proyectos</a></nav>'+
     '<button type="button" class="qm-nav-cta" data-qm-scroll="qm-proys">Estoy interesado/a</button></div>';
   html += '<div class="qm-hero"><img class="qm-hero-bg" src="casas/portada-interesado.jpg" alt="Casas Vive Hogar" />'+
     '<div class="qm-hero-in">'+
@@ -9420,7 +9424,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-122236';
+var APP_BUILD = '20261130-123612';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
