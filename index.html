@@ -1485,6 +1485,25 @@ a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32
   .lpc-feat-list b{font-size:1.3rem;}
   .lpc-feat-list svg{width:52px;height:52px;}
 }
+/* Castilla: ajuste fino al mockup (hero equilibrado, degradado suave solo detras del texto) */
+.lpc-hero::before{background:radial-gradient(ellipse 62% 78% at 0% 100%,rgba(12,24,36,.82) 0%,rgba(12,24,36,.5) 38%,rgba(12,24,36,0) 100%);}
+@media (min-width:900px){
+  .lpc-hero{min-height:0;height:clamp(380px,calc((100vw - 28px) / 2.65),620px);}
+  .lpc-hero-in{padding:0 0 clamp(24px,3vw,44px) clamp(40px,4.4vw,70px);}
+  .lpc-hero-in h1{font-size:clamp(2.4rem,4vw,4rem);margin:10px 0 16px;}
+  .lpc-pill{font-size:clamp(.8rem,1.1vw,1.05rem);padding:7px 18px;}
+  .lpc-go{font-size:clamp(1.1rem,1.75vw,1.7rem);padding:clamp(12px,1.3vw,18px) clamp(26px,2.6vw,42px);border-radius:16px;}
+  .lpc-feat{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,2.6vw,40px);padding:14px clamp(24px,3vw,48px) 0;align-items:center;}
+  .lpc-feat-list b{font-size:clamp(1.05rem,1.55vw,1.5rem);}
+  .lpc-feat-list svg{width:clamp(40px,4vw,58px);height:clamp(40px,4vw,58px);}
+  .lpc-feat-photo img{aspect-ratio:2.25/1;}
+  .lpc-nav{padding-top:14px;padding-bottom:14px;}
+  .lpc-nav .qm-nav-logo{height:56px;}
+  .lpc-navt{font-size:1.5rem;margin-right:auto;}
+  .lpc-nav nav{gap:clamp(28px,4vw,60px);margin-right:auto;}
+  .lpc-nav nav a{font-size:1.05rem;}
+  .lpc-nav .qm-nav-cta{font-size:1.05rem;padding:14px 26px;border-radius:14px;}
+}
 .qm-pie{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;background:#fff;border-radius:20px;box-shadow:0 6px 22px -10px rgba(20,48,90,.25);padding:12px 4px;}
 .qm-pie div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#2e7d32;padding:0 4px;border-left:1px solid #e3e9f2;}
 .qm-pie div:first-child{border-left:0;}
@@ -5328,16 +5347,22 @@ function renderProyectoLanding(){
   var fotoSala = {sullana: SULLANA_CARD_DATAURI, castilla:'casas/sala-castilla.jpg', ejidos:'casas/sala-ejidos.jpg'}[proy] || 'casas/hero-calle2.jpg?v=1';
   var posSala = proy === 'castilla' ? 'center 88%' : 'center';
   var navLinks = (proy === 'castilla' ? '<a href="#lp-aereas" data-qm-scroll="lp-aereas">Fotos aéreas</a>' : '')+'<a href="#lp-vivienda" data-qm-scroll="lp-vivienda">Vivienda</a><a href="#lp-entorno" data-qm-scroll="lp-entorno">Entorno</a><a href="#lp-confianza" data-qm-scroll="lp-confianza">Confianza</a>';
+  if (proy === 'castilla'){
+    html += '<div class="qm-nav lpc-nav"><img class="qm-nav-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" /><span class="lpc-navt">Vive Hogar Castilla</span>'+
+      '<nav><a href="#" data-action="interesado-cambiar-proyecto">Proyectos</a><a href="#lpc-feat" data-qm-scroll="lpc-feat">Nosotros</a><a href="#lp-confianza" data-qm-scroll="lp-confianza">Confianza</a></nav>'+
+      '<a class="qm-nav-cta" style="text-decoration:none;" href="'+waVisita('castilla','Hola, estoy interesado en Vive Hogar Castilla.')+'" target="_blank" rel="noopener">Estoy interesado/a</a></div>';
+  } else {
   html += '<div class="qm-nav"><img class="qm-nav-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+(proy === 'castilla' ? '<span class="lpc-navt">Vive Hogar Castilla</span>' : '')+
     '<nav><a href="#" data-action="interesado-cambiar-proyecto">Proyectos</a>'+navLinks+'<a href="'+waVisita(proy,'Hola, quiero información sobre '+(PROY_NOMBRES[proy] || 'Vive Hogar'))+'" target="_blank" rel="noopener">Contacto</a></nav>'+
     '<button type="button" class="qm-nav-cta" data-action="interesado-cambiar-proyecto">Ver otros proyectos</button></div>';
+  }
   if (proy === 'castilla'){
     var icF = 'width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
     html += '<div class="lpc-hero"><img class="lpc-hero-bg" src="casas/dron-castilla-5.jpg" alt="Vista aérea de Vive Hogar Castilla" />'+
       '<div class="lpc-hero-in"><span class="lpc-pill">CASTILLA · PIURA</span>'+
       '<h1>Tu nuevo hogar<br>empieza aquí</h1>'+
       '<button type="button" class="lpc-go" data-action="interesado-ver-mapa">Explorar etapas <span>›</span></button></div></div>';
-    html += '<div class="lpc-feat"><div class="lpc-feat-list">'+
+    html += '<div class="lpc-feat" id="lpc-feat"><div class="lpc-feat-list">'+
       '<div><svg '+icF+' style="color:#2e7d32"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><b>Viviendas<br>para tu familia</b></div>'+
       '<div><svg '+icF+' style="color:#7b2d8e"><path d="M4 18h16"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 8V6"/></svg><b>Proyecto<br>en desarrollo</b></div>'+
       '<div><svg '+icF+' style="color:#2e7d32"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><b>Conoce<br>cada etapa</b></div>'+
@@ -9343,7 +9368,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-115121';
+var APP_BUILD = '20261130-115523';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
