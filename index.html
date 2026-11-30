@@ -5322,7 +5322,7 @@ function renderInteresadoElegir(){
   html += '<div class="qm-nav"><img class="qm-nav-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
     '<nav><a href="#qm-proys" data-qm-scroll="qm-proys">Proyectos</a><a href="#qm-confianza" data-qm-scroll="qm-confianza">Sobre nosotros</a><a href="#qm-confianza" data-qm-scroll="qm-confianza">Confianza</a><a href="'+waVisita('castilla','Hola, quiero información sobre Vive Hogar.')+'" target="_blank" rel="noopener">Contacto</a></nav>'+
     '<button type="button" class="qm-nav-cta" data-qm-scroll="qm-proys">Estoy interesado/a</button></div>';
-  html += '<div class="qm-hero"><img class="qm-hero-bg" src="casas/hero-calle2.jpg?v=1" alt="Casas Vive Hogar" />'+
+  html += '<div class="qm-hero"><img class="qm-hero-bg" src="casas/portada-interesado.jpg" alt="Casas Vive Hogar" />'+
     '<div class="qm-hero-in">'+
     '<h2>Tu casa propia,<br><em>cada vez más cerca</em></h2>'+
     '<p>Proyectos de vivienda accesible, con respaldo y financiamiento.</p></div>'+
@@ -9420,7 +9420,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-120950';
+var APP_BUILD = '20261130-121647';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
