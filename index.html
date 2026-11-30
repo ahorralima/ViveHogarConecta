@@ -5444,14 +5444,14 @@ function renderProyectoLanding(){
     html += '<div class="lp-casa2" id="lp-vivienda"><img src="casas/plano-casa-planta.jpg" alt="Plano de la casa" /><div><p class="lp-casa2-t">Tu nuevo hogar en '+esc(inf.loc)+' contará con todo lo que necesitas para ti y tu familia</p><div class="lp-casa2-g">'+
       itemsCasa.map(function(x){ return '<div><span class="lp-casa2-i">'+x[0]+'</span><b>'+x[1]+'</b></div>'; }).join('')+'</div></div></div>';
   } else {
-  html += '<div class="lp-casa" id="lp-vivienda"><img src="casas/plano-casa.jpg" alt="Plano de la casa" /><div><h3>Así es tu casa</h3><ul>'+
+  html += '<div class="lp-casa" id="lp-vivienda"><img src="casas/'+(proy === 'sullana' ? 'plano-casa-planta.jpg' : 'plano-casa.jpg')+'" alt="Plano de la casa" /><div><h3>Así es tu casa</h3><ul>'+
     ['Sala – comedor – cocina','2 dormitorios','1 baño','Patio y área verde posterior'].map(function(t){ return '<li>'+chk+'<span>'+t+'</span></li>'; }).join('')+
   '</ul></div></div>';
   }
   var icPin = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.600-6-10.500a6 6 0 0 1 12 0C18 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.200"/></svg>';
   var entorno = {
-    sullana: [['<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round"><path d="M8 20 10 4M16 20 14 4M12 6v2M12 11v2M12 16v2"/></svg>','Cerca de la Panamericana Norte'],
-              ['<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21V3l8 3.5-8 3.5"/><path d="M5 21h8"/></svg>','Cerca del Villa California Country Club']],
+    sullana: [['<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round"><path d="M8 20 10 4M16 20 14 4M12 6v2M12 11v2M12 16v2"/></svg>','Al pie de la Panamericana Norte'],
+              ['<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21V3l8 3.5-8 3.5"/><path d="M5 21h8"/></svg>','Al costado de Villa California']],
     castilla: [[icPin,'A 6 minutos del óvalo de Chulucanas']],
     ejidos: [[icPin,'A 6 min del cruce de Av. Chulucanas con Av. José Aguilar Santisteban – Piura']]
   }[proy];
@@ -9420,7 +9420,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-121647';
+var APP_BUILD = '20261130-122236';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
