@@ -8749,16 +8749,18 @@ function genFit(outer){
     var ancho = window.matchMedia('(min-width:900px)').matches;
     outer.style.width = ''; outer.style.margin = ''; outer.style.minHeight = '0';
     var iwm = inner.offsetWidth, ihm = inner.offsetHeight;
-    var altoMax = ancho ? Math.max(460, Math.min(window.innerHeight - 150, 900)) : Math.max(360, Math.min(Math.round(window.innerHeight*0.62), ihm*outer.clientWidth/iwm));
+    var enLista = !!outer.closest('.mg-lista') && ui.interesadoProyecto === 'castilla';   // plano general de Castilla con lista de etapas: se muestra grande y completo
+    var altoMax = enLista ? (ancho ? Math.max(700, Math.min(Math.round(outer.clientWidth * 1.22), 1300)) : Math.max(420, Math.min(Math.round(outer.clientWidth * 1.4), 760)))
+      : (ancho ? Math.max(460, Math.min(window.innerHeight - 150, 900)) : Math.max(360, Math.min(Math.round(window.innerHeight*0.62), ihm*outer.clientWidth/iwm)));
     outer.style.height = altoMax+'px';
     var cwm = outer.clientWidth, chm = outer.clientHeight;
     var contain = Math.min(cwm/iwm, chm/ihm);                      // plano completo (limite al alejar)
     ui.genFitScale = contain;
     // Encuadre inicial: todas las etapas (y 16) a la vista; en escritorio el plano queda a la izquierda y la tarjeta flota en el espacio libre de la derecha
     var esCast = ui.interesadoProyecto === 'castilla';
-    var sIni = esCast ? (ancho ? Math.min(cwm/iwm, chm/(0.82*ihm)) : cwm/iwm) : contain;
+    var sIni = enLista ? contain : (esCast ? (ancho ? Math.min(cwm/iwm, chm/(0.82*ihm)) : cwm/iwm) : contain);
     sIni = Math.max(contain, sIni);
-    var yc = esCast ? (ancho ? 0.435 : 0.46) : 0.5;
+    var yc = (esCast && !enLista) ? (ancho ? 0.435 : 0.46) : 0.5;
     return genClamp({scale:sIni, x:0, y:chm/2 - yc*ihm*sIni}, cwm, chm);
   }
   if (!isFull){
@@ -9422,7 +9424,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-124848';
+var APP_BUILD = '20261130-125753';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
