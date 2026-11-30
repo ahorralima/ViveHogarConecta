@@ -1339,22 +1339,28 @@ html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
 .qm-hero-in h2{margin:0;font-size:1.9rem;line-height:1.12;color:#14305a;}
 .qm-hero-in h2 em{display:inline-block;font-style:normal;background:#2e7d32;color:#fff;padding:2px 12px 4px;border-radius:12px;margin-top:6px;white-space:nowrap;}
 .qm-hero-in p{margin:12px 0 0;color:#233;font-size:1rem;line-height:1.35;max-width:34ch;}
-.qm-chips{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 14px 14px;}
-.qm-chips div{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px -8px rgba(20,48,90,.35);color:#2e7d32;min-width:0;}
-.qm-chips svg{width:28px;height:28px;flex:none;}
+.qm-chips{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 12px;}
+.qm-chips div{display:flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:6px 10px;box-shadow:0 6px 18px -8px rgba(20,48,90,.35);color:#2e7d32;min-width:0;}
+.qm-chips svg{width:24px;height:24px;flex:none;}
 .qm-chips span{font-size:.74rem;color:#14305a;line-height:1.2;display:flex;flex-direction:column;}
 .qm-chips b{font-size:.84rem;}
 .qm-sec{margin:4px 0 14px;}.qm-sec h3{margin:0;font-size:1.5rem;color:#14305a;}.qm-sec p{margin:4px 0 0;color:#5b6b82;font-size:.95rem;}
 @media (min-width:900px){
-  .qm-hero{min-height:360px;display:flex;flex-direction:column;justify-content:space-between;}
+  .qm-hero{min-height:380px;display:flex;flex-direction:column;justify-content:space-between;}
   .qm-hero-in{padding:34px 40px 0;}
   .qm-hero-in .qm-logo{height:70px;}
   .qm-hero-in h2{font-size:3rem;}
   .qm-hero-in p{font-size:1.15rem;}
-  .qm-chips{grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 28px 24px;}
+  .qm-chips{grid-template-columns:repeat(4,1fr);gap:14px;padding:12px 28px 18px;}
+  .qm-chips div{padding:8px 14px;}
   .qm-chips span{font-size:.82rem;}.qm-chips b{font-size:1rem;}
   .qm-sec h3{font-size:1.8rem;}
 }
+@media (min-width:1400px){.qm{max-width:1400px;padding-left:40px;padding-right:40px;}.qm-hero{min-height:430px;}.qm-hero-in{padding-left:56px;}.qm-hero-in h2{font-size:3.4rem;}.qm-chips{padding-left:40px;padding-right:40px;}}
+/* tarjetas de proyecto uniformes */
+.qm-grid{align-items:stretch;}
+.qm-card .qm-txt{min-height:3.9em;}
+@media (min-width:900px){.qm-photo{aspect-ratio:4/3;}.qm-card{height:100%;}.qm-card .qm-txt{min-height:4.2em;}.qm-body h3{white-space:nowrap;}}
 .qm-pie{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;background:#fff;border-radius:20px;box-shadow:0 6px 22px -10px rgba(20,48,90,.25);padding:12px 4px;}
 .qm-pie div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#2e7d32;padding:0 4px;border-left:1px solid #e3e9f2;}
 .qm-pie div:first-child{border-left:0;}
@@ -8982,7 +8988,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-101224';
+var APP_BUILD = '20261130-101704';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
