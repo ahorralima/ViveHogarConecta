@@ -1361,6 +1361,17 @@ html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
 .qm-grid{align-items:stretch;}
 .qm-card .qm-txt{min-height:3.9em;}
 @media (min-width:900px){.qm-photo{aspect-ratio:4/3;}.qm-card{height:100%;}.qm-card .qm-txt{min-height:4.2em;}.qm-body h3{white-space:nowrap;}}
+/* Portada "Estoy interesado": a todo el ancho como el mockup */
+.qm-nav,.qm-hero{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);box-sizing:border-box;}
+.qm-nav{background:#fff;padding:8px max(16px,calc(50vw - 558px));box-shadow:0 2px 14px -8px rgba(20,48,90,.35);}
+.qm-hero{border-radius:0;margin-bottom:28px;}
+@media (max-width:899px){.qm-hero{min-height:430px;display:flex;flex-direction:column;justify-content:space-between;}.qm-hero-bg{object-position:70% 70%;}}
+.qm-hero::before{background:linear-gradient(90deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.25) 35%,rgba(255,255,255,0) 55%);}
+.qm-hero-bg{object-position:center 62%;}
+.qm-hero-in{padding-left:max(18px,calc(50vw - 558px));padding-right:18px;}
+.qm-chips{padding-left:max(16px,calc(50vw - 558px));padding-right:max(16px,calc(50vw - 558px));}
+@media (min-width:900px){.qm-hero{min-height:520px;}.qm-hero-in{padding-top:56px;}.qm-hero-in h2{font-size:3.3rem;}.qm-chips{padding-bottom:28px;}}
+@media (min-width:1400px){.qm-nav{padding-left:max(40px,calc(50vw - 660px));padding-right:max(40px,calc(50vw - 660px));}.qm-hero{min-height:560px;}.qm-hero-in{padding-left:max(40px,calc(50vw - 660px));}.qm-chips{padding-left:max(40px,calc(50vw - 660px));padding-right:max(40px,calc(50vw - 660px));}}
 .qm-pie{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;background:#fff;border-radius:20px;box-shadow:0 6px 22px -10px rgba(20,48,90,.25);padding:12px 4px;}
 .qm-pie div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#2e7d32;padding:0 4px;border-left:1px solid #e3e9f2;}
 .qm-pie div:first-child{border-left:0;}
@@ -4983,17 +4994,18 @@ function renderInteresadoElegir(){
   html += '<button type="button" class="back-btn" data-action="gate-back">← Volver</button>';
   var ic3 = 'width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
   html += '<div class="qm-nav"><img class="qm-nav-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
-    '<nav><a href="#qm-proys" data-qm-scroll="qm-proys">Proyectos</a><a href="#qm-confianza" data-qm-scroll="qm-confianza">Confianza</a></nav>'+
+    '<nav><a href="#qm-proys" data-qm-scroll="qm-proys">Proyectos</a><a href="#qm-confianza" data-qm-scroll="qm-confianza">Sobre nosotros</a><a href="#qm-confianza" data-qm-scroll="qm-confianza">Confianza</a><a href="'+waVisita('castilla','Hola, quiero información sobre Vive Hogar.')+'" target="_blank" rel="noopener">Contacto</a></nav>'+
     '<button type="button" class="qm-nav-cta" data-qm-scroll="qm-proys">Estoy interesado/a</button></div>';
   html += '<div class="qm-hero"><img class="qm-hero-bg" src="casas/hero-calle2.jpg?v=1" alt="Casas Vive Hogar" />'+
     '<div class="qm-hero-in">'+
     '<h2>Tu casa propia,<br><em>cada vez más cerca</em></h2>'+
     '<p>Proyectos de vivienda accesible, con respaldo y financiamiento.</p></div>'+
     '<div class="qm-chips" id="qm-confianza">'+
+      '<div><svg '+ic3+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+4,000</b>viviendas entregadas</span></div>'+
       '<div><svg '+ic3+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Respaldo del Fondo <b>MiVivienda</b></span></div>'+
       '<div><svg '+ic3+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span>Con título <b>de propiedad</b></span></div>'+
-      '<div><svg '+ic3+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Cuotas iniciales <b>desde 400 soles</b></span></div>'+
-      '<div><svg '+ic3+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+4,000</b>viviendas entregadas</span></div>'+
+      '<div><svg '+ic3+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Cuotas iniciales <b>desde S/ 400</b></span></div>'+
+
     '</div></div>';
   html += '<div class="qm-sec" id="qm-proys"><h3>Nuestros proyectos</h3><p>Conoce nuestros desarrollos y elige el proyecto ideal para ti y tu familia.</p></div>';
   html += '<div class="qm-grid">'+proys.map(function(x){
@@ -8988,7 +9000,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-101704';
+var APP_BUILD = '20261130-102307';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
