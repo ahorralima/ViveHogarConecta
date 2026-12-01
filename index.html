@@ -1424,7 +1424,8 @@ html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
 .vz-radios .chip::before{content:"";position:absolute;left:6px;top:50%;width:14px;height:14px;margin-top:-8px;border:2px solid #9aa8bd;border-radius:50%;box-sizing:border-box;}
 .vz-radios .chip.active{background:transparent;color:#7b2d8e;font-weight:700;}
 .vz-radios .chip.active::before{border-color:#7b2d8e;background:radial-gradient(#7b2d8e 40%,transparent 45%);}
-.vz-photo{margin:-16px -16px 12px;border-radius:18px 18px 0 0;overflow:hidden;}
+.vz-photo{margin:-16px -16px 12px;border-radius:18px 18px 0 0;overflow:hidden;position:relative;}
+.vz-ref{position:absolute;right:8px;bottom:6px;font-size:.66rem;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px;}
 .vz-photo img{width:100%;display:block;aspect-ratio:16/8;object-fit:cover;object-position:center 60%;}
 a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32;background:#fff;font-weight:700;border-radius:12px;padding:11px;text-decoration:none;margin-top:8px;}
 @media (max-width:899px){.vz-photo{display:none;}.vz .vz-note{display:none;}.vz .lote-legend{flex-direction:row;flex-wrap:wrap;}.vz-radios{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;}.vz-radios .chip{white-space:nowrap;}.vz .vz-card{max-height:56dvh;}a.vz-cta2{padding:9px;margin-top:6px;}.vz-side-t{display:none;}}
@@ -2929,6 +2930,16 @@ var TERRENO_REFERENCIAL = '62.5 m²';
 function areaProySpan(){ return '<span>'+TERRENO_REFERENCIAL+'</span>'; }
 function cargarAreaProy(){}
 var ETAPA_EN_VENTA = { castilla: '16', sullana: '5', ejidos: '4' };
+// Foto de la casa segun la vista del lote (pasaje, calle, esquina, parque). Mismo lote = misma foto siempre. Sin vista (interior) = foto de siempre.
+function fotoLoteTipo(l){
+  // Vistas reales: Calle, Pasaje, Parque, Lateral Parque, Esquina, Esquina con calle / parque / pasaje. Cualquier "esquina..." usa fotos de esquina.
+  var v = String((l && l.v) || '').trim().toLowerCase();
+  var t = v.indexOf('esquina') === 0 ? 'esquina' : v.indexOf('parque') >= 0 ? 'parque' : v.indexOf('pasaje') >= 0 ? 'pasaje' : v.indexOf('calle') >= 0 ? 'calle' : '';
+  if (!t) return '';
+  var cant = {pasaje:3, calle:4, esquina:4, parque:4}[t], h = 0, k = String((l && l.m) || '')+'|'+String((l && l.l) || '');
+  for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 9973;
+  return 'casas/tipos/'+t+'-'+((h % cant) + 1)+'.jpg';
+}
 function vzProy(){ var pr = planoProy(); return esVisitante() && (pr === 'castilla' || pr === 'sullana' || pr === 'ejidos'); }
 // Lotes disponibles de la etapa en venta (se cuentan de los lotes reales)
 var dispEtapaCache = {};
@@ -5880,7 +5891,7 @@ function renderMapaEtapa5Html(etapaN){
       var vTel = '+'+(VHS_WA_VISITA[planoProy()] || VHS_WHATSAPP);
       var vVisita = 'Hola, quiero agendar una visita para ver el lote Mz. '+lote.m+', Lt. '+String(lote.l).padStart(2,'0')+' de '+(PROY_NOMBRES[planoProy()] || '')+' (Etapa '+ETAPA_ACTUAL+').';
       html += '<div class="lote-detail-card vz-card">'+
-        '<div class="vz-photo"><img src="casas/entrega-fachada.jpg" alt="Casa Vive Hogar" /></div>'+
+        '<div class="vz-photo"><img src="'+(fotoLoteTipo(lote) || 'casas/entrega-fachada.jpg')+'" alt="Casa Vive Hogar" onerror="this.onerror=null;this.src=\'casas/entrega-fachada.jpg\'" />'+(fotoLoteTipo(lote) ? '<span class="vz-ref">Imagen referencial</span>' : '')+'</div>'+
         '<div class="vz-card-head"><span class="cuota-chip cuota-chip-ok">Disponible</span>'+
           '<button type="button" class="vz-card-x" data-action="interesado-lote" data-value="'+esc(lote.m+'|'+lote.l)+'" aria-label="Cerrar">✕</button></div>'+
         '<div class="vz-id">Mz. '+esc(lote.m)+' · Lt. '+esc(String(lote.l).padStart(2,'0'))+'</div>'+
@@ -9453,7 +9464,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261130-131951';
+var APP_BUILD = '20261201-121638';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
