@@ -4392,7 +4392,7 @@ setTimeout(gnSiguiente, 9000);
 function renderGate(){
   var ico = 'width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3f9a3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
   return '<div class="gn"><div class="gn-in">'+
-    '<div class="gn-herow"><picture><source media="(min-width:900px)" srcset="portada/portada_pc_hd.jpg" /><img class="gn-hero" src="portada/portada_hero_tel.jpg?v=2" alt="Vive Hogar Castilla" /></picture>'+GATE_FOTOS.map(function(src){ return '<img class="gn-alt" src="'+src+'" alt="Vive Hogar Castilla" />'; }).join('')+'<img class="gn-herologo" src="portada/logo_c_hd.png?v=2" alt="Vive Hogar" /></div>'+
+    '<div class="gn-herow"><picture><source media="(min-width:900px)" srcset="portada/portada_calle_pc.jpg" /><img class="gn-hero" src="portada/portada_calle_tel.jpg" alt="Vive Hogar Castilla" /></picture>'+GATE_FOTOS.map(function(src){ return '<img class="gn-alt" src="'+src+'" alt="Vive Hogar Castilla" />'; }).join('')+'<img class="gn-herologo" src="portada/logo_c_hd.png?v=2" alt="Vive Hogar" /></div>'+
     '<div class="gn-card">'+
       '<h1>Tu casa propia,<em>cada vez más cerca</em></h1>'+
       '<div class="gn-trust">'+
@@ -9464,7 +9464,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261201-121638';
+var APP_BUILD = '20261202-101252';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
