@@ -1422,7 +1422,7 @@ html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
 .vz-side-t{display:block;width:100%;font-size:.9rem;color:#14305a;}
 .vz .lote-legend{flex-direction:column;align-items:flex-start;gap:8px;}
 .vz .lote-filtros{background:#fff;border:1px solid #e3e9f2;}
-.vz-radios{flex-direction:column;align-items:stretch;gap:2px;}
+.vz-radios{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 16px;}
 .vz-radios .chip{background:transparent;border:0;box-shadow:none;border-radius:8px;text-align:left;padding:8px 6px 8px 28px;position:relative;font-size:.9rem;color:#233;}
 .vz-radios .chip::before{content:"";position:absolute;left:6px;top:50%;width:14px;height:14px;margin-top:-8px;border:2px solid #9aa8bd;border-radius:50%;box-sizing:border-box;}
 .vz-radios .chip.active{background:transparent;color:#7b2d8e;font-weight:700;}
@@ -1431,7 +1431,7 @@ html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
 .vz-ref{position:absolute;right:8px;bottom:6px;font-size:.66rem;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px;}
 .vz-photo img{width:100%;display:block;aspect-ratio:16/8;object-fit:cover;object-position:center 60%;}
 a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32;background:#fff;font-weight:700;border-radius:12px;padding:11px;text-decoration:none;margin-top:8px;}
-@media (max-width:899px){.vz-photo{display:none;}.vz .vz-note{display:none;}.vz .lote-legend{flex-direction:row;flex-wrap:wrap;}.vz-radios{flex-direction:row;flex-wrap:wrap;overflow-x:visible;}.vz-radios .chip{white-space:nowrap;}.vz .vz-card{max-height:56dvh;}a.vz-cta2{padding:9px;margin-top:6px;}.vz-side-t{display:none;}}
+@media (max-width:899px){.vz .vz-card .vz-photo{position:absolute;right:16px;top:52px;width:112px;margin:0;border-radius:12px;box-shadow:0 2px 8px rgba(20,48,90,.25);}.vz .vz-card .vz-photo img{aspect-ratio:4/3;}.vz .vz-card .vz-ref{font-size:.55rem;padding:1px 5px;right:4px;bottom:4px;}.vz .vz-card .vz-id,.vz .vz-card .vz-sub{padding-right:126px;}.vz .vz-card .vz-facts{margin-top:46px;}.vz .vz-note{display:none;}.vz .lote-legend{flex-direction:row;flex-wrap:wrap;}.vz-radios{flex-direction:row;flex-wrap:wrap;overflow-x:visible;}.vz-radios .chip{white-space:nowrap;}.vz .vz-card{max-height:56dvh;}a.vz-cta2{padding:9px;margin-top:6px;}.vz-side-t{display:none;}}
 @media (min-width:900px){
   .vz .mapa-vhs-detail{grid-template-columns:230px minmax(0,1fr) 360px;grid-template-rows:auto auto 1fr;}
   .vz .mapa-vhs-detail > .etapa5-header-sub,.vz .mapa-vhs-detail > .lote-hint-small{display:none;}
@@ -5321,6 +5321,11 @@ function renderEntornoChips(){
 
 var SEPARACION_LOTE = 500; // separación igual en todos los proyectos; el resto de la inicial se paga en cuotas
 var VHS_BFH_SULLANA = 47850;
+document.addEventListener('click', function(e){
+  var a3 = e.target.closest && e.target.closest('a.btn-casa3d');
+  if (!a3) return;
+  try { sessionStorage.setItem('ec_vuelta3d', JSON.stringify({p:ui.interesadoProyecto, s:ui.interesadoStep, e:ui.interesadoEtapaSel, l:ui.interesadoLoteSel, y:window.scrollY||0})); } catch(err){}
+}, true);
 var CUOTA_INICIAL_VISITA = 499; // cuota inicial que ve el visitante (decidido por Marcelo 2026-12-02)
 // Máximo de cuotas que acepta cada proyecto (confirmar el de Castilla, Ejidos y Lambayeque cuando haya planos)
 var VHS_CUOTAS_MAX = {sullana: 36, castilla: 36, ejidos: 36, lambayeque: 36};
@@ -5695,7 +5700,7 @@ function renderMapaEtapa5Html(etapaN){
     '<button type="button" class="btn btn-primary e5-b-go" data-action="etapa5-buscar">Ir</button></div>'+
     (ui.etapa5BuscarMsg ? '<div class="e5-b-msg">'+esc(ui.etapa5BuscarMsg)+'</div>' : '');
   }
-  html += '<div class="lote-legend">'+
+  if (!(appGate === 'interesado' && !esVisitante() && !modoAsesor())) html += '<div class="lote-legend">'+
     (esVisitante() ? '<b class="vz-side-t">Disponibilidad</b><span><i class="lote-dot lote-dot-ok"></i> Disponibles ('+etapa5Disponibles+')</span><span><i class="lote-dot lote-dot-neutral"></i> No disponibles ('+(ETAPA5_LOTES_PLANO.length - etapa5Disponibles)+')</span>'
       : '<span><i class="lote-dot lote-dot-ok"></i> Disponible</span><span><i class="lote-dot lote-dot-sep"></i> Separada</span><span><i class="lote-dot lote-dot-neutral"></i> Vendida</span>'+
         '<span><i class="lote-dot lote-dot-sel"></i> Seleccionado</span>')+
@@ -9462,18 +9467,29 @@ async function init(){
     ui.interesadoStep = 'mapa';
     asesorCargarPanel();
   }
+  try {
+    var v3 = JSON.parse(sessionStorage.getItem('ec_vuelta3d') || 'null');
+    sessionStorage.removeItem('ec_vuelta3d');
+    if (v3 && v3.p && appGate === 'interesado'){
+      ui.interesadoProyecto = v3.p; ui.interesadoStep = v3.s || 'bienvenida';
+      ui.interesadoEtapaSel = v3.e || null; ui.interesadoLoteSel = v3.l || null;
+      ui.showSplash = false;
+      window.__ecVuelta3dY = v3.y || 0;
+    }
+  } catch(err){}
   asesorIniciarRelojes();
   await apagadaVerificar();
   if (apagadaOn) return;
   await refreshServicios();
   loading = false;
   render();
+  if (window.__ecVuelta3dY){ var y3 = window.__ecVuelta3dY; window.__ecVuelta3dY = 0; setTimeout(function(){ window.scrollTo(0, y3); }, 50); }
   setTimeout(function(){ ui.showSplash = false; render(); }, 1600);
 }
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261202-105551';
+var APP_BUILD = '20261202-111007';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
