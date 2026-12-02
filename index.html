@@ -242,6 +242,9 @@ a.btn-secondary{text-decoration:none;}
 .vz-facts div{background:#f3f6fb;border-radius:12px;padding:8px 10px;}
 .vz-facts span{display:block;font-size:.72rem;color:var(--ink-soft);}
 .vz-facts b{font-size:1rem;color:#14305a;}
+.vz-inicial{display:flex;justify-content:space-between;align-items:center;background:#e8f5e9;border:1px solid #b7dfba;border-radius:12px;padding:10px 14px;margin:0 0 12px;}
+.vz-inicial span{font-weight:700;color:#1b5e20;}
+.vz-inicial b{font-size:1.25rem;color:#1b5e20;}
 .vz-note{font-size:.85rem;color:var(--ink-soft);margin:0 0 12px;line-height:1.35;}
 a.vz-cta{display:block;text-align:center;background:#2e7d32;color:#fff;font-weight:800;border-radius:12px;padding:14px;text-decoration:none;font-size:1rem;}
 .vz-empty{background:#fff;border:1px dashed #cfd9e6;border-radius:18px;padding:18px;color:var(--ink-soft);}
@@ -1428,7 +1431,7 @@ html[data-visita="1"] .lote-hint-small{font-size:.9rem;color:var(--ink-soft);}
 .vz-ref{position:absolute;right:8px;bottom:6px;font-size:.66rem;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px;}
 .vz-photo img{width:100%;display:block;aspect-ratio:16/8;object-fit:cover;object-position:center 60%;}
 a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32;background:#fff;font-weight:700;border-radius:12px;padding:11px;text-decoration:none;margin-top:8px;}
-@media (max-width:899px){.vz-photo{display:none;}.vz .vz-note{display:none;}.vz .lote-legend{flex-direction:row;flex-wrap:wrap;}.vz-radios{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;}.vz-radios .chip{white-space:nowrap;}.vz .vz-card{max-height:56dvh;}a.vz-cta2{padding:9px;margin-top:6px;}.vz-side-t{display:none;}}
+@media (max-width:899px){.vz-photo{display:none;}.vz .vz-note{display:none;}.vz .lote-legend{flex-direction:row;flex-wrap:wrap;}.vz-radios{flex-direction:row;flex-wrap:wrap;overflow-x:visible;}.vz-radios .chip{white-space:nowrap;}.vz .vz-card{max-height:56dvh;}a.vz-cta2{padding:9px;margin-top:6px;}.vz-side-t{display:none;}}
 @media (min-width:900px){
   .vz .mapa-vhs-detail{grid-template-columns:230px minmax(0,1fr) 360px;grid-template-rows:auto auto 1fr;}
   .vz .mapa-vhs-detail > .etapa5-header-sub,.vz .mapa-vhs-detail > .lote-hint-small{display:none;}
@@ -1451,7 +1454,9 @@ a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32
 .lp-lb-n{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.8rem;line-height:1;cursor:pointer;}
 .lp-lb-prev{left:12px;}.lp-lb-next{right:12px;}
 /* Ficha de Castilla con foto de dron (mockup) */
+.lpc-cta-s{display:none;}
 .lpc-navt{font-weight:800;color:#14305a;font-size:1.05rem;border-left:1px solid #d5dde9;padding-left:14px;margin-left:4px;white-space:nowrap;}
+@media (max-width:600px){.lpc-cta-l{display:none;}.lpc-cta-s{display:inline;}.lpc-nav{gap:8px;}.lpc-nav .qm-nav-logo{height:44px;}.lpc-navt{font-size:.85rem;padding-left:8px;margin-left:0;min-width:0;white-space:normal;line-height:1.1;}.lpc-nav .qm-nav-cta{padding:10px 12px;white-space:nowrap;}}
 .lpc-hero{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;margin:6px 0 14px;background:#2a3b4a;}
 .lpc-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .lpc-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,28,40,.78) 0%,rgba(15,28,40,.35) 45%,rgba(15,28,40,0) 70%);z-index:1;}
@@ -5316,6 +5321,7 @@ function renderEntornoChips(){
 
 var SEPARACION_LOTE = 500; // separación igual en todos los proyectos; el resto de la inicial se paga en cuotas
 var VHS_BFH_SULLANA = 47850;
+var CUOTA_INICIAL_VISITA = 499; // cuota inicial que ve el visitante (decidido por Marcelo 2026-12-02)
 // Máximo de cuotas que acepta cada proyecto (confirmar el de Castilla, Ejidos y Lambayeque cuando haya planos)
 var VHS_CUOTAS_MAX = {sullana: 36, castilla: 36, ejidos: 36, lambayeque: 36};
 // Adelanto que el cliente deja ahora (modalidad personalizada); solo dígitos
@@ -5370,7 +5376,7 @@ function renderInteresadoElegir(){
   var ic3 = 'width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
   html += '<div class="qm-nav"><img class="qm-nav-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+
     '<nav><a href="#qm-proys" data-qm-scroll="qm-proys">Proyectos</a></nav>'+
-    '<button type="button" class="qm-nav-cta" data-qm-scroll="qm-proys">Estoy interesado/a</button></div>';
+    '<button type="button" class="qm-nav-cta" data-qm-scroll="qm-proys">Ver proyectos</button></div>';
   html += '<div class="qm-hero"><img class="qm-hero-bg" src="casas/portada-interesado.jpg" alt="Casas Vive Hogar" />'+
     '<div class="qm-hero-in">'+
     '<h2>Tu casa propia,<br><em>cada vez más cerca</em></h2>'+
@@ -5379,7 +5385,7 @@ function renderInteresadoElegir(){
       '<div><svg '+ic3+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+4,000</b>viviendas entregadas</span></div>'+
       '<div><svg '+ic3+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Respaldo del Fondo <b>MiVivienda</b></span></div>'+
       '<div><svg '+ic3+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span>Con título <b>de propiedad</b></span></div>'+
-      '<div><svg '+ic3+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Cuotas iniciales <b>desde S/ 400</b></span></div>'+
+      '<div><svg '+ic3+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Cuotas iniciales <b>desde S/ 499</b></span></div>'+
 
     '</div></div>';
   html += '<div class="qm-sec" id="qm-proys"><h3>Nuestros proyectos</h3><p>Conoce nuestros desarrollos y elige el proyecto ideal para ti y tu familia.</p></div>';
@@ -5433,7 +5439,7 @@ function renderProyectoLanding(){
   if (proy === 'castilla'){
     html += '<div class="qm-nav lpc-nav"><img class="qm-nav-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" /><span class="lpc-navt">Vive Hogar Castilla</span>'+
       '<nav><a href="#" data-action="interesado-cambiar-proyecto">Proyectos</a><a href="#lpc-feat" data-qm-scroll="lpc-feat">Nosotros</a><a href="#lp-confianza" data-qm-scroll="lp-confianza">Confianza</a></nav>'+
-      '<a class="qm-nav-cta" style="text-decoration:none;" href="'+waVisita('castilla','Hola, estoy interesado en Vive Hogar Castilla.')+'" target="_blank" rel="noopener">Estoy interesado/a</a></div>';
+      '<a class="qm-nav-cta" style="text-decoration:none;" href="'+waVisita('castilla','Hola, estoy interesado en Vive Hogar Castilla.')+'" target="_blank" rel="noopener"><span class="lpc-cta-l">Estoy interesado/a</span><span class="lpc-cta-s">Me interesa</span></a></div>';
   } else {
   html += '<div class="qm-nav"><img class="qm-nav-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" />'+(proy === 'castilla' ? '<span class="lpc-navt">Vive Hogar Castilla</span>' : '')+
     '<nav><a href="#" data-action="interesado-cambiar-proyecto">Proyectos</a>'+navLinks+'<a href="'+waVisita(proy,'Hola, quiero información sobre '+(PROY_NOMBRES[proy] || 'Vive Hogar'))+'" target="_blank" rel="noopener">Contacto</a></nav>'+
@@ -5903,7 +5909,8 @@ function renderMapaEtapa5Html(etapaN){
           '<div><span>Vista</span><b>'+(lote.v ? esc(lote.v.charAt(0).toUpperCase()+lote.v.slice(1).toLowerCase()) : 'Interior')+'</b></div>'+
           '<div><span>Vivienda</span><b>25 m²</b></div>'+
         '</div>'+
-        '<p class="vz-note">Un asesor te cuenta los precios y las formas de pago.</p>'+
+        '<div class="vz-inicial"><span>Cuota inicial</span><b>'+fmtMoney(CUOTA_INICIAL_VISITA)+'</b></div>'+
+        '<p class="vz-note">Un asesor te cuenta el resto de las formas de pago.</p>'+
         '<a class="btn vz-cta" href="'+waVisita(planoProy(), vMsg)+'" target="_blank" rel="noopener">Hablar con un asesor</a>'+
         '<a class="vz-cta2" href="'+waVisita(planoProy(), vVisita)+'" target="_blank" rel="noopener">Agendar una visita</a>'+
         '<a class="vz-cta2" href="tel:'+vTel+'">Llamar ahora</a>'+
@@ -9466,7 +9473,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261202-101534';
+var APP_BUILD = '20261202-105551';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
