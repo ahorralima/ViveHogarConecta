@@ -1454,6 +1454,17 @@ a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32
 .lp-lb-n{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.8rem;line-height:1;cursor:pointer;}
 .lp-lb-prev{left:12px;}.lp-lb-next{right:12px;}
 /* Ficha de Castilla con foto de dron (mockup) */
+.qm-tour-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#fff;color:#14305a;border:2px solid #14305a;border-radius:12px;padding:10px 16px;font-weight:700;font-size:.95rem;font-family:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(20,48,90,.18);}
+.qm-tour-btn:focus-visible,.tour-x:focus-visible,.tour-ok:focus-visible{outline:3px solid #7b2d8e;outline-offset:2px;}
+.tour-bg{position:fixed;inset:0;z-index:300;background:rgba(10,20,40,.72);display:flex;align-items:center;justify-content:center;padding:12px;}
+.tour-box{background:#fff;border-radius:18px;width:min(560px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:16px;box-sizing:border-box;position:relative;}
+.tour-box h2{margin:0 44px 10px 0;font-size:1.15rem;color:#14305a;}
+.tour-x{position:absolute;top:10px;right:10px;border:0;background:#eef2f8;color:#14305a;font-weight:800;border-radius:999px;min-width:44px;height:44px;font-size:1.1rem;cursor:pointer;}
+.tour-video{width:100%;max-height:60dvh;border-radius:12px;background:#000;display:block;}
+.tour-vacio{background:#f3f6fb;border:2px dashed #b8c6dc;border-radius:12px;padding:22px 14px;text-align:center;color:#14305a;font-weight:600;}
+.tour-pasos{margin:12px 0 0;padding-left:20px;color:#233;font-size:.95rem;line-height:1.45;}
+.tour-pasos li{margin-bottom:4px;}
+.tour-ok{display:block;width:100%;margin-top:12px;border:0;border-radius:12px;background:#2e7d32;color:#fff;font-weight:700;font-size:1rem;font-family:inherit;padding:13px;cursor:pointer;}
 .lpc-cta-s{display:none;}
 .lpc-navt{font-weight:800;color:#14305a;font-size:1.05rem;border-left:1px solid #d5dde9;padding-left:14px;margin-left:4px;white-space:nowrap;}
 @media (max-width:600px){.lpc-cta-l{display:none;}.lpc-cta-s{display:inline;}.lpc-nav{gap:8px;}.lpc-nav .qm-nav-logo{height:44px;}.lpc-navt{font-size:.85rem;padding-left:8px;margin-left:0;min-width:0;white-space:normal;line-height:1.1;}.lpc-nav .qm-nav-cta{padding:10px 12px;white-space:nowrap;}}
@@ -4400,7 +4411,7 @@ setTimeout(gnSiguiente, 9000);
 function renderGate(){
   var ico = 'width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3f9a3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
   return '<div class="gn"><div class="gn-in">'+
-    '<div class="gn-herow"><picture><source media="(min-width:900px)" srcset="portada/portada_calle_pc.jpg" /><img class="gn-hero" src="portada/portada_calle_tel.jpg" alt="Vive Hogar Castilla" /></picture>'+GATE_FOTOS.map(function(src){ return '<img class="gn-alt" src="'+src+'" alt="Vive Hogar Castilla" />'; }).join('')+'<img class="gn-herologo" src="portada/logo_c_hd.png?v=2" alt="Vive Hogar" /></div>'+
+    '<div class="gn-herow"><picture><source media="(min-width:900px)" srcset="portada/portada_pc_hd.jpg" /><img class="gn-hero" src="portada/portada_hero_tel.jpg?v=2" alt="Vive Hogar Castilla" /></picture>'+GATE_FOTOS.map(function(src){ return '<img class="gn-alt" src="'+src+'" alt="Vive Hogar Castilla" />'; }).join('')+'<img class="gn-herologo" src="portada/logo_c_hd.png?v=2" alt="Vive Hogar" /></div>'+
     '<div class="gn-card">'+
       '<h1>Tu casa propia,<em>cada vez más cerca</em></h1>'+
       '<div class="gn-trust">'+
@@ -5326,6 +5337,53 @@ document.addEventListener('click', function(e){
   if (!a3) return;
   try { sessionStorage.setItem('ec_vuelta3d', JSON.stringify({p:ui.interesadoProyecto, s:ui.interesadoStep, e:ui.interesadoEtapaSel, l:ui.interesadoLoteSel, y:window.scrollY||0})); } catch(err){}
 }, true);
+var TOUR_VIDEO = 'portada/conoce-web.mp4', TOUR_SUBS = 'portada/conoce-web.vtt';
+function abrirTour(origen){
+  if (document.getElementById('tour-modal')) return;
+  var prevFoco = origen || document.activeElement;
+  var bg = document.createElement('div');
+  bg.className = 'tour-bg'; bg.id = 'tour-modal';
+  bg.innerHTML = '<div class="tour-box" role="dialog" aria-modal="true" aria-labelledby="tour-t">'+
+    '<button type="button" class="tour-x" aria-label="Cerrar el video">✕</button>'+
+    '<h2 id="tour-t">Conoce la web en 30 segundos</h2>'+
+    '<div id="tour-media"><div class="tour-vacio" role="status">El video estará disponible muy pronto. Mientras tanto, mira el resumen de abajo.</div></div>'+
+    '<ol class="tour-pasos"><li><b>Proyectos:</b> toca «Ver proyecto» en Castilla, Sullana o Ejidos.</li>'+
+    '<li><b>Ubicación:</b> dentro del proyecto, baja hasta «Cómo llegar» para ver el mapa.</li>'+
+    '<li><b>Las casas:</b> toca «Ver mapa del proyecto» o «Conocer la vivienda» para ver lotes, fotos y recorrido 3D.</li>'+
+    '<li><b>Explora</b> los proyectos y escríbenos por WhatsApp si tienes dudas.</li></ol>'+
+    '<button type="button" class="tour-ok">Explorar los proyectos</button></div>';
+  document.body.appendChild(bg);
+  var prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+  var box = bg.querySelector('.tour-box');
+  function cerrar(){
+    var v = bg.querySelector('video'); if (v) try { v.pause(); } catch(e){}
+    document.removeEventListener('keydown', teclas, true);
+    bg.remove(); document.body.style.overflow = prevOverflow;
+    if (prevFoco && prevFoco.focus) try { prevFoco.focus(); } catch(e){}
+  }
+  function teclas(e){
+    if (e.key === 'Escape'){ e.preventDefault(); cerrar(); return; }
+    if (e.key !== 'Tab') return;
+    var f = [].slice.call(box.querySelectorAll('button,video[controls],a[href],[tabindex]:not([tabindex="-1"])')).filter(function(x){ return x.offsetParent !== null; });
+    if (!f.length) return;
+    var a = f[0], z = f[f.length-1];
+    if (e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
+    else if (!box.contains(document.activeElement)){ e.preventDefault(); a.focus(); }
+  }
+  document.addEventListener('keydown', teclas, true);
+  bg.querySelector('.tour-x').addEventListener('click', cerrar);
+  bg.querySelector('.tour-ok').addEventListener('click', function(){ cerrar(); var el = document.getElementById('qm-proys'); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); });
+  bg.addEventListener('click', function(e){ if (e.target === bg) cerrar(); });
+  bg.querySelector('.tour-x').focus();
+  // Si el archivo de video ya existe se muestra con controles (sin reproducción automática ni sonido); si no, queda el aviso.
+  fetch(TOUR_VIDEO, {method:'HEAD', cache:'no-cache'}).then(function(r){
+    if (!r.ok || !document.getElementById('tour-modal')) return;
+    document.getElementById('tour-media').innerHTML = '<video class="tour-video" controls playsinline preload="none" aria-label="Video: cómo recorrer la web">'+
+      '<source src="'+TOUR_VIDEO+'" type="video/mp4"><track kind="subtitles" srclang="es" label="Español" src="'+TOUR_SUBS+'" default>'+
+      'Tu navegador no puede reproducir este video.</video>';
+  }).catch(function(){});
+}
 var CUOTA_INICIAL_VISITA = 499; // cuota inicial que ve el visitante (decidido por Marcelo 2026-12-02)
 // Máximo de cuotas que acepta cada proyecto (confirmar el de Castilla, Ejidos y Lambayeque cuando haya planos)
 var VHS_CUOTAS_MAX = {sullana: 36, castilla: 36, ejidos: 36, lambayeque: 36};
@@ -5385,7 +5443,9 @@ function renderInteresadoElegir(){
   html += '<div class="qm-hero"><img class="qm-hero-bg" src="casas/portada-interesado.jpg" alt="Casas Vive Hogar" />'+
     '<div class="qm-hero-in">'+
     '<h2>Tu casa propia,<br><em>cada vez más cerca</em></h2>'+
-    '<p>Proyectos de vivienda accesible, con respaldo y financiamiento.</p></div>'+
+    '<p>Proyectos de vivienda accesible, con respaldo y financiamiento.</p>'+
+    (betaVisitante() ? '<button type="button" class="qm-tour-btn" data-action="tour-abrir" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Conoce la web en 30 segundos</button>' : '')+
+    '</div>'+
     '<div class="qm-chips" id="qm-confianza">'+
       '<div><svg '+ic3+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+4,000</b>viviendas entregadas</span></div>'+
       '<div><svg '+ic3+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Respaldo del Fondo <b>MiVivienda</b></span></div>'+
@@ -5410,7 +5470,7 @@ function renderInteresadoElegir(){
   html += '<div class="qm-pie">'+
     '<div><svg '+ic2+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span>Con título de propiedad y todos los servicios: agua, luz y desagüe</span></div>'+
     '<div><svg '+ic2+'><path d="M12 3c3 4 5 6.6 5 9.5a5 5 0 0 1-10 0C7 9.600 9 7 12 3z"/><path d="M4 4l16 16"/></svg><span>Casas no inundables: contamos con drenaje pluvial</span></div>'+
-    '<div><svg '+ic2+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Con cuotas iniciales desde 400 soles</span></div>'+
+    '<div><svg '+ic2+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Con cuotas iniciales desde 499 soles</span></div>'+
     '<div><svg '+ic2+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Con respaldo del Fondo MiVivienda</span></div>'+
   '</div>';
   html += '</div>';
@@ -7141,6 +7201,8 @@ document.addEventListener('click', async function(ev){
       window.scrollTo(0,0);
       render();
     }
+  } else if (action === 'tour-abrir'){
+    abrirTour(t);
   } else if (action === 'interesado-proyecto'){
     ui.interesadoProyecto = t.getAttribute('data-value');
     ui.interesadoEtapaSel = null; ui.genFocus = false; ui.genZoom = null; ui.interesadoLoteSel = null;
@@ -9489,7 +9551,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261202-111007';
+var APP_BUILD = '20261203-130647';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
