@@ -3172,8 +3172,70 @@ function cosIdx(){
 }
 function cosSetIdx(arr){ ui.cosMeses = arr.map(function(k){ return ui.cosData.meses[k]; }); if (arr.length) ui.cosAnio = ui.cosMeses[arr.length - 1].slice(0, 4); }
 function cosRender(){ var y = window.pageYOffset || 0; render(); window.scrollTo(0, y); }
+ui.cosGas = {};
+function cosGasCargar(proy){
+  if (proy !== 'sullana' || ui.cosGas[proy] !== undefined) return;
+  ui.cosGas[proy] = null;
+  function ok(d){ ui.cosGas[proy] = d || false; if (ui.cosVer) render(); }
+  var local = (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+  function archivo(){ fetch('costos_sullana_gastos.json?v=' + Date.now()).then(function(r){ if (!r.ok) throw new Error('x'); return r.json(); }).then(ok).catch(function(){ ok(false); }); }
+  var comoAsesor = ui.cosVer && asesoraPin && asesoraIdActual;
+  if (!comoAsesor && !sessionToken){ if (local) archivo(); else ok(false); return; }
+  (comoAsesor ? sb.rpc('ec_costos_get_asesor', { p_id: asesoraIdActual, p_pin: asesoraPin, p_proyecto: 'sullana_gastos' })
+              : sb.rpc('ec_costos_get', { p_token: sessionToken, p_proyecto: 'sullana_gastos' })).then(function(r){
+    var d = r.data;
+    if (d && d.ok && d.datos){ ok(d.datos); return; }
+    if (local){ archivo(); return; }
+    ok(false);
+  });
+}
+function cosGasHtml(){
+  var g = ui.cosGas[ui.cosProy || 'sullana'];
+  if (!g) return '';
+  var F = g.filas.map(function(a){ return { f: a[0], m: a[0].slice(0, 7), ac: a[1], td: a[2], nu: a[3], cc: (/COMPRA DOLAR/i.test(a[8]) ? 'fx' : String(a[4])), mn: a[5], us: a[6], bn: a[7], gl: a[8] }; });
+  var ccN = g.cc, ccK = ['941110', '951110', '971110', '101101'].filter(function(k){ return ccN[k]; }).concat(['fx']);
+  var ccCorto = { '941110': 'Administración', '951110': 'Ventas', '971110': 'Financieros', '101101': 'Vive Hogar', 'fx': 'Compra de US$ (Diners)' };
+  var meses = []; F.forEach(function(x){ if (meses.indexOf(x.m) < 0) meses.push(x.m); }); meses.sort();
+  var fm = ui.cosGasMes || '', fc = ui.cosGasCc || '', q = String(ui.cosGasQ || '').toLowerCase().trim();
+  function pasa(x, sinMes){ return (sinMes || !fm || x.m === fm) && (!fc || x.cc === fc) && (!q || (x.ac + ' ' + x.gl + ' ' + x.nu).toLowerCase().indexOf(q) >= 0); }
+  var SS = function(n){ return cosS(n); }, US = function(n){ return 'US$ ' + Math.round(Number(n) || 0).toLocaleString('es-PE'); };
+  var T = F.filter(function(x){ return pasa(x); });
+  var tMn = 0, tUs = 0; T.forEach(function(x){ if (x.cc !== 'fx' || fc === 'fx'){ tMn += x.mn; tUs += x.us; } });
+  // tabla mensual por centro de costo (respeta filtro de centro y búsqueda)
+  var cols = ccK.concat(['otros']);
+  var mm = {}; meses.forEach(function(m){ mm[m] = {}; });
+  F.filter(function(x){ return pasa(x, true); }).forEach(function(x){ var k = ccK.indexOf(x.cc) >= 0 ? x.cc : 'otros'; mm[x.m][k] = (mm[x.m][k] || 0) + x.mn; });
+  var colTot = {}, gt = 0;
+  var filas = meses.map(function(m){
+    var t = 0; cols.forEach(function(k){ var v = mm[m][k] || 0; if (k !== 'fx') t += v; colTot[k] = (colTot[k] || 0) + v; }); gt += t;
+    return '<tr' + (fm === m ? ' style="background:#eef4ff"' : '') + '><td>' + esc(cosMesTxt(m)) + '</td>' + cols.map(function(k){ return '<td>' + (mm[m][k] ? SS(mm[m][k]) : '—') + '</td>'; }).join('') + '<td><b>' + SS(t) + '</b></td></tr>';
+  }).join('');
+  var head = '<tr><th>Mes</th>' + cols.map(function(k){ return '<th>' + (k === 'otros' ? 'Otros' : esc(ccCorto[k])) + '</th>'; }).join('') + '<th>Total sin US$</th></tr>';
+  var foot = '<tr class="cs-ejb-tot"><td>Total</td>' + cols.map(function(k){ return '<td>' + SS(colTot[k] || 0) + '</td>'; }).join('') + '<td>' + SS(gt) + '</td></tr>';
+  // top acreedores
+  var ac = {}; T.forEach(function(x){ if (x.cc !== 'fx' || fc === 'fx') ac[x.ac] = (ac[x.ac] || 0) + x.mn; });
+  var top = Object.keys(ac).map(function(k){ return [k, ac[k]]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 10);
+  var mx = top.length ? top[0][1] : 1;
+  var topH = top.map(function(t){ return '<div style="margin:5px 0;font-size:.82rem"><div style="display:flex;justify-content:space-between;gap:8px"><span>' + esc(t[0]) + '</span><b>' + SS(t[1]) + '</b></div><div style="height:6px;background:#e8eef7;border-radius:3px"><div style="height:6px;width:' + Math.max(2, Math.round(t[1] / mx * 100)) + '%;background:#2f6fd0;border-radius:3px"></div></div></div>'; }).join('');
+  // detalle
+  var det = T.slice().sort(function(a, b){ return b.mn - a.mn; }).slice(0, 40).map(function(x){
+    return '<tr><td>' + x.f.slice(8) + '/' + x.f.slice(5, 7) + '</td><td style="text-align:left;white-space:normal;min-width:150px">' + esc(x.ac) + '<br><span style="color:#7a8aa0;font-size:.72rem">' + esc(x.gl) + '</span></td><td>' + esc(ccCorto[x.cc] || '—') + '</td><td><b>' + (x.mn ? SS(x.mn) : US(x.us)) + '</b></td></tr>';
+  }).join('');
+  var sel = function(key, lab, opts, cur){ return '<div class="pbi-f"><label>' + lab + '</label><select data-ui="' + key + '" data-rerender="1"><option value="">Todos</option>' + opts.map(function(o){ return '<option value="' + o[0] + '"' + (String(o[0]) === String(cur) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>'; };
+  return '<div class="cob-card"><div class="cob-tit">Pagos realizados — Sullana<span class="cs-gt">' + '1 ene – 24 ago 2026' + ' · tesorería</span></div>' +
+    '<div class="pbi-fs">' + sel('cosGasMes', 'Mes', meses.map(function(m){ return [m, cosMesTxt(m)]; }), fm) + sel('cosGasCc', 'Tipo de gasto', ccK.map(function(k){ return [k, ccCorto[k]]; }), fc) + '</div>' +
+    '<input class="cob-busca" type="search" placeholder="Buscar proveedor o detalle…" value="' + esc(ui.cosGasQ || '') + '" data-ui="cosGasQ" data-rerender="1" />' +
+    '<div style="display:flex;gap:10px;margin:10px 0;flex-wrap:wrap"><div style="flex:1;min-width:130px;background:#14305a;color:#fff;border-radius:10px;padding:10px"><div style="font-size:.72rem;opacity:.8">Pagado en soles</div><div style="font-size:1.25rem;font-weight:800;white-space:nowrap">' + SS(tMn) + '</div></div>' +
+    '<div style="flex:1;min-width:130px;background:#2f6fd0;color:#fff;border-radius:10px;padding:10px"><div style="font-size:.72rem;opacity:.8">Pagado en dólares</div><div style="font-size:1.25rem;font-weight:800;white-space:nowrap">' + US(tUs) + '</div></div>' +
+    '<div style="flex:1;min-width:130px;background:#eef2f8;border-radius:10px;padding:10px"><div style="font-size:.72rem;color:#5b6b82">Pagos</div><div style="font-size:1.25rem;font-weight:800;color:#14305a">' + T.length + '</div></div></div>' +
+    '<div class="cob-tit" style="font-size:.9rem">Gasto por mes y tipo</div><div class="cs-ejb-w"><table class="cs-ejb">' + head + filas + foot + '</table></div>' +
+    '<div class="cob-tit" style="font-size:.9rem;margin-top:12px">Quién recibió más</div>' + (topH || '<div class="cs-nota">Sin pagos con ese filtro.</div>') +
+    '<div class="cob-tit" style="font-size:.9rem;margin-top:12px">Pagos más grandes' + (T.length > 40 ? ' (40 de ' + T.length + ')' : '') + '</div><div class="cs-ejb-w"><table class="cs-ejb"><tr><th>Día</th><th style="text-align:left">Proveedor</th><th>Tipo</th><th>Monto</th></tr>' + det + '</table></div>' +
+    '<div class="cs-nota">Fuente: Reporte de pagos efectuados (tesorería), Promotora Sullana S.A.C., del 1 de enero al 24 de agosto de 2026. Los pagos hechos en dólares aparecen en US$. "Compra de US$ (Diners)" son 12 pagos por S/ 183,532 que NO se suman al total hasta confirmar si son gasto real o solo cambio de moneda. Solo lo ven las personas autorizadas.</div></div>';
+}
 function cosCargar(){
   var proy = ui.cosProy || 'sullana';
+  cosGasCargar(proy);
   function listo(d){
     ui.cosCache[proy] = d; ui.cosData = d; ui.cosErr = ''; cosRealCargar(proy);
     if (!cosIdx().length && !ui.cosPre){
@@ -3326,6 +3388,7 @@ function renderCostosHtml(){
         '<span class="cs-res-b"><i style="width:' + Math.min(100, pc) + '%"></i></span></button>' +
         (ab ? '<div class="cs-res-d">' + r.partidas.filter(function(x){ return x.v > 0.5; }).map(function(x){ return '<div><span>' + esc(x.n) + '</span><b>' + cosS(x.v) + '</b></div>'; }).join('') + '</div>' : '');
     }).join('') + '<div class="cs-nota">Toca un grupo para ver sus partidas.</div></div>';
+  h += cosGasHtml();
   // etapas (varias)
   h += '<div class="cs-lab">Etapas <span>(toca varias para sumarlas)</span></div><div class="cob-chips"><button type="button" class="cob-chip' + (!sel.length ? ' on' : '') + '" data-action="cos-etapa" data-value="todas">Todas</button>' +
     d.bloques.map(function(b){ return '<button type="button" class="cob-chip' + (sel.indexOf(b.id) >= 0 ? ' on' : '') + '" data-action="cos-etapa" data-value="' + esc(b.id) + '">' + esc(b.id.replace('Etapas ', 'Et. ').replace('Etapa ', 'Et. ')) + '</button>'; }).join('') + '</div>';
@@ -9551,7 +9614,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261203-130647';
+var APP_BUILD = '20261203-202200';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
