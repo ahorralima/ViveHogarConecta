@@ -415,6 +415,8 @@ html[data-visita="1"] .vz-facts div{background:var(--crema);border:1px solid var
 html[data-visita="1"] .vz-inicial{background:var(--terracota-fuerte);border:0;border-radius:var(--r-m);padding:12px 16px;}
 html[data-visita="1"] .vz-inicial span,html[data-visita="1"] .vz-inicial b{color:#fff;}
 html[data-visita="1"] .vz-inicial b{font-size:1.5rem;font-family:var(--font-display);font-weight:800;}
+html[data-visita="1"] .vz-inicial span{display:flex;flex-direction:column;line-height:1.2;font-size:1.05rem;}
+html[data-visita="1"] .vz-inicial small{font-size:.74rem;font-weight:600;opacity:.92;}
 html[data-visita="1"] a.vz-cta{background:var(--bosque);border-radius:var(--r-m);padding:16px;font-size:1.05rem;box-shadow:0 12px 24px -12px rgba(31,90,60,.75);}
 html[data-visita="1"] a.vz-cta2{border:2px solid var(--bosque);color:var(--bosque);background:transparent;border-radius:var(--r-m);padding:12px;}
 html[data-visita="1"] a.vz-cta2 + a.vz-cta2{border-color:transparent;background:var(--arena);}
@@ -3171,13 +3173,20 @@ function cargarAreaProy(){}
 var ETAPA_EN_VENTA = { castilla: '16', sullana: '5', ejidos: '4' };
 // Foto de la casa segun la vista del lote (pasaje, calle, esquina, parque). Mismo lote = misma foto siempre. Sin vista (interior) = foto de siempre.
 function fotoLoteTipo(l){
-  // Vistas reales: Calle, Pasaje, Parque, Lateral Parque, Esquina, Esquina con calle / parque / pasaje. Cualquier "esquina..." usa fotos de esquina.
+  // Solo se usan fotos que se parezcan al lote: la casa de esquina (pared lateral libre) solo para lotes de esquina.
+  // Esquina con parque -> esquina-4 (se ve el parque). Esquina con pasaje -> fotos de pasaje con casa de final de fila.
+  // Calle, Parque y Pasaje (en medio de la fila) -> solo fotos de casa entre vecinas.
   var v = String((l && l.v) || '').trim().toLowerCase();
-  var t = v.indexOf('esquina') === 0 ? 'esquina' : v.indexOf('parque') >= 0 ? 'parque' : v.indexOf('pasaje') >= 0 ? 'pasaje' : v.indexOf('calle') >= 0 ? 'calle' : '';
-  if (!t) return '';
-  var cant = {pasaje:3, calle:4, esquina:4, parque:4}[t], h = 0, k = String((l && l.m) || '')+'|'+String((l && l.l) || '');
+  var lista;
+  if (v.indexOf('esquina') === 0){
+    lista = v.indexOf('parque') >= 0 ? ['esquina-4'] : v.indexOf('pasaje') >= 0 ? ['pasaje-1','pasaje-3'] : ['esquina-1','esquina-2','esquina-3'];
+  } else if (v.indexOf('parque') >= 0){ lista = ['parque-1'];
+  } else if (v.indexOf('pasaje') >= 0){ lista = ['pasaje-1','pasaje-2','pasaje-3'];
+  } else if (v.indexOf('calle') >= 0){ lista = ['calle-1','calle-4'];
+  } else return '';
+  var h = 0, k = String((l && l.m) || '')+'|'+String((l && l.l) || '');
   for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 9973;
-  return 'casas/tipos/'+t+'-'+((h % cant) + 1)+'.jpg';
+  return 'casas/tipos/'+lista[h % lista.length]+'.jpg';
 }
 function vzProy(){ var pr = planoProy(); return esVisitante() && (pr === 'castilla' || pr === 'sullana' || pr === 'ejidos'); }
 // Lotes disponibles de la etapa en venta (se cuentan de los lotes reales)
@@ -5667,7 +5676,7 @@ function abrirTour(origen){
       'Tu navegador no puede reproducir este video.</video>';
   }).catch(function(){});
 }
-var CUOTA_INICIAL_VISITA = 499; // cuota inicial que ve el visitante (decidido por Marcelo 2026-12-02)
+var CUOTA_INICIAL_VISITA = 499; // monto de SEPARACION que ve el visitante (no es cuota inicial; aclarado por Marcelo 2026-12-07)
 // Máximo de cuotas que acepta cada proyecto (confirmar el de Castilla, Ejidos y Lambayeque cuando haya planos)
 var VHS_CUOTAS_MAX = {sullana: 36, castilla: 36, ejidos: 36, lambayeque: 36};
 // Adelanto que el cliente deja ahora (modalidad personalizada); solo dígitos
@@ -5734,7 +5743,7 @@ function renderInteresadoElegir(){
       '<div><svg '+ic3+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+4,000</b>viviendas entregadas</span></div>'+
       '<div><svg '+ic3+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Respaldo del Fondo <b>MiVivienda</b></span></div>'+
       '<div><svg '+ic3+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span>Con título <b>de propiedad</b></span></div>'+
-      '<div><svg '+ic3+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Cuotas iniciales <b>desde S/ 499</b></span></div>'+
+      '<div><svg '+ic3+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Separa tu casa <b>desde S/ 499</b></span></div>'+
 
     '</div></div>';
   html += '<div class="qm-sec" id="qm-proys"><h3>Nuestros proyectos</h3><p>Conoce nuestros desarrollos y elige el proyecto ideal para ti y tu familia.</p></div>';
@@ -5754,7 +5763,7 @@ function renderInteresadoElegir(){
   html += '<div class="qm-pie">'+
     '<div><svg '+ic2+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span>Con título de propiedad y todos los servicios: agua, luz y desagüe</span></div>'+
     '<div><svg '+ic2+'><path d="M12 3c3 4 5 6.6 5 9.5a5 5 0 0 1-10 0C7 9.600 9 7 12 3z"/><path d="M4 4l16 16"/></svg><span>Casas no inundables: contamos con drenaje pluvial</span></div>'+
-    '<div><svg '+ic2+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Con cuotas iniciales desde 499 soles</span></div>'+
+    '<div><svg '+ic2+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Separa tu casa desde 499 soles</span></div>'+
     '<div><svg '+ic2+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Con respaldo del Fondo MiVivienda</span></div>'+
   '</div>';
   html += '</div>';
@@ -6258,7 +6267,7 @@ function renderMapaEtapa5Html(etapaN){
           '<div><span>Vista</span><b>'+(lote.v ? esc(lote.v.charAt(0).toUpperCase()+lote.v.slice(1).toLowerCase()) : 'Interior')+'</b></div>'+
           '<div><span>Vivienda</span><b>25 m²</b></div>'+
         '</div>'+
-        '<div class="vz-inicial"><span>Cuota inicial</span><b>'+fmtMoney(CUOTA_INICIAL_VISITA)+'</b></div>'+
+        '<div class="vz-inicial"><span>Separa tu casa por solo<small>Monto de separación</small></span><b>'+fmtMoney(CUOTA_INICIAL_VISITA)+'</b></div>'+
         '<p class="vz-note">Un asesor te cuenta el resto de las formas de pago.</p>'+
         '<a class="btn vz-cta" href="'+waVisita(planoProy(), vMsg)+'" target="_blank" rel="noopener">Hablar con un asesor</a>'+
         '<a class="vz-cta2" href="'+waVisita(planoProy(), vVisita)+'" target="_blank" rel="noopener">Agendar una visita</a>'+
@@ -9835,7 +9844,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261207-113232';
+var APP_BUILD = '20261207-114158';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
