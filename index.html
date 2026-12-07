@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261207-115645';
+var APP_BUILD = '20261207-120700';
 (function(){
   var de=document.documentElement;
   try{
@@ -494,11 +494,11 @@ html[data-visita="1"] .qm-sec{padding-top:28px;}
   html[data-visita="1"] a.vz-cta2{padding:9px;margin-top:6px;}
 }
 @media (min-width:900px) and (max-height:820px){
-  html[data-visita="1"] .vz-card .vz-photo{position:absolute;right:14px;top:50px;width:112px;margin:0;border-radius:12px;box-shadow:0 2px 8px rgba(36,48,58,.25);}
+  html[data-visita="1"] .vz-card .vz-photo{position:relative;float:right;width:112px;margin:34px 0 6px 10px;border-radius:12px;box-shadow:0 2px 8px rgba(36,48,58,.25);}
   html[data-visita="1"] .vz-card .vz-photo img{aspect-ratio:4/3;}
   html[data-visita="1"] .vz-card .vz-ref{font-size:.55rem;padding:1px 5px;right:4px;bottom:4px;}
-  html[data-visita="1"] .vz-card .vz-id,html[data-visita="1"] .vz-card .vz-sub{padding-right:126px;}
-  html[data-visita="1"] .vz-card .vz-facts{margin-top:48px;}
+  
+  html[data-visita="1"] .vz-card .vz-facts{clear:both;margin-top:8px;}
   html[data-visita="1"] .vz-note{display:none;}
   html[data-visita="1"] .vz-sub{display:none;}
 }
@@ -3208,7 +3208,7 @@ function fotoLoteTipo(l){
   var v = String((l && l.v) || '').trim().toLowerCase();
   var lista;
   if (v.indexOf('esquina') === 0){
-    lista = v.indexOf('parque') >= 0 ? ['esquina-4'] : v.indexOf('pasaje') >= 0 ? ['pasaje-1','pasaje-3'] : ['esquina-1','esquina-2','esquina-3'];
+    lista = ['esquina-1','esquina-2','esquina-3','esquina-4'];
   } else if (v.indexOf('parque') >= 0){ lista = ['parque-1'];
   } else if (v.indexOf('pasaje') >= 0){ lista = ['pasaje-1','pasaje-2','pasaje-3'];
   } else if (v.indexOf('calle') >= 0){ lista = ['calle-1','calle-4'];
