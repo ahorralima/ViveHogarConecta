@@ -471,6 +471,21 @@ html[data-visita="1"] .qm-sec{padding-top:28px;}
   html[data-visita="1"] .vz-note{display:none;}
   html[data-visita="1"] .vz-sub{display:none;}
 }
+/* ===== REDISENO VISITANTE (botones faciles de tocar y ventana del video) ===== */
+html[data-visita="1"] .tour-box{border-radius:var(--r-l);background:var(--crema);}
+html[data-visita="1"] .tour-box h2{color:var(--ink);}
+html[data-visita="1"] .tour-x{background:var(--arena);color:var(--bosque);}
+html[data-visita="1"] .tour-vacio{background:#fff;border-color:var(--terracota);color:var(--ink);border-radius:var(--r-m);}
+html[data-visita="1"] .tour-pasos{color:var(--ink-soft);}
+html[data-visita="1"] .tour-ok{background:var(--bosque);border-radius:var(--r-m);padding:15px;}
+@media (max-width:899px){
+  html[data-visita="1"] .qm-tour-btn{min-height:44px;}
+  html[data-visita="1"] .qm-nav-wa,html[data-visita="1"] .qm-nav-cta{min-height:44px;}
+  html[data-visita="1"] .vz-back{min-height:44px;padding:10px 16px;}
+  html[data-visita="1"] .vz-card-x{width:44px;height:44px;}
+  html[data-visita="1"] .mapa-zoom-btn{width:44px;height:44px;}
+  html[data-visita="1"] .lp-crumb a{display:inline-block;padding:8px 2px;}
+}
 .btn-danger{background:transparent;color:var(--danger);border:1px solid var(--danger);}
 .btn-link-danger{background:none;border:none;color:var(--ink-faint);font-size:0.8rem;text-decoration:underline;padding:4px;}
 .btn-link-inline{background:none;border:none;color:var(--paprika);font-size:0.85rem;text-decoration:underline;padding:0;font-weight:600;}
@@ -9820,7 +9835,7 @@ async function init(){
 
 // ---- Actualizacion automatica: si el sitio tiene una version mas nueva, la app se recarga sola ----
 // APP_BUILD cambia en cada publicacion (lo sella el script sellar.sh antes de subir). Si el sitio tiene otro sello, recarga.
-var APP_BUILD = '20261207-112041';
+var APP_BUILD = '20261207-113232';
 function revisarVersionNueva(){
   try {
     if (document.hidden) return;
