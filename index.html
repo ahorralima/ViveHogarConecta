@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261207-124523';
+var APP_BUILD = '20261207-125253';
 (function(){
   var de=document.documentElement;
   try{
@@ -484,7 +484,7 @@ html[data-visita="1"] .qm-sec{padding-top:28px;}
   html[data-visita="1"] .qm-sec{padding-top:44px;}
   html[data-visita="1"] .vz-card{padding:12px 14px;}
   html[data-visita="1"] .vz-photo{margin:-12px -14px 8px;}
-  html[data-visita="1"] .vz-photo img{aspect-ratio:16/8;}
+  html[data-visita="1"] .vz-photo img{aspect-ratio:16/9;}
   html[data-visita="1"] .vz-id{font-size:1.3rem;margin-top:2px;}
   html[data-visita="1"] .vz-facts{margin:8px 0;gap:6px;}
   html[data-visita="1"] .vz-facts div{padding:6px 9px;}
@@ -493,7 +493,7 @@ html[data-visita="1"] .qm-sec{padding-top:28px;}
   html[data-visita="1"] a.vz-cta{padding:12px;}
   html[data-visita="1"] a.vz-cta2{padding:9px;margin-top:6px;}
 }
-@media (max-width:899px), (min-width:900px) and (max-height:820px){
+@media (max-width:899px){
   html[data-visita="1"] .vz-card .vz-photo{position:relative;right:auto;top:auto;float:right;width:clamp(112px,44%,180px);margin:30px 0 8px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(36,48,58,.25);}
   html[data-visita="1"] .vz-card .vz-photo img{aspect-ratio:4/3;}
   html[data-visita="1"] .vz-card .vz-ref{font-size:.55rem;padding:1px 5px;right:4px;bottom:4px;}
@@ -502,13 +502,20 @@ html[data-visita="1"] .qm-sec{padding-top:28px;}
   html[data-visita="1"] .vz-card .vz-card-x{position:absolute;top:8px;right:10px;z-index:2;}
   html[data-visita="1"] .vz-note{display:none;}
 }
-@media (min-width:900px) and (max-height:820px){
-  html[data-visita="1"] .vz-sub{display:none;}
+/* ===== REDISENO VISITANTE (portada: horizonte mas bajo, texto centrado, etiqueta y tarjeta de separacion) ===== */
+.qm-badge,.qm-float{display:none;}
+html[data-visita="1"] .qm-badge{display:inline-flex;align-items:center;align-self:flex-start;font:600 .76rem/1.2 Inter,system-ui,sans-serif;color:var(--bosque);background:rgba(255,255,255,.82);border:1px solid rgba(31,90,60,.28);border-radius:999px;padding:6px 12px;margin:0 0 14px;max-width:100%;}
+/* Boton del video oculto por ahora. Para volver a mostrarlo, borrar esta linea. */
+html[data-visita="1"] .qm-hero-in .qm-tour-btn{display:none;}
+@media (min-width:900px){
+  html[data-visita="1"] .qm-hero-bg{top:auto;bottom:0;height:128%;}
+  html[data-visita="1"] .qm-hero-in{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:28px;padding-bottom:28px;}
+  html[data-visita="1"] .qm-float{display:flex;flex-direction:column;gap:2px;position:absolute;z-index:2;top:68px;right:max(40px,calc(50vw - 558px));background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:var(--r-l);padding:16px 22px;box-shadow:0 18px 40px -18px rgba(36,48,58,.5);color:var(--ink);}
+  html[data-visita="1"] .qm-float small{font:600 .85rem/1.2 Inter,system-ui,sans-serif;color:var(--ink-soft);}
+  html[data-visita="1"] .qm-float b{font:800 1.9rem/1.1 'Plus Jakarta Sans',Inter,system-ui,sans-serif;color:var(--terracota-fuerte);letter-spacing:-.02em;}
+  html[data-visita="1"] .qm-float span{font:600 .85rem/1.2 Inter,system-ui,sans-serif;color:var(--bosque);}
 }
-@media (min-width:900px) and (max-height:820px){
-  html[data-visita="1"] .vz-card .vz-photo{width:clamp(112px,58%,230px);margin-top:28px;}
-  html[data-visita="1"] .vz-card .vz-photo img{aspect-ratio:16/10;}
-}
+@media (min-width:1400px){ html[data-visita="1"] .qm-float{right:max(40px,calc(50vw - 660px));} }
 /* ===== REDISENO VISITANTE (botones faciles de tocar y ventana del video) ===== */
 html[data-visita="1"] .tour-box{border-radius:var(--r-l);background:var(--crema);}
 html[data-visita="1"] .tour-box h2{color:var(--ink);}
@@ -5771,11 +5778,13 @@ function renderInteresadoElegir(){
     '<a class="qm-nav-wa" href="https://wa.me/'+VHS_WHATSAPP+'?text='+encodeURIComponent('Hola, estoy interesado en una casa Vive Hogar. ¿Me pueden dar información?')+'" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.600.2.3.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.100.1.700-.1 1.200z"/></svg><span>WhatsApp</span></a></div>';
   html += '<div class="qm-hero"><img class="qm-hero-bg" src="casas/portada-interesado.jpg" alt="Casas Vive Hogar" />'+
     '<div class="qm-hero-in">'+
+    '<span class="qm-badge">Vivienda accesible · Aplica a Bono Techo Propio</span>'+
     '<h2>Tu casa propia,<br><em>cada vez más cerca</em></h2>'+
     '<p>Proyectos de vivienda accesible, con respaldo y financiamiento.</p>'+
     '<button type="button" class="qm-main-btn" data-qm-scroll="qm-proys">Ver casas y cuotas <span aria-hidden="true">→</span></button>'+
     (betaVisitante() ? '<button type="button" class="qm-tour-btn" data-action="tour-abrir" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Conoce la web en 30 segundos</button>' : '')+
     '</div>'+
+    '<div class="qm-float" aria-hidden="false"><small>Separa tu casa</small><b>desde S/ 499</b><span>Financiamiento directo</span></div>'+
     '<div class="qm-chips" id="qm-confianza">'+
       '<div><svg '+ic3+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+4,000</b>viviendas entregadas</span></div>'+
       '<div><svg '+ic3+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Respaldo del Fondo <b>MiVivienda</b></span></div>'+
