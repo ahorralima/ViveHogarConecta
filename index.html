@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261207-133105';
+var APP_BUILD = '20261207-133517';
 (function(){
   var de=document.documentElement;
   try{
@@ -2232,7 +2232,20 @@ function normBloque(b){ return String(b==null?'':b).replace(/^\s*mz\.?\s*-?\s*/i
 function normLote(l){ return String(l==null?'':l).trim().replace(/^0+(?=\d)/,''); }
 var clienteGerencia = null;
 try { clienteGerencia = localStorage.getItem('ec_cliente_gerencia_v1') || null; } catch(e) { clienteGerencia = null; }
+var clienteSoloVer = false;   // cuenta de vista total (ej. Iván Arías): ve todos los proyectos, no publica ni crea cuentas
+try { clienteSoloVer = localStorage.getItem('ec_cliente_solover_v1') === '1'; } catch(e) { clienteSoloVer = false; }
+function saveClienteSoloVer(on){
+  clienteSoloVer = !!on;
+  try { if (on) localStorage.setItem('ec_cliente_solover_v1', '1'); else localStorage.removeItem('ec_cliente_solover_v1'); } catch(e){}
+}
+var VISTA_TOTAL = [ ['ivan','arias'] ];   // nombres con cuenta de vista total (la clave se valida en Supabase)
+function esVistaTotal(nombre){
+  var t = String(nombre||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  for (var i=0;i<VISTA_TOTAL.length;i++){ if (VISTA_TOTAL[i].every(function(x){ return t.indexOf(x) !== -1; })) return true; }
+  return false;
+}
 function saveClienteGerencia(slug){
+  saveClienteSoloVer(false);   // cualquier otro ingreso apaga la cuenta de solo vista
   clienteGerencia = slug || null;
   try { if (slug) localStorage.setItem('ec_cliente_gerencia_v1', slug); else localStorage.removeItem('ec_cliente_gerencia_v1'); } catch(e){}
 }
@@ -6976,6 +6989,7 @@ document.addEventListener('click', async function(ev){
     if (action === 'set-etapa' || action === 'set-proyecto' || action === 'skip-etapa-prompt'){ return; }
     if (action === 'edit-svc' || action === 'del-svc' || (action === 'nav' && (value === 'publicar' || value === 'perfil' || value === 'mios'))){ toast('Cuenta de vista: no se puede publicar ni editar.'); return; }
   }
+  if (clienteSoloVer && (action === 'edit-svc' || action === 'del-svc' || (action === 'nav' && (value === 'publicar' || value === 'perfil' || value === 'mios' || value === 'registro' || value === 'login')))){ toast('Cuenta de vista: solo puedes mirar, no publicar ni crear cuentas.'); return; }
   if (action === 'demo-market-toggle'){
     ui.demoMarket = !ui.demoMarket; ui.view = 'home'; render();
     window.scrollTo(0, 0);
@@ -9540,6 +9554,7 @@ document.addEventListener('submit', async function(ev){
   if (modoAsesor() && asesorSoloLectura){ toast('Cuenta de vista: solo lectura'); return; }
   var kind = form.getAttribute('data-form');
   if (vistaLimitada() && kind !== 'cliente-verificar'){ toast('Cuenta de vista: función no disponible.'); return; }
+  if (clienteSoloVer && kind !== 'cliente-verificar' && kind !== 'etapa-prompt'){ toast('Cuenta de vista: solo puedes mirar, no publicar ni crear cuentas.'); return; }
   var fd = new FormData(form);
 
   if (kind === 'cliente-verificar'){
@@ -9557,6 +9572,27 @@ document.addEventListener('submit', async function(ev){
       ui.cuotasData = null; ui.cuotasError = '';
       ui.boletasData = null; ui.boletasAbierto = false; ui.boletasMax = 10;
       ui.view = 'home'; window.scrollTo(0,0); setGate('cliente-verificado'); render(); toast('Cuenta de demostración: ves todos los proyectos.');
+      return;
+    }
+    // Cuenta de vista total: ve todos los proyectos como cliente, con su usuario y clave de asesor (solo lectura)
+    if (esVistaTotal(vNombre)){
+      ui.clienteBusy = true; ui.clienteErrors = {}; render();
+      var vtRes;
+      try { vtRes = await sb.rpc('ec_asesor_login', { p_nombre: vNombre, p_clave: vDni }); } catch(eNet){ vtRes = { error: eNet }; }
+      ui.clienteBusy = false;
+      if (vtRes.error || !vtRes.data){
+        ui.clienteErrors = {general:'No pudimos conectarnos. Revisa tu internet e intenta de nuevo.'}; render(); return;
+      }
+      if (!vtRes.data.ok){
+        ui.clienteErrors = {general: vtRes.data.error === 'bloqueada' ? 'Demasiados intentos. Espera 10 minutos.' : 'Nombre o contraseña incorrectos.'}; render(); return;
+      }
+      ui.fProyecto = 'all'; ui.fEtapa = ''; ui.showEtapaPrompt = false;
+      saveLocalPref(2, '5'); saveClienteNombre(toTitleCase(vNombre)); saveClienteDni('00000000');
+      saveClienteBloque(''); saveClienteLote(''); saveClienteGestora('', ''); saveClienteGerencia('');
+      saveClienteSoloVer(true);
+      ui.cuotasData = null; ui.cuotasError = '';
+      ui.boletasData = null; ui.boletasAbierto = false; ui.boletasMax = 10;
+      ui.view = 'home'; window.scrollTo(0,0); setGate('cliente-verificado'); render(); toast('Cuenta de vista: ves todos los proyectos.');
       return;
     }
     // Gerencia: entra como cliente con su usuario y clave de asesor
