@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261207-122147';
+var APP_BUILD = '20261207-122911';
 (function(){
   var de=document.documentElement;
   try{
@@ -493,12 +493,13 @@ html[data-visita="1"] .qm-sec{padding-top:28px;}
   html[data-visita="1"] a.vz-cta{padding:12px;}
   html[data-visita="1"] a.vz-cta2{padding:9px;margin-top:6px;}
 }
-@media (min-width:900px) and (max-height:820px){
-  html[data-visita="1"] .vz-card .vz-photo{position:relative;float:right;width:112px;margin:34px 0 6px 10px;border-radius:12px;box-shadow:0 2px 8px rgba(36,48,58,.25);}
+@media (max-width:899px), (min-width:900px) and (max-height:820px){
+  html[data-visita="1"] .vz-card .vz-photo{position:relative;right:auto;top:auto;float:right;width:clamp(112px,44%,180px);margin:30px 0 8px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(36,48,58,.25);}
   html[data-visita="1"] .vz-card .vz-photo img{aspect-ratio:4/3;}
   html[data-visita="1"] .vz-card .vz-ref{font-size:.55rem;padding:1px 5px;right:4px;bottom:4px;}
-  
+  html[data-visita="1"] .vz-card .vz-id,html[data-visita="1"] .vz-card .vz-sub{padding-right:0;}
   html[data-visita="1"] .vz-card .vz-facts{clear:both;margin-top:8px;}
+  html[data-visita="1"] .vz-card .vz-card-x{position:absolute;top:8px;right:10px;z-index:2;}
   html[data-visita="1"] .vz-note{display:none;}
   html[data-visita="1"] .vz-sub{display:none;}
 }
