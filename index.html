@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261207-133517';
+var APP_BUILD = '20261207-231429';
 (function(){
   var de=document.documentElement;
   try{
@@ -516,6 +516,23 @@ html[data-visita="1"] .qm-hero-in .qm-tour-btn{display:none;}
   html[data-visita="1"] .qm-float span{font:600 .85rem/1.2 Inter,system-ui,sans-serif;color:var(--bosque);}
 }
 @media (min-width:1400px){ html[data-visita="1"] .qm-float{right:max(40px,calc(50vw - 660px));} }
+@media (min-width:900px){
+  html[data-visita="1"] .qm-hero::before{background:linear-gradient(90deg,rgba(250,246,238,.95) 0%,rgba(250,246,238,.84) 38%,rgba(250,246,238,.35) 56%,rgba(250,246,238,0) 70%);}
+  html[data-visita="1"] .qm-hero-in p{color:var(--ink);}
+  html[data-visita="1"] .qm-float{border:1px solid rgba(31,90,60,.22);}
+}
+/* Ventanas bajas (laptops): que la portada y las 4 franjas quepan sin bajar */
+@media (min-width:900px) and (max-height:760px){
+  html[data-visita="1"] .qm-hero{min-height:0;margin-bottom:20px;}
+  html[data-visita="1"] .qm-hero-in{padding-top:10px;padding-bottom:10px;}
+  html[data-visita="1"] .qm-hero-in h2{font-size:2.3rem;}
+  html[data-visita="1"] .qm-hero-in p{font-size:1rem;margin-top:8px;}
+  html[data-visita="1"] .qm-badge{margin-bottom:8px;}
+  html[data-visita="1"] .qm-hero-in .qm-main-btn{margin-top:4px;}
+  html[data-visita="1"] .qm-float{top:24px;}
+  html[data-visita="1"] .qm-nav .qm-nav-logo{height:52px;}
+  html[data-visita="1"] .qm-chips{padding-top:8px;padding-bottom:12px;}
+}
 /* ===== REDISENO VISITANTE (botones faciles de tocar y ventana del video) ===== */
 html[data-visita="1"] .tour-box{border-radius:var(--r-l);background:var(--crema);}
 html[data-visita="1"] .tour-box h2{color:var(--ink);}
