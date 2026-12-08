@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261208-000018';
+var APP_BUILD = '20261208-001730';
 (function(){
   var de=document.documentElement;
   try{
@@ -563,6 +563,24 @@ html[data-visita="1"] .qm > .back-btn{background:none;border:0;border-radius:0;b
   html[data-visita="1"] .qm-nav .qm-nav-logo{height:62px;}
   html[data-visita="1"] .qm-hero{min-height:0;}
   html[data-visita="1"] .qm-hero-in{padding-top:92px;}
+}
+
+/* Portada en celular: la foto sube hasta arriba, encabezado encima; menos espacio hasta "Nuestros proyectos" */
+@media (max-width:899px){
+  html[data-visita="1"] .qm{position:relative;padding-top:0;}
+  html[data-visita="1"] .qm > .back-btn{position:absolute;top:16px;left:16px;z-index:6;}
+  html[data-visita="1"] .qm-nav{position:absolute;top:0;left:0;right:0;z-index:5;background:transparent;box-shadow:none;padding:42px 16px 0;}
+  html[data-visita="1"] .qm-nav::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-30px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(250,246,238,.7) 0%,rgba(250,246,238,.4) 60%,rgba(250,246,238,0) 100%);}
+  html[data-visita="1"] .qm-hero{margin:0 -16px 12px;min-height:560px;}
+  html[data-visita="1"] .qm-hero-in{padding-top:128px;}
+  html[data-visita="1"] .qm-hero-bg{top:0;bottom:auto;height:100%;object-position:80% 50%;}
+  html[data-visita="1"] .qm-hero::before{background:linear-gradient(180deg,rgba(250,246,238,.35) 0%,rgba(250,246,238,.42) 45%,rgba(250,246,238,0) 80%);}
+}
+html[data-visita="1"] #qm-proys{padding-top:24px;}
+@media (min-width:900px){
+  html[data-visita="1"] .qm-hero{margin-bottom:12px;}
+  html[data-visita="1"] .qm-hero-bg{top:0;bottom:auto;height:100%;object-position:60% 60%;}
+  html[data-visita="1"] .qm-hero::before{background:linear-gradient(90deg,rgba(250,246,238,.55) 0%,rgba(250,246,238,.38) 38%,rgba(250,246,238,0) 64%);}
 }
 /* ===== REDISENO VISITANTE (botones faciles de tocar y ventana del video) ===== */
 html[data-visita="1"] .tour-box{border-radius:var(--r-l);background:var(--crema);}
@@ -5837,7 +5855,7 @@ function renderInteresadoElegir(){
   html += '<div class="qm-nav"><img class="qm-nav-logo" src="portada/logo_c_t.png?v=1" alt="Vive Hogar" />'+
     '<nav><a href="#qm-proys" data-qm-scroll="qm-proys">Proyectos</a></nav>'+
     '<a class="qm-nav-wa" href="https://wa.me/'+VHS_WHATSAPP+'?text='+encodeURIComponent('Hola, estoy interesado en una casa Vive Hogar. ¿Me pueden dar información?')+'" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.600.2.3.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.100.1.700-.1 1.200z"/></svg><span>WhatsApp</span></a></div>';
-  html += '<div class="qm-hero"><img class="qm-hero-bg" src="casas/portada-interesado.jpg" alt="Casas Vive Hogar" />'+
+  html += '<div class="qm-hero"><img class="qm-hero-bg" src="portada/portada_calle_nueva.jpg?v=1" alt="Casas Vive Hogar" />'+
     '<div class="qm-hero-in">'+
     '<h2>Tu casa propia,<br><em>cada vez más cerca</em></h2>'+
     '<button type="button" class="qm-main-btn" data-qm-scroll="qm-proys">Ver casas y cuotas <span aria-hidden="true">→</span></button>'+
