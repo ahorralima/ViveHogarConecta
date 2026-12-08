@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261207-232406';
+var APP_BUILD = '20261207-234540';
 (function(){
   var de=document.documentElement;
   try{
@@ -521,6 +521,11 @@ html[data-visita="1"] .qm-hero-in .qm-tour-btn{display:none;}
   html[data-visita="1"] .qm-hero-in p{color:var(--ink);}
   html[data-visita="1"] .qm-float{border:1px solid rgba(31,90,60,.22);}
 }
+/* Etiqueta de estado del proyecto (preventa / entrega por etapas) */
+.qm-photo{position:relative;}
+.qm-estado{position:absolute;top:12px;left:12px;z-index:2;font:700 .78rem/1.2 Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px;color:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.4);}
+.qm-estado-e{background:#1f5a3c;}
+.qm-estado-p{background:#b5532c;}
 /* Pantallas altas: la portada ocupa casi toda la pantalla */
 @media (min-width:900px) and (min-height:761px){
   html[data-visita="1"] .qm-hero{min-height:clamp(480px,calc(100vh - 190px),820px);}
@@ -3244,7 +3249,7 @@ function betaVisitante(){
 function esVisitante(){ return betaVisitante() && appGate === 'interesado' && !modoAsesor() && !ui.miCasaKey; }
 var VHS_WA_VISITA = { castilla: '51933570995', sullana: '51934042610', ejidos: '51965302079' };
 // Terreno referencial de los proyectos (dato comercial confirmado por Marcelo). El area exacta de cada lote sale de la base y se muestra en la ficha del lote.
-var TERRENO_REFERENCIAL = '62.5 m²';
+var TERRENO_REFERENCIAL = 'Desde 50 m²';
 function areaProySpan(){ return '<span>'+TERRENO_REFERENCIAL+'</span>'; }
 function cargarAreaProy(){}
 var ETAPA_EN_VENTA = { castilla: '16', sullana: '5', ejidos: '4' };
@@ -5765,7 +5770,7 @@ function cuotasMax(){ return VHS_CUOTAS_MAX.sullana; }   // el plano de lotes po
 // contra lo que ya existe en la app (ver análisis de la conversación).
 // Nada de fechas, plazos ni requisitos inventados.
 var VHS_FAQ_SULLANA = [
-  {q:'¿Qué estoy comprando exactamente?', a:'Cada lote incluye una vivienda de 25 m² sobre un terreno referencial de 62.5 m² (la superficie exacta figura en la ficha de ese lote), con luz, agua y desagüe instalados, y título de propiedad a tu nombre.'},
+  {q:'¿Qué estoy comprando exactamente?', a:'Cada lote incluye una vivienda de 25 m² sobre un terreno desde 50 m² (la superficie exacta figura en la ficha de ese lote), con luz, agua y desagüe instalados, y título de propiedad a tu nombre.'},
   {q:'¿Cuánto necesito para empezar?', a:'Necesitas cubrir la inicial del lote que elijas — el Bono Familiar Habitacional ('+fmtMoney(VHS_BFH_SULLANA)+') se descuenta directo del precio. El monto exacto varía según el lote; lo ves apenas lo seleccionas en el mapa.'},
   {q:'¿Cómo funcionan las cuotas?', a:'Son cuotas fijas que no varían con las tasas de interés del mercado. Puedes simular tu cuota mensual directamente en la ficha de cada lote, eligiendo el número de meses.'},
   {q:'¿Las imágenes del proyecto son reales o renders?', a:'Usamos ambas, siempre etiquetadas: 📷 "Foto real" para lo que ya existe hoy (sala de ventas, maqueta), y 🎨 "Así se proyecta" para los renders 3D de cómo se verá el proyecto terminado.'},
@@ -5797,12 +5802,12 @@ function renderInteresadoElegir(){
   var proys = [
     {k:'sullana', cls:'s', foto:SULLANA_CARD_DATAURI, alt:'Sala de ventas Vive Hogar Sullana', loc:'Sullana, Piura',
       txt:'Viviendas accesibles en una zona de gran crecimiento y con alta proyección.',
-      a:'+1,200', al:'vendidas', b:'+5,600', bl:'proyectadas'},
+      a:'+1,200', al:'vendidas', b:'+5,600', bl:'proyectadas', est:'En preventa', estc:'p'},
     {k:'castilla', cls:'c', pos:'center 88%', foto:'casas/sala-castilla.jpg', alt:'Sala de ventas Vive Hogar Castilla', loc:'Castilla, Piura',
       txt:'Un proyecto pensado para tu familia, con excelente ubicación y facilidades de financiamiento.',
-      a:'+4,000', al:'entregadas', b:'+8,000', bl:'proyectadas'},
+      a:'+4,000', al:'entregadas', b:'+8,000', bl:'proyectadas', est:'Entrega por etapas', estc:'e'},
     {k:'ejidos', cls:'e', foto:'casas/sala-ejidos.jpg', alt:'Sala de ventas Vive Hogar Ejidos', loc:'Ejidos, Piura',
-      txt:'Tu casa propia en preventa, con financiamiento a tu medida.', a:'+500', al:'vendidas', b:'+1,200', bl:'proyectadas'}
+      txt:'Tu casa propia en preventa, con financiamiento a tu medida.', a:'+500', al:'vendidas', b:'+1,200', bl:'proyectadas', est:'En preventa', estc:'p'}
   ];
   var html = '<div class="qm">';
   html += '<button type="button" class="back-btn" data-action="gate-back">← Volver</button>';
@@ -5829,7 +5834,7 @@ function renderInteresadoElegir(){
   html += '<div class="qm-sec" id="qm-proys"><h3>Nuestros proyectos</h3><p>Conoce nuestros desarrollos y elige el proyecto ideal para ti y tu familia.</p></div>';
   html += '<div class="qm-grid">'+proys.map(function(x){
     return '<div class="qm-card qm-'+x.cls+'">'+
-      '<div class="qm-photo"><img src="'+x.foto+'" alt="'+x.alt+'"'+(x.pos ? ' style="object-position:'+x.pos+'"' : '')+' /></div>'+
+      '<div class="qm-photo"><img src="'+x.foto+'" alt="'+x.alt+'"'+(x.pos ? ' style="object-position:'+x.pos+'"' : '')+' />'+(x.est ? '<span class="qm-estado qm-estado-'+x.estc+'">'+x.est+'</span>' : '')+'</div>'+
       '<div class="qm-body">'+
         '<h3>Vive Hogar <span>'+esc(x.k.charAt(0).toUpperCase()+x.k.slice(1))+'</span></h3>'+
         '<div class="qm-loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="#d32f2f"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'+esc(x.loc)+'</div>'+
@@ -6701,7 +6706,7 @@ function renderMapaGeneralLista(proy, etapas, bg){
       '<b>Etapa '+n+'</b><span class="mgl-badge '+b.c+'" data-mgl-badge="'+proy+'-'+n+'">'+b.t+'</span><i>→</i></button>';
   }).join('');
   return '<div class="mg mg-dock mg-lista" id="mapa-proyecto-panel" style="--mgbg:url('+bg+')"><div class="mg-map">'+renderMapaGeneralVisor()+'</div>'+
-    '<aside class="mg-panel mgl-panel">'+items+'<p class="mgl-note">Casas de <b>25 m²</b> sobre terrenos referenciales de <b>'+TERRENO_REFERENCIAL+'</b>, con título de propiedad.</p></aside></div><div id="qm-lotes"></div>';
+    '<aside class="mg-panel mgl-panel">'+items+'<p class="mgl-note">Casas de <b>25 m²</b> sobre terrenos <b>'+TERRENO_REFERENCIAL.toLowerCase()+'</b>, con título de propiedad.</p></aside></div><div id="qm-lotes"></div>';
 }
 function renderInteresadoMapa(){
   var proy = ui.interesadoProyecto;
@@ -6732,7 +6737,7 @@ function renderInteresadoMapa(){
       '<div><b>25 m²</b><span>de vivienda</span></div>'+
       '<div><b>'+areaProySpan(proy)+'</b><span>de terreno referencial</span></div>'+
     '</div>'+
-    '<p>Una casa propia sobre un terreno referencial de 62.5 m² (la superficie exacta de cada lote figura en su ficha), con luz, agua y desagüe ya instalados, y con título de propiedad a tu nombre.</p>'+
+    '<p>Una casa propia sobre un terreno desde 50 m² (la superficie exacta de cada lote figura en su ficha), con luz, agua y desagüe ya instalados, y con título de propiedad a tu nombre.</p>'+
   '</div>';
   }
 
