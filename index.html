@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261209-014624';
+var APP_BUILD = '20261209-014819';
 (function(){
   var de=document.documentElement;
   try{
@@ -3303,14 +3303,8 @@ ui.newAsesor = '';
 
 function modoAsesor(){ return appGate === 'asesor' && !!asesoraPin && !!asesoraIdActual; }
 // Visitante = entró por "Quiero mi casa" (sin cuenta): ve planos y casas, pero NUNCA precios ni simulador
-// Prueba privada: el botón "Quiero mi casa" y el modo sin precios solo se activan en el teléfono donde se abrió el enlace con ?quiero=1
-function betaVisitante(){
-  try {
-    if (/[?&]quiero=1/.test(location.search)) localStorage.setItem('ec_beta_visitante', '1');
-    if (/[?&]quiero=0/.test(location.search)) localStorage.removeItem('ec_beta_visitante');
-    return localStorage.getItem('ec_beta_visitante') === '1';
-  } catch(e){ return false; }
-}
+// Abierto a todo el publico desde 2026-12-09 (decision de Marcelo): ya no hace falta ?quiero=1
+function betaVisitante(){ return true; }
 function esVisitante(){ return betaVisitante() && appGate === 'interesado' && !modoAsesor() && !ui.miCasaKey; }
 var VHS_WA_VISITA = { castilla: '51933570995', sullana: '51934042610', ejidos: '51965302079' };
 // Terreno referencial de los proyectos (dato comercial confirmado por Marcelo). El area exacta de cada lote sale de la base y se muestra en la ficha del lote.
