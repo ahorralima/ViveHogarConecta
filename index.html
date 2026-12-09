@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261209-010000';
+var APP_BUILD = '20261209-014624';
 (function(){
   var de=document.documentElement;
   try{
@@ -5979,7 +5979,7 @@ function renderProyectoLanding(){
   html += '<div class="lp-acts"><button type="button" class="qm-btn lp-go qm-'+inf.cls+'" data-action="interesado-ver-mapa">Ver mapa del proyecto <span>→</span></button>'+
     '<button type="button" class="lp-sec qm-'+inf.cls+'" data-qm-scroll="lp-vivienda">Conocer la vivienda</button></div>';
   var chk = '<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2e7d32"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  if (proy === 'castilla'){
+  {
     var pk = 'width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c0399f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
     var itemsCasa = [
       ['<svg '+pk+'><path d="M3 18V8"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>','2 Dormitorios'],
@@ -5992,10 +5992,6 @@ function renderProyectoLanding(){
     html += '<div class="lp-futura" id="lp-vivienda"><h3>Conoce tu futura casa</h3></div>';
     html += '<div class="lp-casa2"><img src="casas/plano-casa-planta.jpg" alt="Plano de la casa" /><div><p class="lp-casa2-t">Tu nuevo hogar en '+esc(inf.loc)+' contará con todo lo que necesitas para ti y tu familia</p><div class="lp-casa2-g">'+
       itemsCasa.map(function(x){ return '<div><span class="lp-casa2-i">'+x[0]+'</span><b>'+x[1]+'</b></div>'; }).join('')+'</div></div></div>';
-  } else {
-  html += '<div class="lp-casa" id="lp-vivienda"><img src="casas/'+(proy === 'sullana' ? 'plano-casa-planta.jpg' : 'plano-casa.jpg')+'" alt="Plano de la casa" /><div><h3>Así es tu casa</h3><ul>'+
-    ['Sala – comedor – cocina','2 dormitorios','1 baño','Patio y área verde posterior'].map(function(t){ return '<li>'+chk+'<span>'+t+'</span></li>'; }).join('')+
-  '</ul></div></div>';
   }
   var icPin = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.600-6-10.500a6 6 0 0 1 12 0C18 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.200"/></svg>';
   var entorno = {
