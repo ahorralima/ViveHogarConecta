@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261208-002400';
+var APP_BUILD = '20261209-001000';
 (function(){
   var de=document.documentElement;
   try{
@@ -582,6 +582,17 @@ html[data-visita="1"] #qm-proys{padding-top:24px;}
   html[data-visita="1"] .qm-hero-bg{top:0;bottom:auto;height:100%;object-position:60% 70%;}
   html[data-visita="1"] .qm-hero::before{background:linear-gradient(90deg,rgba(250,246,238,.55) 0%,rgba(250,246,238,.38) 38%,rgba(250,246,238,0) 64%);}
 }
+.vz-refnote{font-size:.8rem;line-height:1.35;color:var(--ink-soft);margin:6px 0 10px;}
+/* Ficha de proyecto: el logo y el menu van en su propia franja (no tapan el titulo) */
+html[data-visita="1"] .qm.lp{position:relative;padding-top:8px;}
+html[data-visita="1"] .qm.lp > .back-btn{position:static;}
+html[data-visita="1"] .qm.lp .qm-nav{position:relative;top:auto;left:auto;right:auto;z-index:5;background:var(--crema);box-shadow:none;padding:6px 4px 10px;}
+html[data-visita="1"] .qm.lp .qm-nav::before{display:none;}
+html[data-visita="1"] .qm.lp .qm-nav .qm-nav-logo{height:52px;}
+@media (min-width:900px){
+  html[data-visita="1"] .qm.lp .qm-nav{padding:10px max(16px,calc(50vw - 558px));}
+  html[data-visita="1"] .qm.lp .qm-nav .qm-nav-logo{height:70px;}
+}
 /* ===== REDISENO VISITANTE (botones faciles de tocar y ventana del video) ===== */
 html[data-visita="1"] .tour-box{border-radius:var(--r-l);background:var(--crema);}
 html[data-visita="1"] .tour-box h2{color:var(--ink);}
@@ -843,6 +854,8 @@ html[data-visita="1"] .tour-ok{background:var(--bosque);border-radius:var(--r-m)
 .gn-b1,.gn-b2{display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:14px;padding:16px 18px;font-size:1.05rem;font-weight:700;font-family:inherit;cursor:pointer;}
 .gn-b1{background:#2e7d32;color:#fff;border:0;}
 .gn-b2{background:#fff;color:#2e7d32;border:2px solid #2e7d32;}
+.gn-b2s{padding:14px 18px;font-size:1rem;}
+.gn-b4{display:block;width:100%;background:none;border:0;color:#5b6b5e;font-size:.9rem;font-weight:600;text-decoration:underline;font-family:inherit;cursor:pointer;padding:6px;}
 .gn-b3{display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:16px;padding:18px 20px;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer;background:#e6f2e3;color:#2e7d32;border:0;margin-top:2px;}
 .gn-b3 span{flex:1;text-align:center;}
 .gn-b3 svg{flex:none;}
@@ -4832,9 +4845,7 @@ function renderGate(){
         '<div><svg '+ico+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+4,000</b>viviendas entregadas</span></div>'+
         '<div><svg '+ico+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Respaldo del Fondo <b>MIVIVIENDA</b></span></div>'+
       '</div>'+
-      '<button type="button" class="gn-b1" data-action="gate-cliente"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Ingresar como cliente</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>'+
-      '<button type="button" class="gn-b2" data-action="gate-asesor"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/><path d="M11 13v2h2v-2"/></svg><span>Ingresar como asesor</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>'+
-      (betaVisitante() ? '<button type="button" class="gn-b3" data-action="gate-interesado"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Estoy interesado/a</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>' : '')+
+      (betaVisitante() ? '<button type="button" class="gn-b1" data-action="gate-interesado"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Ver proyectos y casas</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="gn-b2 gn-b2s" data-action="gate-cliente"><span>Soy cliente (boletas y comunidad)</span></button><button type="button" class="gn-b4" data-action="gate-asesor">Acceso asesores</button>' : '<button type="button" class="gn-b1" data-action="gate-cliente"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Ingresar como cliente</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="gn-b2" data-action="gate-asesor"><span>Ingresar como asesor</span></button>')+
     '</div>'+
     '<div class="gn-ref" style="padding:16px 0 calc(18px + env(safe-area-inset-bottom,0px));"><u></u>Vive Hogar<u></u></div>'+
   '</div></div>';
@@ -6379,7 +6390,7 @@ function renderMapaEtapa5Html(etapaN){
       var vTel = '+'+(VHS_WA_VISITA[planoProy()] || VHS_WHATSAPP);
       var vVisita = 'Hola, quiero agendar una visita para ver el lote Mz. '+lote.m+', Lt. '+String(lote.l).padStart(2,'0')+' de '+(PROY_NOMBRES[planoProy()] || '')+' (Etapa '+ETAPA_ACTUAL+').';
       html += '<div class="lote-detail-card vz-card">'+
-        '<div class="vz-photo"><img src="'+(fotoLoteTipo(lote) || 'casas/entrega-fachada.jpg')+'" alt="Casa Vive Hogar" onerror="this.onerror=null;this.src=\'casas/entrega-fachada.jpg\'" />'+(fotoLoteTipo(lote) ? '<span class="vz-ref">Imagen referencial</span>' : '')+'</div>'+
+        '<div class="vz-photo"><img src="'+(fotoLoteTipo(lote) || 'casas/entrega-fachada.jpg')+'" alt="Casa Vive Hogar" onerror="this.onerror=null;this.src=\'casas/entrega-fachada.jpg\'" />'+'<span class="vz-ref">Imagen referencial</span>'+'</div>'+
         '<div class="vz-card-head"><span class="cuota-chip cuota-chip-ok">Disponible</span>'+
           '<button type="button" class="vz-card-x" data-action="interesado-lote" data-value="'+esc(lote.m+'|'+lote.l)+'" aria-label="Cerrar">✕</button></div>'+
         '<div class="vz-id">Mz. '+esc(lote.m)+' · Lt. '+esc(String(lote.l).padStart(2,'0'))+'</div>'+
@@ -6390,6 +6401,7 @@ function renderMapaEtapa5Html(etapaN){
           '<div><span>Vivienda</span><b>25 m²</b></div>'+
         '</div>'+
         '<div class="vz-inicial"><span>Separa tu casa por solo<small>Monto de separación</small></span><b>'+fmtMoney(CUOTA_INICIAL_VISITA)+'</b></div>'+
+        '<p class="vz-refnote">La imagen es referencial: muestra cómo lucirá tu calle cuando termine la construcción.</p>'+
         '<p class="vz-note">Un asesor te cuenta el resto de las formas de pago.</p>'+
         '<a class="btn vz-cta" href="'+waVisita(planoProy(), vMsg)+'" target="_blank" rel="noopener">Hablar con un asesor</a>'+
         '<a class="vz-cta2" href="'+waVisita(planoProy(), vVisita)+'" target="_blank" rel="noopener">Agendar una visita</a>'+
@@ -6743,7 +6755,7 @@ function renderMapaGeneralLista(proy, etapas, bg){
       '<b>Etapa '+n+'</b><span class="mgl-badge '+b.c+'" data-mgl-badge="'+proy+'-'+n+'">'+b.t+'</span><i>→</i></button>';
   }).join('');
   return '<div class="mg mg-dock mg-lista" id="mapa-proyecto-panel" style="--mgbg:url('+bg+')"><div class="mg-map">'+renderMapaGeneralVisor()+'</div>'+
-    '<aside class="mg-panel mgl-panel">'+items+'<p class="mgl-note">Casas de <b>25 m²</b> sobre terrenos <b>'+TERRENO_REFERENCIAL.toLowerCase()+'</b>, con título de propiedad.</p></aside></div><div id="qm-lotes"></div>';
+    '<aside class="mg-panel mgl-panel">'+items+'<p class="mgl-note">Casas de <b>25 m²</b> sobre terrenos <b>'+TERRENO_REFERENCIAL.toLowerCase()+'</b>, con título de propiedad. El área exacta de cada lote figura en su ficha.</p></aside></div><div id="qm-lotes"></div>';
 }
 function renderInteresadoMapa(){
   var proy = ui.interesadoProyecto;
