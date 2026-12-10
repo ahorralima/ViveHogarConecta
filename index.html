@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261210-122349';
+var APP_BUILD = '20261210-125646';
 (function(){
   var de=document.documentElement;
   try{
@@ -1337,6 +1337,16 @@ html[data-visita="1"] .tour-ok{background:var(--bosque);border-radius:var(--r-m)
 .quick-access-tile:active{transform:scale(0.98);}
 .quick-access-tile strong{font-size:0.9rem;color:var(--ink);}
 .quick-access-tile span:not(.qa-icon){font-size:0.76rem;color:var(--ink-faint);}
+a.quick-access-tile{text-decoration:none;color:inherit;}
+.av-ov{position:fixed;inset:0;z-index:99990;background:var(--bg,#f6f3ec);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 40px;}
+.av-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid var(--border);padding:max(10px,env(safe-area-inset-top,0px)) 14px 10px;}
+.av-top strong{flex:1;font-size:1rem;color:var(--ink);}
+.av-top button{border:0;background:var(--surface);border-radius:50%;width:40px;height:40px;font-size:1.3rem;line-height:1;}
+.av-nota{margin:12px 16px 4px;font-size:.82rem;color:var(--ink-soft);}
+.av-it{margin:12px 16px 0;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;padding:0;display:block;width:calc(100% - 32px);text-align:left;font:inherit;}
+.av-it img{display:block;width:100%;height:auto;}
+.av-it span{display:block;padding:10px 12px;font-size:.86rem;color:var(--ink);}
+.av-it b{display:block;font-size:.8rem;color:var(--ink-faint);font-weight:600;margin-bottom:2px;}
 .qa-icon{font-size:1.4rem;margin-bottom:2px;}
 .quick-access-label{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-faint);font-weight:700;margin:4px 0 8px;}
 .results-count{font-size:0.82rem;color:var(--ink-faint);margin-bottom:10px;}
@@ -2772,6 +2782,8 @@ function renderHome(){
     html += '<div class="quick-access-grid">'+
       '<button type="button" class="quick-access-tile" data-action="nav" data-value="cuotas"><span class="qa-icon">💰</span><strong>Mis cuotas</strong><span>Consulta tus pagos</span></button>'+
       '<button type="button" class="quick-access-tile" data-action="nav" data-value="publicar"><span class="qa-icon">🛠️</span><strong>Publicar servicio</strong><span>Ofrece algo a tus vecinos</span></button>'+
+      (atencionNumero() ? '<a class="quick-access-tile" href="'+esc(atencionLink())+'" target="_blank" rel="noopener"'+(avanceFotos().length ? '' : ' style="grid-column:1 / -1;"')+'><span class="qa-icon">💬</span><strong>Atención al cliente</strong><span>Escríbenos por WhatsApp</span></a>' : '')+
+      (avanceFotos().length ? '<button type="button" class="quick-access-tile"'+(atencionNumero() ? '' : ' style="grid-column:1 / -1;"')+' data-action="ver-avance"><span class="qa-icon">🏗️</span><strong>Avance de obra</strong><span>Fotos del proyecto</span></button>' : '')+
       (BOLETIN_IMG[proySlugPref()] ? '<button type="button" class="quick-access-tile" style="grid-column:1 / -1;" data-action="ver-boletin"><span class="qa-icon">📰</span><strong>Ver boletín</strong><span>Novedades y avisos del proyecto</span></button>' : '')+
     '</div>';
   }
@@ -2962,6 +2974,30 @@ function authForm(){
 // ---------- Servicios: fotos múltiples, video tutorial ----------
 var SVC_MAX_FOTOS = 6;
 var BOLETIN_IMG = { sullana: 'boletin/sullana-n47.jpg' };   // boletín por proyecto (solo clientes de ese proyecto)
+// Fotos de avance de obra por proyecto (solo las ven los clientes de ese proyecto). Mientras un proyecto no tenga fotos, NO aparece el botón.
+// Cada foto: { img:'avance/castilla-2026-12-10-a.jpg', fecha:'2026-12-10', titulo:'Etapa 15: casas en acabados' }  (la fecha se muestra siempre, para ser transparentes)
+var AVANCE_OBRA = { sullana: [], castilla: [], ejidos: [], lambayeque: [] };
+function avanceFotos(){ return AVANCE_OBRA[proySlugPref()] || []; }
+function avanceAbrir(){
+  var fotos = avanceFotos(); if (!fotos.length) return;
+  var ov = document.createElement('div'); ov.className = 'av-ov';
+  var h = '<div class="av-top"><strong>🏗️ Avance de obra · '+esc(PROY_NOMBRES[proySlugPref()] || '')+'</strong><button type="button" data-av-x aria-label="Cerrar">×</button></div>'+
+          '<p class="av-nota">Fotos reales del proyecto, con la fecha en que se tomaron. Toca una foto para ampliarla.</p>';
+  fotos.slice().sort(function(a,b){ return String(b.fecha).localeCompare(String(a.fecha)); }).forEach(function(f){
+    var d = String(f.fecha || '').split('-'), fx = d.length === 3 ? d[2]+'/'+d[1]+'/'+d[0] : '';
+    h += '<button type="button" class="av-it" data-action="ver-promo" data-img="'+esc(f.img)+'"><img src="'+esc(f.img)+'" alt="'+esc(f.titulo || 'Avance de obra')+'" loading="lazy" />'+
+         '<span>'+(fx ? '<b>Foto del '+fx+'</b>' : '')+esc(f.titulo || '')+'</span></button>';
+  });
+  ov.innerHTML = h;
+  ov.addEventListener('click', function(e){ if (e.target.closest('[data-av-x]')) ov.remove(); });
+  document.body.appendChild(ov);
+}
+function atencionNumero(){ var k = proySlugPref(); return VHS_WA_VISITA[k] || VHS_WA_PROY[k] || ''; }   // el mismo WhatsApp de cada proyecto que ya usa «Estoy interesado»
+function atencionLink(){
+  var k = proySlugPref(), num = atencionNumero();
+  var msg = 'Hola, soy '+toTitleCase(clienteNombreVerificado || 'cliente')+', cliente de '+(PROY_NOMBRES[k] || 'Vive Hogar')+'. Necesito atención al cliente.';
+  return 'https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+}
 var PROMOS = [   // promociones para clientes: proy = proyecto, hasta = 'AAAA-MM-DD' (opcional; vacío = sin vencimiento)
   { proy: 'sullana', img: 'promos/sullana-descuento-cuotas.jpg', titulo: '¡Paga todas tus cuotas y recibe un descuento!', sub: 'Consulta con tu cobradora', hasta: '' }
 ];
@@ -7584,6 +7620,8 @@ document.addEventListener('click', async function(ev){
       'Soy '+toTitleCase(clienteNombreVerificado || 'cliente')+', cliente de '+(PROY_NOMBRES[rk] || 'Vive Hogar')+'. '+
       'Mi referido es '+rn.trim()+', teléfono '+rt.trim()+'.';
     t.setAttribute('href', 'https://wa.me/'+(VHS_WA_PROY[rk] || VHS_WHATSAPP)+'?text='+encodeURIComponent(rmsg));
+  } else if (action === 'ver-avance'){
+    avanceAbrir();
   } else if (action === 'ver-boletin' || action === 'ver-promo'){
     var bImg = action === 'ver-promo' ? t.getAttribute('data-img') : BOLETIN_IMG[proySlugPref()];
     if (bImg){
