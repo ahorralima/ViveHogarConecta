@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261210-150000';
+var APP_BUILD = '20261210-160000';
 (function(){
   var de=document.documentElement;
   try{
@@ -618,11 +618,11 @@ html[data-visita="1"] .qm.lp.lpcw .lpc-hero::after{content:"";position:absolute;
 @media (min-width:900px){
   html[data-visita="1"] .qm-grid{grid-template-columns:repeat(2,1fr);gap:26px;}
   html[data-visita="1"] .qm-card{flex-direction:row;padding:12px;gap:16px;}
-  html[data-visita="1"] .qm-photo{flex:0 0 56%;aspect-ratio:4/3;min-height:0;align-self:flex-start;border-radius:16px;}
+  html[data-visita="1"] .qm-photo{flex:0 0 50%;aspect-ratio:3/2;min-height:0;align-self:flex-start;border-radius:16px;}
   html[data-visita="1"] .qm-body{padding:6px 6px 6px 0;}
   html[data-visita="1"] .qm-body h3{white-space:normal;font-size:1.45rem;}
   html[data-visita="1"] .qm-card .qm-txt{font-size:.95rem;min-height:0;}
-  html[data-visita="1"] .qm-stats span{font-size:.78rem;}html[data-visita="1"] .qm-stats b{font-size:1rem;}
+  html[data-visita="1"] .qm-stats span{font-size:.72rem;}html[data-visita="1"] .qm-stats b{font-size:.95rem;}
 }
 /* ===== REDISENO VISITANTE (botones faciles de tocar y ventana del video) ===== */
 html[data-visita="1"] .tour-box{border-radius:var(--r-l);background:var(--crema);}
@@ -5926,12 +5926,12 @@ function renderInteresadoElegir(){
     {k:'sullana', cls:'s', foto:SULLANA_CARD_DATAURI, alt:'Sala de ventas Vive Hogar Sullana', loc:'Sullana, Piura',
       txt:'Viviendas accesibles en una zona de gran crecimiento y con alta proyección.',
       a:'+1,200', al:'vendidas', b:'+5,600', bl:'proyectadas', est:'En preventa', estc:'p'},
-    {k:'castilla', cls:'c', pos:'center 88%', foto:'casas/sala-castilla.jpg', alt:'Sala de ventas Vive Hogar Castilla', loc:'Castilla, Piura',
+    {k:'castilla', cls:'c', pos:'center 70%', foto:'casas/sala-castilla.jpg', alt:'Sala de ventas Vive Hogar Castilla', loc:'Castilla, Piura',
       txt:'Un proyecto pensado para tu familia, con excelente ubicación y facilidades de financiamiento.',
       a:'+4,000', al:'entregadas', b:'+8,000', bl:'proyectadas', est:'Entrega por etapas', estc:'e'},
     {k:'ejidos', cls:'e', foto:'casas/sala-ejidos.jpg', alt:'Sala de ventas Vive Hogar Ejidos', loc:'Ejidos, Piura',
       txt:'Tu casa propia en preventa, con financiamiento a tu medida.', a:'+500', al:'vendidas', b:'+1,200', bl:'proyectadas', est:'En preventa', estc:'p'},
-    {k:'lambayeque', cls:'l', foto:'casas/sala-lambayeque.jpg?v=2', alt:'Sala de ventas Vive Hogar Lambayeque', loc:'Lambayeque',
+    {k:'lambayeque', cls:'l', foto:'casas/sala-lambayeque.jpg?v=3', alt:'Sala de ventas Vive Hogar Lambayeque', loc:'Lambayeque',
       txt:'Tu casa propia cerca de la ciudad de Lambayeque.', nota:'Proyecto en preventa', est:'En preventa', estc:'p'}
   ];
   var html = '<div class="qm">';
@@ -6000,7 +6000,7 @@ function renderProyectoLanding(){
   var ic = 'width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
   cargarAreaProy(proy);
   var html = '<div class="qm lp'+(proy === 'castilla' ? ' lpcw' : '')+'">';
-  var fotoSala = {sullana: SULLANA_CARD_DATAURI, castilla:'casas/sala-castilla.jpg', ejidos:'casas/sala-ejidos.jpg', lambayeque:'casas/sala-lambayeque.jpg?v=2'}[proy] || 'casas/hero-calle2.jpg?v=1';
+  var fotoSala = {sullana: SULLANA_CARD_DATAURI, castilla:'casas/sala-castilla.jpg', ejidos:'casas/sala-ejidos.jpg', lambayeque:'casas/sala-lambayeque.jpg?v=3'}[proy] || 'casas/hero-calle2.jpg?v=1';
   var posSala = proy === 'castilla' ? 'center 88%' : 'center';
   var navLinks = '<a href="#lp-vivienda" data-qm-scroll="lp-vivienda">Vivienda</a><a href="#lp-entorno" data-qm-scroll="lp-entorno">Entorno</a><a href="#lp-confianza" data-qm-scroll="lp-confianza">Confianza</a>';
   if (proy === 'castilla'){
