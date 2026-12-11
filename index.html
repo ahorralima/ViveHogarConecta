@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261211-135256';
+var APP_BUILD = '20261211-135509';
 (function(){
   var de=document.documentElement;
   try{
@@ -5498,7 +5498,7 @@ var MAPA_GENERAL_SULLANA_IMG = 'planos/sullana-general-v2.jpg';
 var MAPA_GENERAL_DIM = [1536,1024];
 var MAPA_GENERAL_ETAPAS = {"1":[[49.22,16.11],[49.35,35.16],[70.38,35.45],[70.57,30.27]],"2":[[49.41,35.64],[49.54,49.9],[58.72,49.9],[58.85,52.25],[60.03,52.25],[59.96,35.74]],"3":[[49.54,50.29],[49.61,59.28],[60.09,59.28],[60.03,52.64],[58.53,52.44],[58.53,50.29]],"4":[[60.29,35.74],[60.35,46.68],[65.43,46.88],[65.49,44.14],[69.86,44.14],[70.31,35.94]],"5":[[70.7,44.73],[65.69,44.53],[65.62,47.27],[60.35,47.07],[60.35,59.18],[70.77,59.28]]};
 var CASTILLA_GENERAL = {
-  img:'planos/castilla-general.jpg?v=2', dim:[1054,1484], baked:true,
+  img:'planos/castilla-general-v3.jpg', dim:[1054,1484], baked:true,
   etapas:{"16":[[37.9,77.46],[38.6,73.56],[37.49,73.78],[38.79,66.57],[21.59,69.88],[19.3,81.06]]},
   labels:{"16":[29.3,73.86]},
   vendido:true
@@ -6910,7 +6910,7 @@ function renderInteresadoMapa(){
     if (esVisitante() && dosColC){
       html += renderVisorEtapaVisita(String(ui.interesadoEtapaSel));
     } else if (esVisitante()){
-      html += renderMapaGeneralLista('castilla', ['16'], 'planos/castilla-general.jpg');
+      html += renderMapaGeneralLista('castilla', ['16'], 'planos/castilla-general-v3.jpg');
     } else {
     html += '<div class="panel panel-flat'+(dosColC ? ' mapa-wide' : ' mapa-wide mapa-solo')+'" id="mapa-proyecto-panel"><h4>Mapa del proyecto</h4>'+
       '<div class="map-hint-banner">'+(esAsesor ? '👆 Toca la Etapa 16 para ver los lotes disponibles' : '<span>Ahora estamos vendiendo la <strong>Etapa 16</strong>. Tócala en el mapa para ver las casas disponibles.</span>')+'</div>'+
