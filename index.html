@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261211-160552';
+var APP_BUILD = '20261211-162906';
 (function(){
   var de=document.documentElement;
   try{
@@ -9307,7 +9307,7 @@ function renderMapaCastillaVisita(){
   var xs = pts.map(function(p){return p[0];}), ys = pts.map(function(p){return p[1];});
   var x0 = Math.min.apply(null,xs), x1 = Math.max.apply(null,xs), y0 = Math.min.apply(null,ys), y1 = Math.max.apply(null,ys);
   var cp = 'polygon('+pts.map(function(p){ return ((p[0]-x0)/(x1-x0)*100).toFixed(1)+'% '+((p[1]-y0)/(y1-y0)*100).toFixed(1)+'%'; }).join(',')+')';
-  return '<div class="qm-gen"><img src="planos/castilla-general-venta.jpg?v=1" alt="Plano general de Vive Hogar Castilla: Etapa 16 a la venta" draggable="false" />'+
+  return '<div class="qm-gen"><img src="planos/castilla-general-venta-v2.jpg" alt="Plano general de Vive Hogar Castilla: Etapa 16 a la venta" draggable="false" />'+
     '<button type="button" class="qm-gen-hot" aria-label="Etapa 16" style="left:'+(x0/W*100).toFixed(2)+'%;top:'+(y0/H*100).toFixed(2)+'%;width:'+((x1-x0)/W*100).toFixed(2)+'%;height:'+((y1-y0)/H*100).toFixed(2)+'%;clip-path:'+cp+';" data-action="interesado-etapa" data-value="16"></button>'+
   '</div>';
 }
