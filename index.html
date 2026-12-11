@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261210-185242';
+var APP_BUILD = '20261211-135256';
 (function(){
   var de=document.documentElement;
   try{
@@ -5494,7 +5494,7 @@ function renderCuotas(){
   return html;
 }
 
-var MAPA_GENERAL_SULLANA_IMG = 'planos/sullana-general.jpg';
+var MAPA_GENERAL_SULLANA_IMG = 'planos/sullana-general-v2.jpg';
 var MAPA_GENERAL_DIM = [1536,1024];
 var MAPA_GENERAL_ETAPAS = {"1":[[49.22,16.11],[49.35,35.16],[70.38,35.45],[70.57,30.27]],"2":[[49.41,35.64],[49.54,49.9],[58.72,49.9],[58.85,52.25],[60.03,52.25],[59.96,35.74]],"3":[[49.54,50.29],[49.61,59.28],[60.09,59.28],[60.03,52.64],[58.53,52.44],[58.53,50.29]],"4":[[60.29,35.74],[60.35,46.68],[65.43,46.88],[65.49,44.14],[69.86,44.14],[70.31,35.94]],"5":[[70.7,44.73],[65.69,44.53],[65.62,47.27],[60.35,47.07],[60.35,59.18],[70.77,59.28]]};
 var CASTILLA_GENERAL = {
@@ -5504,9 +5504,10 @@ var CASTILLA_GENERAL = {
   vendido:true
 };
 var LAMBAYEQUE_GENERAL = {
-  img:'planos/lambayeque-general.jpg', dim:[3200,922],
-  etapas:{"1":[[30.39,17.72],[43.92,17.72],[43.92,69.3],[39.41,65.02],[35.14,67.65],[32.76,69.96],[31.34,59.74],[30.39,49.03]],"2":[[11.4,33.37],[16.62,30.08],[26.59,19.37],[30.39,17.72],[30.39,49.03],[31.34,59.74],[32.76,69.96],[23.27,80.84]],"3":[[0.47,38.65],[11.16,33.37],[23.27,80.84],[14.81,96.82]],"4":[[45.11,17.72],[59.92,17.72],[59.92,73.91],[52.23,71.61],[45.11,69.3]],"5":[[60.3,17.72],[72.17,17.72],[72.17,73.91],[60.3,73.91]],"6":[[72.17,17.72],[94.73,17.72],[83.57,72.93],[80.72,74.24],[72.17,73.91]]},
-  labels:{"1":[35.91,52.02],"2":[25.34,45.01],"3":[12.43,62.42],"4":[52.46,50.05],"5":[66.24,45.82],"6":[80.67,51.3]},
+  logoEnImagen:true,
+  img:'planos/lambayeque-general-v3.jpg', dim:[1520, 1714],
+  etapas:{"1":[[35.53,34.83],[56.25,32.32],[52.63,46.21],[31.25,47.96]],"2":[[37.83,21.53],[58.09,18.38],[56.91,29.0],[56.25,32.32],[35.53,34.83],[37.63,29.87]],"3":[[35.99,10.15],[57.57,1.17],[60.2,1.17],[58.09,18.38],[37.83,21.53]],"4":[[31.25,47.96],[52.63,46.21],[49.01,60.68],[26.64,60.09]],"5":[[26.64,60.09],[49.01,60.68],[45.72,73.92],[22.7,71.7]],"6":[[22.7,71.7],[45.72,73.92],[36.18,97.55],[20.07,77.13]]},
+  labels:{"1":[44.93,40.49],"2":[48.03,26.84],"3":[48.55,13.07],"4":[40.79,53.91],"5":[35.86,66.63],"6":[33.03,79.46]},
   vendido:null
 };
 var EJIDOS_GENERAL = {
@@ -6873,7 +6874,7 @@ function renderInteresadoMapa(){
     if (enVisor){
       html += renderVisorEtapaVisita(String(ui.interesadoEtapaSel));
     } else {
-      html += renderMapaGeneralLista('sullana', ['1','2','3','4','5'], 'planos/sullana-general.jpg');
+      html += renderMapaGeneralLista('sullana', ['1','2','3','4','5'], 'planos/sullana-general-v2.jpg');
     }
   } else if (proy === 'sullana'){
     var dosCol = !!(ui.interesadoEtapaSel && etapaTienePlano(ui.interesadoEtapaSel));   // en pantalla ancha: plano general a la izquierda y de la etapa a la derecha
