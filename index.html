@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261213-160000';
+var APP_BUILD = '20261213-170000';
 (function(){
   var de=document.documentElement;
   try{
@@ -3402,7 +3402,7 @@ function cargarDispEtapa(proy){
 var dispEtapasCache = {};
 function badgeEtapa(proy, n){
   var d = (dispEtapasCache[proy] || {})[n];
-  if (String(ETAPA_EN_VENTA[proy]) === String(n)) return {c:'venta', t:'A la venta'};
+  if (String(ETAPA_EN_VENTA[proy]) === String(n)) return {c:'venta', t:(d > 0 ? 'A la venta · '+d+(d === 1 ? ' disponible' : ' disponibles') : 'A la venta')};
   if (d === undefined) return {c:'', t:''};
   return d > 0 ? {c:'disp', t:d+(d === 1 ? ' disponible' : ' disponibles')} : {c:'vend', t:'Vendida'};
 }
@@ -6929,8 +6929,9 @@ function renderInteresadoMapa(){
       '<div class="map-hint-banner">👆 Toca una etapa para ver sus lotes disponibles</div>'+
       '<div class="mapa-2col"><div class="mapa-col-gen">'+
       renderMapaGeneralVisor()+
-      '<div class="mapa-etapas-otras">Elegir etapa: '+Object.keys(ETAPAS_PLANO_PROY.lambayeque).map(function(n){
-        return '<button type="button" class="chip'+(String(ui.interesadoEtapaSel)===String(n)?' active':'')+'" data-action="interesado-etapa" data-value="'+n+'">Etapa '+n+'</button>';
+      (esVisitante() ? (cargarDispEtapas('lambayeque', Object.keys(ETAPAS_PLANO_PROY.lambayeque)), '') : '')+'<div class="mapa-etapas-otras">Elegir etapa: '+Object.keys(ETAPAS_PLANO_PROY.lambayeque).map(function(n){
+        var bd = esVisitante() ? badgeEtapa('lambayeque', n) : null;
+        return '<button type="button" class="chip'+(String(ui.interesadoEtapaSel)===String(n)?' active':'')+'" data-action="interesado-etapa" data-value="'+n+'">Etapa '+n+(bd ? ' <span class="mgl-badge '+bd.c+'" data-mgl-badge="lambayeque-'+n+'">'+bd.t+'</span>' : '')+'</button>';
       }).join('')+'</div>'+
       '</div><div class="mapa-col-etapa">'+
       (dosColL ? renderMapaEtapa5Html(String(ui.interesadoEtapaSel)) : '')+
