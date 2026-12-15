@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261215-150000';
+var APP_BUILD = '20261215-170000';
 (function(){
   var de=document.documentElement;
   try{
@@ -6398,7 +6398,7 @@ function renderMapaEtapa5Html(etapaN){
         var estTxt = estInfo(l.e).txt.toLowerCase();
         return '<div role="button" tabindex="0" aria-label="Manzana '+esc(l.m)+', lote '+esc(String(l.l))+', '+estTxt+'" class="lote-hotspot '+cls+mine+(isSel?' active':'')+(dim?' lote-hotspot-dim':'')+'" '+
           'style="top:'+l.t+'%;left:'+l.le+'%;width:'+l.w+'%;height:'+l.h+'%;'+(l.cp?'clip-path:'+l.cp+';':'')+'" '+
-          'data-action="interesado-lote" data-value="'+key+'">'+(mine?'<span class="lote-hotspot-mine-label">Tu casa</span>':'')+'<span class="lote-hotspot-num" aria-hidden="true">'+esc(String(l.l))+'</span>'+(vzProy() ? '<span class="lote-hotspot-area" aria-hidden="true">'+(parseFloat(l.a) > 0 ? Math.round(parseFloat(l.a)*10)/10+' m²' : '')+'</span>' : '')+'</div>';
+          'data-action="interesado-lote" data-value="'+key+'">'+(mine?'<span class="lote-hotspot-mine-label">Tu casa</span>':'')+'<span class="lote-hotspot-num" aria-hidden="true">'+esc(String(l.l))+'</span>'+(vzProy() && planoProy() !== 'lambayeque' ? '<span class="lote-hotspot-area" aria-hidden="true">'+(parseFloat(l.a) > 0 ? Math.round(parseFloat(l.a)*10)/10+' m²' : '')+'</span>' : '')+'</div>';
       }).join('')+
       (etapaPlanoCfg().limpio ? limpioBordesSvg()+redondasSvg() : '')+
       ETAPA5_CALLES.map(function(c){
@@ -6427,7 +6427,7 @@ function renderMapaEtapa5Html(etapaN){
   } else if (vzProy() && !ui.interesadoLoteSel){
     html += '<div class="vz-empty"><b>Elige tu casa</b><p>Toca un lote verde del plano para ver su manzana, su área y hablar con un asesor.</p>'+
       '<div class="vz-leyenda"><span><i class="lote-dot lote-dot-ok"></i> Disponible</span><span><i class="lote-dot lote-dot-neutral"></i> No disponible</span><span><i class="lote-dot lote-dot-area"></i> Parque</span></div>'+
-      '<small>Acerca el plano para ver el número y el área de cada lote.</small></div>';
+      '<small>'+(planoProy() === 'lambayeque' ? 'Acerca el plano para ver el número de cada lote.' : 'Acerca el plano para ver el número y el área de cada lote.')+'</small></div>';
   }
   if (ui.interesadoLoteSel){
     var selParts = ui.interesadoLoteSel.split('|');
