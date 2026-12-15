@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261214-100000';
+var APP_BUILD = '20261215-120000';
 (function(){
   var de=document.documentElement;
   try{
@@ -267,6 +267,9 @@ a.btn-secondary{text-decoration:none;}
 .vz-facts div{background:#f3f6fb;border-radius:12px;padding:8px 10px;}
 .vz-facts span{display:block;font-size:.72rem;color:var(--ink-soft);}
 .vz-facts b{font-size:1rem;color:#14305a;}
+.vz-bono{background:#e8f5e9;border:1px solid #b7dfba;border-radius:12px;padding:9px 14px;margin:0 0 12px;display:flex;flex-direction:column;line-height:1.25;}
+.vz-bono b{color:#1b5e20;font-size:1rem;}
+.vz-bono span{color:#2e7d32;font-size:.78rem;font-weight:600;}
 .vz-inicial{display:flex;justify-content:space-between;align-items:center;background:#e8f5e9;border:1px solid #b7dfba;border-radius:12px;padding:10px 14px;margin:0 0 12px;}
 .vz-inicial span{font-weight:700;color:#1b5e20;}
 .vz-inicial b{font-size:1.25rem;color:#1b5e20;}
@@ -5952,7 +5955,7 @@ function renderInteresadoElegir(){
     '</div>'+
     '<div class="qm-chips" id="qm-confianza">'+
       '<div><svg '+ic3+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+4,000</b>viviendas entregadas</span></div>'+
-      '<div><svg '+ic3+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Respaldo del Fondo <b>MiVivienda</b></span></div>'+
+      '<div><svg '+ic3+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span><b>Bono de '+fmtMoney(VHS_BFH_SULLANA)+'</b>del Estado para tu casa</span></div>'+
       '<div><svg '+ic3+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span>Con título <b>de propiedad</b></span></div>'+
       '<div><svg '+ic3+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Separa tu casa <b>desde S/ 499</b></span></div>'+
 
@@ -6462,7 +6465,7 @@ function renderMapaEtapa5Html(etapaN){
       lote = null;
     }
     if (lote && vzProy()){
-      var vMsg = msgLoteWa(lote.m, lote.l, PROY_NOMBRES[planoProy()], ETAPA_ACTUAL, lote.a);
+      var vMsg = msgLoteWa(lote.m, lote.l, PROY_NOMBRES[planoProy()], ETAPA_ACTUAL, lote.a)+' Quisiera verificar si califico al Bono Familiar Habitacional de '+fmtMoney(VHS_BFH_SULLANA)+' y cómo separar con '+fmtMoney(CUOTA_INICIAL_VISITA)+'.';
       var vTel = '+'+(VHS_WA_VISITA[planoProy()] || VHS_WHATSAPP);
       var vVisita = 'Hola, quiero agendar una visita para ver el lote Mz. '+lote.m+', Lt. '+String(lote.l).padStart(2,'0')+' de '+(PROY_NOMBRES[planoProy()] || '')+' (Etapa '+ETAPA_ACTUAL+').';
       html += '<div class="lote-detail-card vz-card">'+
@@ -6477,6 +6480,7 @@ function renderMapaEtapa5Html(etapaN){
           '<div><span>Vivienda</span><b>25 m²</b></div>'+
         '</div>'+
         '<div class="vz-inicial"><span>Separa tu casa por solo<small>Monto de separación</small></span><b>'+fmtMoney(CUOTA_INICIAL_VISITA)+'</b></div>'+
+        '<div class="vz-bono"><b>Bono Familiar Habitacional: '+fmtMoney(VHS_BFH_SULLANA)+'</b><span>Para familias que califican</span></div>'+
         '<p class="vz-refnote">La imagen es referencial: muestra cómo lucirá tu calle cuando termine la construcción.</p>'+
         '<p class="vz-note">Un asesor te cuenta el resto de las formas de pago.</p>'+
         '<a class="btn vz-cta" href="'+waVisita(planoProy(), vMsg)+'" target="_blank" rel="noopener">Hablar con un asesor</a>'+
@@ -6486,7 +6490,7 @@ function renderMapaEtapa5Html(etapaN){
       lote = null;
     }
     if (lote && esVisitante()){
-      var vMsg = msgLoteWa(lote.m, lote.l, PROY_NOMBRES[planoProy()], ETAPA_ACTUAL, lote.a);
+      var vMsg = msgLoteWa(lote.m, lote.l, PROY_NOMBRES[planoProy()], ETAPA_ACTUAL, lote.a)+' Quisiera verificar si califico al Bono Familiar Habitacional de '+fmtMoney(VHS_BFH_SULLANA)+' y cómo separar con '+fmtMoney(CUOTA_INICIAL_VISITA)+'.';
       html += '<div class="lote-detail-card" style="margin-top:12px;">'+
         '<div class="lote-summary-strip">'+
           '<div class="lote-summary-label">Tu casa elegida</div>'+
