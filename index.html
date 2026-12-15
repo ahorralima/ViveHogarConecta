@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261217-121500';
+var APP_BUILD = '20261217-164500';
 (function(){
   var de=document.documentElement;
   try{
@@ -640,7 +640,7 @@ html[data-visita="1"] .lpc-feat-list .lpc-ico{height:56px;width:auto;flex:none;m
 }
 /* Sullana: portada con foto grande y datos debajo */
 .lps-hero{position:relative;width:100vw;margin:0 0 0 calc(50% - 50vw);height:clamp(230px,32vw,440px);overflow:hidden;background:#cfe0f0;}
-.lps-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block;}
+.lps-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block;}
 .lps-pill{position:absolute;left:clamp(12px,3.4vw,52px);top:clamp(10px,1.6vw,22px);background:#b85a34;color:#fff;font-weight:800;font-size:clamp(.66rem,1.2vw,.95rem);letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:clamp(6px,.9vw,10px) clamp(12px,1.6vw,20px);}
 .lps-ref{position:absolute;right:clamp(12px,3.4vw,52px);top:clamp(10px,1.6vw,22px);background:#faf6ee;color:#1f1a14;font-weight:600;font-size:clamp(.62rem,1.1vw,.9rem);letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:clamp(6px,.9vw,10px) clamp(12px,1.6vw,20px);}
 .lps-info{display:grid;grid-template-columns:1fr;gap:14px;padding:16px 0 12px;align-items:center;}
@@ -668,6 +668,21 @@ html[data-visita="1"] .qm.lp .lps-nav nav,.lps-nav nav{flex:1;display:flex;justi
 .lps-info + .lp-stats.lpc-stats b{font-size:.95rem;}
 .lps-info + .lp-stats.lpc-stats span{font-size:.7rem;min-width:0;}
 }
+html[data-visita="1"] .qm.lp .lps-nav.lps-nav-r nav{justify-content:flex-end;margin-right:22px;}
+.lps-ej .lps-pill{background:#1f5a3c;}
+.lps-ej img{object-position:50% 50%;}
+.lps-info-ej{padding-bottom:6px;}
+.lps-cards{display:grid;grid-template-columns:1fr;gap:10px;}
+.lps-cards>div{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e8dfcf;border-radius:16px;padding:12px 14px;color:#1f5a3c;box-shadow:0 4px 14px -10px rgba(40,30,10,.35);}
+.lps-cards b{display:block;font-size:1.2rem;color:#1f1a14;line-height:1.1;}.lps-cards span{font-size:.85rem;color:#5a5348;}
+.lps-acts-c{margin:6px 0 14px;}
+@media (min-width:900px){
+  .lps-info-ej{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);}
+  .lps-cards{grid-template-columns:repeat(3,1fr);}
+  .lps-acts-c{flex-direction:row;justify-content:center;gap:28px;}
+  .lps-acts-c>*{flex:0 1 330px;}
+}
+@media (max-width:600px){.lps-cards>div{padding:10px 12px;}.lps-cards b{font-size:1.05rem;}html[data-visita="1"] .qm.lp .lps-nav.lps-nav-r nav{justify-content:center;margin-right:0;}}
 /* Lista de proyectos: 4 tarjetas (Lambayeque) */
 .qm-l h3 span{color:#c2611f;}.qm-l .qm-btn{background:#2e7d32;}
 .qm-stats.qm-nota{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:#14305a;padding:10px 12px;}
@@ -6072,8 +6087,8 @@ function renderProyectoLanding(){
     html += '<div class="qm-nav lpc-nav"><img class="qm-nav-logo" src="portada/logo_c_t.png?v=2" alt="Vive Hogar" /><span class="lpc-navt">Vive Hogar Castilla</span>'+
       '<nav><a href="#" data-action="interesado-cambiar-proyecto">Proyectos</a><a href="#lp-confianza" data-qm-scroll="lp-confianza">Confianza</a></nav>'+
       '<a class="qm-nav-cta" style="text-decoration:none;" href="'+waVisita('castilla','Hola, estoy interesado en Vive Hogar Castilla.')+'" target="_blank" rel="noopener"><span class="lpc-cta-l">Estoy interesado/a</span><span class="lpc-cta-s">Me interesa</span></a></div>';
-  } else if (proy === 'sullana'){
-    html += '<div class="qm-nav lps-nav"><img class="qm-nav-logo" src="portada/logo_c_t.png?v=1" alt="Vive Hogar" />'+
+  } else if (proy === 'sullana' || proy === 'ejidos'){
+    html += '<div class="qm-nav lps-nav'+(proy === 'ejidos' ? ' lps-nav-r' : '')+'"><img class="qm-nav-logo" src="portada/logo_c_t.png?v=1" alt="Vive Hogar" />'+
       '<nav><a href="#" data-action="interesado-cambiar-proyecto">Proyectos</a></nav>'+
       '<a class="lps-contacto" href="'+waVisita(proy,'Hola, quiero información sobre '+(PROY_NOMBRES[proy] || 'Vive Hogar'))+'" target="_blank" rel="noopener">Contacto</a></div>';
   } else {
@@ -6096,9 +6111,20 @@ function renderProyectoLanding(){
       '<div><svg '+ic+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>25 m²</b>de vivienda</span></div>'+
       '<div><svg '+ic+'><path d="M4 8l16-2v12L4 17z"/></svg><span><b>'+areaProySpan(proy)+'</b>de terreno referencial</span></div>'+
       '<div><svg '+ic+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span><b>Con título</b>de propiedad</span></div></div>';
+  } else if (proy === 'ejidos'){
+    html += '<div class="lps-hero lps-ej"><img src="casas/portada-ejidos.jpg?v=1" alt="Casas de Vive Hogar Ejidos (imagen referencial)" />'+
+      '<span class="lps-pill">En preventa · Proyecto en desarrollo</span><span class="lps-ref">Imagen referencial</span></div>'+
+      '<div class="lps-info lps-info-ej"><div class="lps-t"><h1>Vive Hogar <span class="lp-'+inf.cls+'">'+esc(nom)+'</span></h1>'+
+      '<div class="qm-loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="#d32f2f"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'+esc(inf.loc)+'</div></div>'+
+      '<div class="lps-cards">'+
+      '<div><svg '+ic+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>25 m²</b>de vivienda</span></div>'+
+      '<div><svg '+ic+'><path d="M4 8l16-2v12L4 17z"/></svg><span><b>62,5 m²</b>de terreno referencial</span></div>'+
+      '<div><svg '+ic+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span><b>Con título</b>de propiedad</span></div></div></div>'+
+      '<div class="lps-acts lps-acts-c"><button type="button" class="qm-btn lp-go qm-'+inf.cls+'" data-action="interesado-ver-mapa">Ver mapa del proyecto <span>→</span></button>'+
+      '<button type="button" class="lp-sec qm-'+inf.cls+'" data-qm-scroll="lp-vivienda">Conocer la vivienda</button></div>';
   } else if (proy === 'sullana'){
     var icH = 'width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
-    html += '<div class="lps-hero"><img src="casas/portada-sullana.jpg?v=1" alt="Casas de Vive Hogar Sullana (imagen referencial)" />'+
+    html += '<div class="lps-hero"><img src="casas/portada-sullana-2.jpg?v=1" alt="Casas de Vive Hogar Sullana (imagen referencial)" />'+
       '<span class="lps-pill">En preventa · Proyecto en desarrollo</span><span class="lps-ref">Imagen referencial</span></div>'+
       '<div class="lps-info"><div class="lps-t"><h1>Vive Hogar <span class="lp-'+inf.cls+'">'+esc(nom)+'</span></h1>'+
       '<div class="qm-loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="#d32f2f"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'+esc(inf.loc)+'</div></div>'+
@@ -6123,7 +6149,7 @@ function renderProyectoLanding(){
     '<div><svg '+ic+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span><b>Con título</b>de propiedad</span></div>'+
     '</div></div>';
   }
-  if (proy !== 'sullana') html += '<div class="lp-acts"><button type="button" class="qm-btn lp-go qm-'+inf.cls+'" data-action="interesado-ver-mapa">Ver mapa del proyecto <span>→</span></button>'+
+  if (proy !== 'sullana' && proy !== 'ejidos') html += '<div class="lp-acts"><button type="button" class="qm-btn lp-go qm-'+inf.cls+'" data-action="interesado-ver-mapa">Ver mapa del proyecto <span>→</span></button>'+
     '<button type="button" class="lp-sec qm-'+inf.cls+'" data-qm-scroll="lp-vivienda">Conocer la vivienda</button></div>';
   var chk = '<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2e7d32"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   {
