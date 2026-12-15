@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261215-190000';
+var APP_BUILD = '20261215-210000';
 (function(){
   var de=document.documentElement;
   try{
@@ -1192,6 +1192,10 @@ html[data-visita="1"] .tour-ok{background:var(--bosque);border-radius:var(--r-m)
 .park-prop .lote-recreacion:not([class*="lote-area-"]) .lote-recreacion-icon{font-size:1.5rem;}
 .park-prop .lote-area-edu .area-label{font-size:13px;font-weight:800;}
 .park-prop .lote-area-edu .lote-recreacion-icon{font-size:1.5rem;}
+/* Sullana: los parques se ven como en Castilla (verde claro liso, borde punteado, un solo arbol) */
+.park-claro .lote-hotspot.lote-recreacion{background:rgba(201,229,206,.9);background-image:none;border:2px dashed #2f6f4a;border-radius:10px;box-shadow:none;flex-direction:column;gap:1px;}
+.park-prop.park-claro .lote-recreacion:not([class*="lote-area-"]) .area-label{font-size:12px;line-height:1;}
+.park-prop.park-claro .lote-recreacion:not([class*="lote-area-"]) .lote-recreacion-icon{font-size:1.2rem;line-height:1;}
 .lote-dot-ok{background:#2f9e6a;}
 .lote-dot-neutral{background:repeating-linear-gradient(135deg,#bfc6cd 0 2px,#d8dce0 2px 4px);}
 .lote-dot-warn{background:#f4b63f;}
@@ -6393,7 +6397,7 @@ function renderMapaEtapa5Html(etapaN){
     // Título de la etapa y flechas para pasar a la anterior/siguiente (no para el cliente que ve solo su casa)
     (isFull && !ui.miCasaKey ? etapaNavHtml() : '')+
     '<div class="mapa-zoom-inner" id="etapa5-zoom-inner">'+
-    '<div class="mapa-vhs-wrap mapa-lotes-wrap'+(etapaPlanoCfg().real?' mapa-real':' mapa-calles')+(etapaPlanoCfg().limpio?' limpio':'')+(planoProy()!=='sullana'?' park-prop':'')+'">'+
+    '<div class="mapa-vhs-wrap mapa-lotes-wrap'+(etapaPlanoCfg().real?' mapa-real':' mapa-calles')+(etapaPlanoCfg().limpio?' limpio':'')+' park-prop'+(planoProy()==='sullana'?' park-claro':'')+'">'+
       '<img class="mapa-vhs-img" src="'+etapaPlanoCfg().img+'" alt="Plano de la Etapa '+esc(ETAPA_ACTUAL)+' de '+esc(PROY_NOMBRES[planoProy()])+'" />'+
       (etapaPlanoCfg().real ? '' : (etapaPlanoCfg().limpio ? limpioMzSvg() : mzBlocks))+
       ETAPA5_RECREACION_PLANO.map(function(r){
