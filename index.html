@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261215-170000';
+var APP_BUILD = '20261215-190000';
 (function(){
   var de=document.documentElement;
   try{
@@ -580,12 +580,28 @@ html[data-visita="1"] .qm > .back-btn{background:none;border:0;border-radius:0;b
   html[data-visita="1"] .qm-hero::before{background:linear-gradient(180deg,rgba(250,246,238,.35) 0%,rgba(250,246,238,.42) 45%,rgba(250,246,238,0) 80%);}
 }
 html[data-visita="1"] #qm-proys{padding-top:24px;}
-/* Solo telefono: portada mas limpia (los datos de confianza ya estan abajo, en .qm-pie) */
+/* Solo telefono (hasta 599px): encabezado en una fila, titulo y boton arriba, 4 beneficios en 2x2 debajo de la foto */
 @media (max-width:599px){
-  html[data-visita="1"] .qm-chips div:nth-child(1),html[data-visita="1"] .qm-chips div:nth-child(2){display:none;}
-  html[data-visita="1"] .qm-chips{grid-template-columns:1fr;}
-  html[data-visita="1"] .qm-hero{min-height:500px;}
-  html[data-visita="1"] .qm-nav-wa{font-size:0;gap:0;padding:0;width:46px;height:46px;justify-content:center;border-radius:50%;}
+  html[data-visita="1"] .qm > .back-btn{top:0;left:12px;height:56px;display:flex;align-items:center;padding:0 2px;font-size:.95rem;}
+  html[data-visita="1"] .qm-nav{top:0;height:56px;box-sizing:border-box;padding:0 12px 0 92px;align-items:center;}
+  html[data-visita="1"] .qm-nav::before{bottom:-8px;}
+  html[data-visita="1"] .qm-nav .qm-nav-logo{height:38px;}
+  html[data-visita="1"] .qm-nav-wa{font-size:0;gap:0;padding:0;width:40px;height:40px;min-height:40px;justify-content:center;border-radius:50%;}
+  html[data-visita="1"] .qm-hero{margin:0 -16px 8px;min-height:0;background:var(--crema);}
+  html[data-visita="1"] .qm-hero-bg{top:0;bottom:auto;height:350px;object-position:50% 82%;}
+  html[data-visita="1"] .qm-hero::before{bottom:auto;height:350px;background:linear-gradient(180deg,rgba(250,246,238,.5) 0%,rgba(250,246,238,.22) 45%,rgba(250,246,238,0) 75%);}
+  html[data-visita="1"] .qm-hero-in{flex:none;display:block;min-height:350px;box-sizing:border-box;padding:62px 16px 0;}
+  html[data-visita="1"] .qm-hero-in h2{font-size:1.85rem;}
+  html[data-visita="1"] .qm-hero-in .qm-main-btn{margin-top:10px;}
+  html[data-visita="1"] .qm-chips div:nth-child(1),html[data-visita="1"] .qm-chips div:nth-child(2),html[data-visita="1"] .qm-chips div:nth-child(3){display:flex;}
+  html[data-visita="1"] .qm-chips div:nth-child(4){grid-column:auto;padding:8px 10px;}
+  html[data-visita="1"] .qm-chips div:nth-child(4) b{font-size:.84rem;}
+  html[data-visita="1"] .qm-chips{grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 4px;}
+  html[data-visita="1"] .qm-chips div{padding:8px 10px;gap:8px;}
+  html[data-visita="1"] .qm-chips svg{width:22px;height:22px;}
+  html[data-visita="1"] .qm-chips span{font-size:.7rem;line-height:1.2;}
+  html[data-visita="1"] .qm-chips b{font-size:.84rem;}
+  html[data-visita="1"] #qm-proys{padding-top:14px;}
 }
 @media (min-width:900px){
   html[data-visita="1"] .qm-hero{margin-bottom:12px;min-height:90vh;}
@@ -5955,7 +5971,7 @@ function renderInteresadoElegir(){
     '</div>'+
     '<div class="qm-chips" id="qm-confianza">'+
       '<div><svg '+ic3+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+4,000</b>viviendas entregadas</span></div>'+
-      '<div><svg '+ic3+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span><b>Bono de '+fmtMoney(VHS_BFH_SULLANA)+'</b>del Estado para tu casa</span></div>'+
+      '<div><svg '+ic3+'><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span><b>Bono de '+fmtMoney(VHS_BFH_SULLANA).replace(' ','\u00a0')+'</b>del Estado para tu casa</span></div>'+
       '<div><svg '+ic3+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span>Con título <b>de propiedad</b></span></div>'+
       '<div><svg '+ic3+'><circle cx="12" cy="12" r="9"/><text x="12" y="15.800" text-anchor="middle" font-size="9.500" font-weight="700" font-family="Arial,sans-serif" fill="currentColor" stroke="none">S/</text></svg><span>Separa tu casa <b>desde S/ 499</b></span></div>'+
 
