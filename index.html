@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261216-140708';
+var APP_BUILD = '20261216-141542';
 (function(){
   var de=document.documentElement;
   try{
@@ -4052,14 +4052,15 @@ function renderVentasHtml(){
     return hero + '<div class="cob-card"><p class="cob-vacio">'+msg+'</p></div>';
   }
   var A = function(k){ var x = ui[k]; return Array.isArray(x) ? x : (x ? [String(x)] : []); };
-  var fa = A('vtaFa'), fm = A('vtaFm'), fe = A('vtaFe'), fp = A('vtaFp'), fs = A('vtaFs'), fv = A('vtaFv');
+  var fa = A('vtaFa'), fm = A('vtaFm'), fe = A('vtaFe'), fp = A('vtaFp'), fs = A('vtaFs'), fv = A('vtaFv'), ft = A('vtaFt');
   var inc = function(arr, v){ return !arr.length || arr.indexOf(String(v)) >= 0; };
-  var all = (d.filas || []).map(function(r){ r.rec = r.rec != null ? r.rec : r.cobrado; r.pen = r.pen != null ? r.pen : r.saldo; r.bono = r.bono || 0; r.v = r.v || 'SIN DATO'; return r; });
-  var ok = function(r, sin){ sin = sin || ''; return (sin.indexOf('a') >= 0 || inc(fa, r.y)) && (sin.indexOf('m') >= 0 || inc(fm, r.m)) && inc(fe, r.e) && inc(fp, r.p) && inc(fs, r.a) && inc(fv, r.v); };
+  var all = (d.filas || []).map(function(r){ r.rec = r.rec != null ? r.rec : r.cobrado; r.pen = r.pen != null ? r.pen : r.saldo; r.bono = r.bono || 0; r.v = r.v || 'SIN DATO'; r.st = r.st || 'A'; return r; });
+  var ok = function(r, sin){ sin = sin || ''; return (sin.indexOf('a') >= 0 || inc(fa, r.y)) && (sin.indexOf('m') >= 0 || inc(fm, r.m)) && inc(fe, r.e) && inc(fp, r.p) && inc(fs, r.a) && inc(fv, r.v) && inc(ft, r.st); };
   var f = all.filter(function(r){ return ok(r); });
   var sm = function(rows, k){ return rows.reduce(function(a, r){ return a + (Number(r[k]) || 0); }, 0); };
   var uniq = function(k){ var o = {}; all.forEach(function(r){ o[r[k]] = 1; }); return Object.keys(o); };
   var anL = uniq('y').map(Number).sort(), proyL = uniq('p').sort(), etL = uniq('e').filter(function(e){ return e; }).sort(function(a, b){ return a - b; }), asL = uniq('a').sort(), vsL = uniq('v').sort();
+  var porAp = sm(f.filter(function(r){ return r.st === 'P'; }), 'n');
   var sel = function(key, lab, opts, cur){
     var abierto = ui.vtaAbierto === key, txt = !cur.length ? 'Todos' : (cur.length === 1 ? (opts.filter(function(o){ return String(o[0]) === cur[0]; }).map(function(o){ return String(o[1]); })[0] || cur[0]) : cur.length + ' seleccionados');
     return '<div class="pbi-f pbi-ms"><label>'+lab+'</label><button type="button" class="pbi-msb" data-action="vta-ms-abrir" data-key="'+key+'">'+esc(txt)+' <i>▾</i></button>'+
@@ -4070,10 +4071,10 @@ function renderVentasHtml(){
   var n = sm(f, 'n'), venta = sm(f, 'venta'), saldo = sm(f, 'pen'), cobr = sm(f, 'rec'), bono = sm(f, 'bono');
   var PEND = '<p class="cob-vacio">Pendiente: el 2NF todavía no envía este dato a la app.</p>';
   var h = hero + '<div class="pbi"><div class="pbi-h"><div class="pbi-logo"><img src="portada/logo_c.png?v=2" alt="Vive Hogar" /></div>'+
-    '<div class="pbi-ht"><b>VENTAS</b><span>'+(fp.length === 1 ? 'Proyecto "'+esc(PROY_NOMBRES[fp[0]] || fp[0])+'"' : (fp.length ? fp.length + ' proyectos' : 'Todos los proyectos'))+'</span></div>'+
+    '<div class="pbi-ht"><b>VENTAS</b><span>'+(fp.length === 1 ? 'Proyecto "'+esc(PROY_NOMBRES[fp[0]] || fp[0])+'"' : (fp.length ? fp.length + ' proyectos' : 'Todos los proyectos'))+(porAp ? ' · incluye '+porAp+' por aprobar' : '')+'</span></div>'+
     '<div class="pbi-fs">'+sel('vtaFp', 'Proyecto', proyL.map(function(p){ return [p, PROY_NOMBRES[p] || p]; }), fp)+sel('vtaFa', 'Año', anL.map(function(y){ return [y, y]; }), fa)+
       sel('vtaFm', 'Mes', COB_MESES.map(function(m, i){ return [i + 1, m.charAt(0).toUpperCase() + m.slice(1)]; }), fm)+sel('vtaFe', 'Etapa', etL.map(function(e){ return [e, e]; }), fe)+
-      sel('vtaFs', 'Asesor', asL.map(function(a){ return [a, toTitleCase(a)]; }), fs)+sel('vtaFv', 'Vista', vsL.map(function(v){ return [v, toTitleCase(v)]; }), fv)+(fa.length + fm.length + fe.length + fp.length + fs.length + fv.length ? '<button type="button" class="pbi-lim" data-action="vta-limpiar">Limpiar filtros</button>' : '')+'</div></div>';
+      sel('vtaFs', 'Asesor', asL.map(function(a){ return [a, toTitleCase(a)]; }), fs)+sel('vtaFv', 'Vista', vsL.map(function(v){ return [v, toTitleCase(v)]; }), fv)+sel('vtaFt', 'Estado', [['A', 'Aprobada'], ['P', 'Por aprobar']], ft)+(fa.length + fm.length + fe.length + fp.length + fs.length + fv.length + ft.length ? '<button type="button" class="pbi-lim" data-action="vta-limpiar">Limpiar filtros</button>' : '')+'</div></div>';
   var COL = ['#1d2160', '#3b82f6', '#2e8b57', '#9db7e8'];
   var mesesV = fm.length ? fm.map(Number).sort(function(a, b){ return a - b; }) : [1,2,3,4,5,6,7,8,9,10,11,12], cats = mesesV.map(function(m){ return COB_MESES[m - 1]; });
   var ysel = anL.filter(function(y){ return inc(fa, y); }).slice(-3);
@@ -4109,7 +4110,7 @@ function renderVentasHtml(){
     '<div class="vta-col">'+C('Inmuebles Vendidos por Etapa y Año', tbEt)+C('Inmuebles Vendidos por Vista', vistaDona)+C('Distribución Geográfica de Ventas', PEND)+'</div>'+
     '<div class="vta-col">'+C('Inmuebles Vendidos por Mes y Año', cobSvgBarras(cats, serie, {}))+C('Resumen Financiero', tbFin)+C('Modalidad de Pago', dona)+'</div>'+
     '<div class="vta-col">'+C('Recaudación por Asesor', PEND)+C('Venta por Asesor', tbAs)+'</div></div>'+
-    '<div class="pbi-nota">Vendida = venta aprobada, cerrada o entregada en el 2NF (preventas y por aprobar no cuentan). Histórico cargado del reporte de ventas del 2NF'+(d.hist_hasta ? ' hasta el '+esc(String(d.hist_hasta))+'' : '')+'; las ventas nuevas llegan por la sincronización'+(d.nuevas ? ' ('+d.nuevas+' sin vista ni BFH todavía)' : '')+'.'+(d.actualizado ? ' Actualizado: '+esc(new Date(d.actualizado).toLocaleString('es-PE', { timeZone: 'America/Lima' }))+'.' : '')+'</div></div>';
+    '<div class="pbi-nota">Vendida = venta aprobada, cerrada o entregada en el 2NF, más las ventas por aprobar (con observaciones por levantar); usa el filtro Estado para separarlas. Las preventas no cuentan. Histórico cargado del reporte de ventas del 2NF'+(d.hist_hasta ? ' hasta el '+esc(String(d.hist_hasta))+'' : '')+'; las ventas nuevas llegan por la sincronización'+(d.nuevas ? ' ('+d.nuevas+' sin vista ni BFH todavía)' : '')+'.'+(d.actualizado ? ' Actualizado: '+esc(new Date(d.actualizado).toLocaleString('es-PE', { timeZone: 'America/Lima' }))+'.' : '')+'</div></div>';
   return h;
 }
 function cobranzaPuede(){
@@ -7678,7 +7679,7 @@ document.addEventListener('click', async function(ev){
   } else if (action === 'vta-ms-limpiar'){
     ui[t.getAttribute('data-key')] = []; render();
   } else if (action === 'vta-limpiar'){
-    ui.vtaFa = []; ui.vtaFm = []; ui.vtaFe = []; ui.vtaFp = []; ui.vtaFs = []; ui.vtaFv = []; ui.vtaAbierto = ''; render();
+    ui.vtaFa = []; ui.vtaFm = []; ui.vtaFe = []; ui.vtaFp = []; ui.vtaFs = []; ui.vtaFv = []; ui.vtaFt = []; ui.vtaAbierto = ''; render();
   } else if (action === 'cob-ver'){
     ui.vtaVer = false; ui.cosVer = false; ui.cobVer = true; ui.cobProy = 'sullana'; ui.cobDet = {}; ui.cob = null; ui.cobGestora = ''; ui.cobAbierto = null; window.scrollTo(0,0); render(); cobranzaCargar();
   } else if (action === 'cob-cerrar'){
