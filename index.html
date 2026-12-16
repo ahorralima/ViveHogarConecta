@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261216-134134';
+var APP_BUILD = '20261216-140708';
 (function(){
   var de=document.documentElement;
   try{
@@ -1570,6 +1570,11 @@ a.quick-access-tile{text-decoration:none;color:inherit;}
 .pbi-hb{display:flex;align-items:center;gap:6px;padding:3px 10px;font-size:11px}.pbi-hb span{flex:none;width:52px}.pbi-hb div{flex:1;background:#dfe3f7;border-radius:4px;height:14px}.pbi-hb i{display:block;height:100%;background:#1d2160;border-radius:4px}.pbi-hb b{flex:none;min-width:48px;text-align:right}
 .vta-g{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 10px 0}.vta-col{display:flex;flex-direction:column;gap:8px;min-width:0}
 @media(min-width:900px){.vta-g{grid-template-columns:1fr 1.25fr 1.25fr}}
+.pbi-ms{position:relative}.pbi-msb{display:block;width:100%;border:0;background:transparent;font-size:12px;color:#444;text-align:left;padding:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pbi-msb i{font-style:normal;float:right;color:#23276b}
+.pbi-mso{position:fixed;inset:0;z-index:40;background:transparent}.pbi-msp{position:absolute;left:0;top:100%;margin-top:4px;z-index:41;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(35,39,107,.28);min-width:210px;max-height:260px;overflow:auto;padding:6px 8px}
+.pbi-msp label{display:flex;align-items:center;gap:6px;font-size:12px;color:#2a2f5e;font-weight:500;padding:4px 2px;white-space:nowrap}.pbi-msp input{width:15px;height:15px;accent-color:#2b3390}.pbi-msl{border:0;background:transparent;color:#2b3390;font-size:11px;font-weight:700;padding:6px 2px 2px;cursor:pointer}
+.pbi-fs .pbi-f:nth-last-child(-n+3) .pbi-msp{left:auto;right:0}
+.pbi-lim{align-self:center;border:1px solid #fff;background:transparent;color:#fff;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer}
 .pbi-nota{font-size:10px;color:#4a4f7a;padding:8px 12px 0}
 .cob-card{background:#fff;border:1px solid #d9e2ea;border-radius:14px;padding:12px;margin-bottom:6px;}
 .cob-tit{font-weight:700;color:#1f3b52;font-size:0.95rem;margin-bottom:8px;}
@@ -3657,7 +3662,7 @@ function asesorCargarPanel(){
 // ---------- Costos (solo admin, vista de prueba): presupuesto de la factibilidad vs gasto real ----------
 var COS_REAL_KEY = 'ec_costos_real_v1';
 ui.cosAdmin = false; ui.cosEtapas = []; ui.cosMeses = []; ui.cosPre = false; ui.cosPick = false; ui.cosAnio = ''; ui.cosResAbierto = {}; ui.cosTodas = false;
-ui.cosData = null; ui.cosErr = ''; ui.hdrMas = false; ui.cosProy = 'sullana'; ui.cosCache = {}; ui.cosVer = false; ui.cosPuede = false; ui.cosPuedeId = null; ui.cosReal = null; ui.cosRealSrv = {}; ui.vtaPuede = false; ui.vtaPuedeId = null; ui.vtaVer = false; ui.vtaData = null; ui.vtaErr = '';
+ui.cosData = null; ui.cosErr = ''; ui.hdrMas = false; ui.cosProy = 'sullana'; ui.cosCache = {}; ui.cosVer = false; ui.cosPuede = false; ui.cosPuedeId = null; ui.cosReal = null; ui.cosRealSrv = {}; ui.vtaPuede = false; ui.vtaPuedeId = null; ui.vtaVer = false; ui.vtaData = null; ui.vtaErr = ''; ui.vtaAbierto = '';
 var COS_MESES_TXT = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function cosMesTxt(ym){ var p = String(ym).split('-'), m = COS_MESES_TXT[(parseInt(p[1], 10) || 1) - 1]; return m.charAt(0).toUpperCase() + m.slice(1) + ' ' + p[0]; }
 function cosS(n){ n = Math.round(Number(n) || 0); return (n < 0 ? '-' : '') + 'S/ ' + Math.abs(n).toLocaleString('es-PE'); }
@@ -3985,15 +3990,15 @@ function cobS0(n){ return 'S/ ' + Math.round(Number(n) || 0).toLocaleString('es-
 function cobM(n){ n = Math.round(Number(n) || 0); return n >= 1000 ? n.toLocaleString('es-PE') : String(n); }
 function cobSvgBarras(cats, series, o){
   o = o || {};
-  var bw = series.length > 2 ? 11 : 16, gw = series.length * bw + 12, W = Math.max(cats.length * gw + 10, 120), H = 210, pT = 38, pB = 22, ph = H - pT - pB;
+  var bw = series.length > 2 ? 17 : (series.length > 1 ? 20 : 26), gw = series.length * bw + 12, W = Math.max(cats.length * gw + 10, 340), ox = Math.max(8, (W - cats.length * gw) / 2), H = 210, pT = 22, pB = 22, ph = H - pT - pB;
   var mx = 1; series.forEach(function(s){ s.v.forEach(function(x){ if (x > mx) mx = x; }); });
-  var svg = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:'+Math.min(W, 640)+'px;display:block" role="img">';
+  var svg = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:'+Math.min(W, 640)+'px;max-width:'+Math.round(W * 1.5)+'px;margin:0 auto;display:block" role="img">';
   series.forEach(function(s, j){
     s.v.forEach(function(x, i){
       if (!x) return;
-      var hh = Math.max(1, x * ph / mx), bx = 8 + i * gw + j * bw, by = pT + ph - hh;
+      var hh = Math.max(1, x * ph / mx), bx = ox + i * gw + j * bw, by = pT + ph - hh;
       svg += '<rect x="'+bx+'" y="'+by.toFixed(1)+'" width="'+(bw - 1)+'" height="'+hh.toFixed(1)+'" fill="'+s.c+'" rx="1.5"/>';
-      svg += '<text x="'+(bx + (bw - 1) / 2)+'" y="'+(by - 3).toFixed(1)+'" font-size="'+(series.length > 2 ? 6.5 : 7.5)+'" fill="#2a2f5e" transform="rotate(-90 '+(bx + (bw - 1) / 2)+' '+(by - 3).toFixed(1)+')" dy="2.5" text-anchor="start">'+cobM(x)+'</text>';
+      svg += '<text x="'+(bx + (bw - 1) / 2)+'" y="'+(by - 3).toFixed(1)+'" font-size="'+(series.length > 2 ? 8 : 9)+'" fill="#2a2f5e" text-anchor="middle" font-weight="700">'+cobM(x)+'</text>';
     });
     if (o.tend){
       var pts = []; s.v.forEach(function(x, i){ if (x) pts.push([i, x]); });
@@ -4002,12 +4007,12 @@ function cobSvgBarras(cats, series, o){
         pts.forEach(function(p){ sx += p[0]; sy += p[1]; sxy += p[0] * p[1]; sxx += p[0] * p[0]; });
         var den = n * sxx - sx * sx, b = den ? (n * sxy - sx * sy) / den : 0, a = (sy - b * sx) / n;
         var y = function(i){ return pT + ph - Math.max(0, Math.min(mx, a + b * i)) * ph / mx; };
-        var i0 = pts[0][0], i1 = pts[n - 1][0], cx = function(i){ return 8 + i * gw + (series.length * bw) / 2; };
+        var i0 = pts[0][0], i1 = pts[n - 1][0], cx = function(i){ return ox + i * gw + (series.length * bw) / 2; };
         svg += '<line x1="'+cx(i0).toFixed(1)+'" y1="'+y(i0).toFixed(1)+'" x2="'+cx(i1).toFixed(1)+'" y2="'+y(i1).toFixed(1)+'" stroke="#b5543a" stroke-width="1.6"/>';
       }
     }
   });
-  cats.forEach(function(c, i){ svg += '<text x="'+(8 + i * gw + (series.length * bw) / 2)+'" y="'+(H - 7)+'" font-size="9" text-anchor="middle" fill="#2a2f5e" font-weight="700">'+c+'</text>'; });
+  cats.forEach(function(c, i){ svg += '<text x="'+(ox + i * gw + (series.length * bw) / 2)+'" y="'+(H - 7)+'" font-size="9" text-anchor="middle" fill="#2a2f5e" font-weight="700">'+c+'</text>'; });
   svg += '</svg>';
   var leg = '<div class="pbi-leg">'+series.map(function(s){ return '<span><i style="background:'+s.c+'"></i>'+s.n+'</span>'; }).join('')+(o.tend ? series.map(function(s){ return '<span><u></u>Tendencia '+s.n+'</span>'; }).join('') : '')+'</div>';
   return '<div class="pbi-sc">'+svg+'</div>'+leg;
@@ -4046,26 +4051,32 @@ function renderVentasHtml(){
     var msg = ui.vtaErr === 'sin_v92' ? 'Falta activar la actualización v92 en Supabase.' : (ui.vtaErr === 'red' ? 'Sin conexión. Revisa tu internet.' : (ui.vtaErr === 'codigo' ? 'No tienes acceso a este tablero.' : 'Cargando ventas…'));
     return hero + '<div class="cob-card"><p class="cob-vacio">'+msg+'</p></div>';
   }
-  var fa = ui.vtaFa || '', fm = ui.vtaFm || '', fe = ui.vtaFe || '', fp = ui.vtaFp || '', fs = ui.vtaFs || '', fv = ui.vtaFv || '';
+  var A = function(k){ var x = ui[k]; return Array.isArray(x) ? x : (x ? [String(x)] : []); };
+  var fa = A('vtaFa'), fm = A('vtaFm'), fe = A('vtaFe'), fp = A('vtaFp'), fs = A('vtaFs'), fv = A('vtaFv');
+  var inc = function(arr, v){ return !arr.length || arr.indexOf(String(v)) >= 0; };
   var all = (d.filas || []).map(function(r){ r.rec = r.rec != null ? r.rec : r.cobrado; r.pen = r.pen != null ? r.pen : r.saldo; r.bono = r.bono || 0; r.v = r.v || 'SIN DATO'; return r; });
-  var ok = function(r, sin){ sin = sin || ''; return (sin.indexOf('a') >= 0 || !fa || String(r.y) === fa) && (sin.indexOf('m') >= 0 || !fm || String(r.m) === fm) && (!fe || String(r.e) === fe) && (!fp || r.p === fp) && (!fs || r.a === fs) && (!fv || r.v === fv); };
+  var ok = function(r, sin){ sin = sin || ''; return (sin.indexOf('a') >= 0 || inc(fa, r.y)) && (sin.indexOf('m') >= 0 || inc(fm, r.m)) && inc(fe, r.e) && inc(fp, r.p) && inc(fs, r.a) && inc(fv, r.v); };
   var f = all.filter(function(r){ return ok(r); });
   var sm = function(rows, k){ return rows.reduce(function(a, r){ return a + (Number(r[k]) || 0); }, 0); };
   var uniq = function(k){ var o = {}; all.forEach(function(r){ o[r[k]] = 1; }); return Object.keys(o); };
   var anL = uniq('y').map(Number).sort(), proyL = uniq('p').sort(), etL = uniq('e').filter(function(e){ return e; }).sort(function(a, b){ return a - b; }), asL = uniq('a').sort(), vsL = uniq('v').sort();
-  var sel = function(key, lab, opts, cur){ return '<div class="pbi-f"><label>'+lab+'</label><select data-ui="'+key+'" data-rerender="1"><option value="">Todos</option>'+opts.map(function(o){ return '<option value="'+esc(String(o[0]))+'"'+(String(o[0]) === String(cur) ? ' selected' : '')+'>'+esc(String(o[1]))+'</option>'; }).join('')+'</select></div>'; };
+  var sel = function(key, lab, opts, cur){
+    var abierto = ui.vtaAbierto === key, txt = !cur.length ? 'Todos' : (cur.length === 1 ? (opts.filter(function(o){ return String(o[0]) === cur[0]; }).map(function(o){ return String(o[1]); })[0] || cur[0]) : cur.length + ' seleccionados');
+    return '<div class="pbi-f pbi-ms"><label>'+lab+'</label><button type="button" class="pbi-msb" data-action="vta-ms-abrir" data-key="'+key+'">'+esc(txt)+' <i>▾</i></button>'+
+      (abierto ? '<div class="pbi-mso" data-action="vta-ms-cerrar"></div><div class="pbi-msp">'+opts.map(function(o){ var v = String(o[0]); return '<label><input type="checkbox" data-action="vta-ms-op" data-key="'+key+'" data-value="'+esc(v)+'"'+(cur.indexOf(v) >= 0 ? ' checked' : '')+' /> '+esc(String(o[1]))+'</label>'; }).join('')+'<button type="button" class="pbi-msl" data-action="vta-ms-limpiar" data-key="'+key+'">Quitar selección</button></div>' : '')+'</div>';
+  };
   var T = function(x){ return '<div class="pbi-t">'+x+'</div>'; };
   var kp = function(ic, v, l, c){ return '<div class="pbi-k"><em>'+ic+'</em><div><b'+(c ? ' style="color:'+c+'"' : '')+'>'+v+'</b><span>'+l+'</span></div></div>'; };
   var n = sm(f, 'n'), venta = sm(f, 'venta'), saldo = sm(f, 'pen'), cobr = sm(f, 'rec'), bono = sm(f, 'bono');
   var PEND = '<p class="cob-vacio">Pendiente: el 2NF todavía no envía este dato a la app.</p>';
   var h = hero + '<div class="pbi"><div class="pbi-h"><div class="pbi-logo"><img src="portada/logo_c.png?v=2" alt="Vive Hogar" /></div>'+
-    '<div class="pbi-ht"><b>VENTAS</b><span>'+(fp ? 'Proyecto "'+esc(PROY_NOMBRES[fp] || fp)+'"' : 'Todos los proyectos')+'</span></div>'+
+    '<div class="pbi-ht"><b>VENTAS</b><span>'+(fp.length === 1 ? 'Proyecto "'+esc(PROY_NOMBRES[fp[0]] || fp[0])+'"' : (fp.length ? fp.length + ' proyectos' : 'Todos los proyectos'))+'</span></div>'+
     '<div class="pbi-fs">'+sel('vtaFp', 'Proyecto', proyL.map(function(p){ return [p, PROY_NOMBRES[p] || p]; }), fp)+sel('vtaFa', 'Año', anL.map(function(y){ return [y, y]; }), fa)+
       sel('vtaFm', 'Mes', COB_MESES.map(function(m, i){ return [i + 1, m.charAt(0).toUpperCase() + m.slice(1)]; }), fm)+sel('vtaFe', 'Etapa', etL.map(function(e){ return [e, e]; }), fe)+
-      sel('vtaFs', 'Asesor', asL.map(function(a){ return [a, toTitleCase(a)]; }), fs)+sel('vtaFv', 'Vista', vsL.map(function(v){ return [v, toTitleCase(v)]; }), fv)+'</div></div>';
+      sel('vtaFs', 'Asesor', asL.map(function(a){ return [a, toTitleCase(a)]; }), fs)+sel('vtaFv', 'Vista', vsL.map(function(v){ return [v, toTitleCase(v)]; }), fv)+(fa.length + fm.length + fe.length + fp.length + fs.length + fv.length ? '<button type="button" class="pbi-lim" data-action="vta-limpiar">Limpiar filtros</button>' : '')+'</div></div>';
   var COL = ['#1d2160', '#3b82f6', '#2e8b57', '#9db7e8'];
-  var mesesV = fm ? [+fm] : [1,2,3,4,5,6,7,8,9,10,11,12], cats = mesesV.map(function(m){ return COB_MESES[m - 1]; });
-  var ysel = anL.filter(function(y){ return !fa || String(y) === fa; }).slice(-3);
+  var mesesV = fm.length ? fm.map(Number).sort(function(a, b){ return a - b; }) : [1,2,3,4,5,6,7,8,9,10,11,12], cats = mesesV.map(function(m){ return COB_MESES[m - 1]; });
+  var ysel = anL.filter(function(y){ return inc(fa, y); }).slice(-3);
   var serie = ysel.map(function(y, i){ return { n: String(y), c: COL[i % 4], v: mesesV.map(function(m){ return sm(all.filter(function(r){ return r.y === y && r.m === m && ok(r, 'am'); }), 'n'); }) }; });
   // 1) Inmuebles vendidos por etapa y año
   var filasEt = {}; f.forEach(function(r){ var k = r.e || '—'; filasEt[k] = filasEt[k] || {}; filasEt[k][r.y] = (filasEt[k][r.y] || 0) + Number(r.n); });
@@ -7655,7 +7666,19 @@ document.addEventListener('click', async function(ev){
   } else if (action === 'vta-ver'){
     ui.vtaVer = true; ui.cosVer = false; ui.cobVer = false; window.scrollTo(0,0); render(); vtaCargar();
   } else if (action === 'vta-cerrar'){
-    ui.vtaVer = false; render();
+    ui.vtaVer = false; ui.vtaAbierto = ''; render();
+  } else if (action === 'vta-ms-abrir'){
+    var vk = t.getAttribute('data-key'); ui.vtaAbierto = (ui.vtaAbierto === vk ? '' : vk); render();
+  } else if (action === 'vta-ms-cerrar'){
+    ui.vtaAbierto = ''; render();
+  } else if (action === 'vta-ms-op'){
+    var vk2 = t.getAttribute('data-key'), vv = t.getAttribute('data-value'), arr = Array.isArray(ui[vk2]) ? ui[vk2].slice() : [], ix = arr.indexOf(vv);
+    if (ix >= 0) arr.splice(ix, 1); else arr.push(vv);
+    ui[vk2] = arr; render();
+  } else if (action === 'vta-ms-limpiar'){
+    ui[t.getAttribute('data-key')] = []; render();
+  } else if (action === 'vta-limpiar'){
+    ui.vtaFa = []; ui.vtaFm = []; ui.vtaFe = []; ui.vtaFp = []; ui.vtaFs = []; ui.vtaFv = []; ui.vtaAbierto = ''; render();
   } else if (action === 'cob-ver'){
     ui.vtaVer = false; ui.cosVer = false; ui.cobVer = true; ui.cobProy = 'sullana'; ui.cobDet = {}; ui.cob = null; ui.cobGestora = ''; ui.cobAbierto = null; window.scrollTo(0,0); render(); cobranzaCargar();
   } else if (action === 'cob-cerrar'){
