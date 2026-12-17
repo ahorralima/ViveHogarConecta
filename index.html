@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261217-111721';
+var APP_BUILD = '20261217-112349';
 (function(){
   var de=document.documentElement;
   try{
@@ -3991,7 +3991,7 @@ function cobS0(n){ return 'S/ ' + Math.round(Number(n) || 0).toLocaleString('es-
 function cobM(n){ n = Math.round(Number(n) || 0); return n >= 1000 ? n.toLocaleString('es-PE') : String(n); }
 function cobSvgBarras(cats, series, o){
   o = o || {};
-  var bw = series.length > 2 ? 17 : (series.length > 1 ? 20 : 26), gw = series.length * bw + 12, W = Math.max(cats.length * gw + 10, 340), ox = Math.max(8, (W - cats.length * gw) / 2), H = 210, pT = 22, pB = 22, ph = H - pT - pB;
+  var bw = o.compact ? (series.length > 2 ? 15 : (series.length > 1 ? 18 : 26)) : (series.length > 2 ? 17 : (series.length > 1 ? 20 : 26)), gw = series.length * bw + (o.compact ? 6 : 12), W = Math.max(cats.length * gw + 10, 340), ox = Math.max(8, (W - cats.length * gw) / 2), H = 210, pT = 22, pB = 22, ph = H - pT - pB;
   var mx = 1; series.forEach(function(s){ s.v.forEach(function(x){ if (x > mx) mx = x; }); });
   var svg = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:'+(o.compact ? 0 : Math.min(W, 640))+'px;max-width:'+Math.round(W * 1.5)+'px;margin:0 auto;display:block" role="img">';
   var prom = null;
@@ -4019,7 +4019,7 @@ function cobSvgBarras(cats, series, o){
         if (pv) tip += ' · vs mismo mes del año anterior ('+pv+'): '+(x >= pv ? '+' : '')+Math.round((x - pv) * 100 / pv)+'%';
       }
       svg += '<rect x="'+bx+'" y="'+by.toFixed(1)+'" width="'+(bw - 1)+'" height="'+hh.toFixed(1)+'" fill="'+s.c+'" rx="1.5"'+est+'>'+(tip ? '<title>'+esc(tip)+'</title>' : '')+'</rect>';
-      svg += '<text x="'+(bx + (bw - 1) / 2)+'" y="'+(by - 3).toFixed(1)+'" font-size="'+(series.length > 2 || o.compact ? 8 : 9)+'" fill="#2a2f5e" text-anchor="middle" font-weight="700">'+(o.compact ? (x >= 1e6 ? (x / 1e6).toFixed(1).replace('.', ',') + 'M' : (x >= 1e3 ? Math.round(x / 1e3) + 'k' : Math.round(x))) : cobM(x))+'</text>';
+      svg += '<text x="'+(bx + (bw - 1) / 2)+'" y="'+(by - 3).toFixed(1)+'" font-size="'+(o.compact ? (series.length > 2 ? 10 : 11) : (series.length > 2 ? 8 : 9))+'" fill="#2a2f5e" text-anchor="middle" font-weight="700">'+(o.compact ? (x >= 1e6 ? (x / 1e6).toFixed(1).replace('.', ',') + 'M' : (x >= 1e3 ? Math.round(x / 1e3) + 'k' : Math.round(x))) : cobM(x))+'</text>';
     });
     if (o.tend || (o.av && o.tl)){
       var pts = []; s.v.forEach(function(x, i){ if (x && !(o.av && o.cur === i)) pts.push([i, x]); });
@@ -4037,7 +4037,7 @@ function cobSvgBarras(cats, series, o){
     var ya = pT + ph - Math.min(mx, prom) * ph / mx;
     svg += '<line x1="'+(ox - 4)+'" y1="'+ya.toFixed(1)+'" x2="'+(ox + cats.length * gw)+'" y2="'+ya.toFixed(1)+'" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5 4"/><text x="'+(ox + cats.length * gw)+'" y="'+(ya - 3).toFixed(1)+'" font-size="9" fill="#4b5563" text-anchor="end" font-weight="700">Prom. '+(Math.round(prom * 10) / 10).toString().replace('.', ',')+'</text>';
   }
-  cats.forEach(function(c, i){ svg += '<text x="'+(ox + i * gw + (series.length * bw) / 2)+'" y="'+(H - 7)+'" font-size="9" text-anchor="middle" fill="#2a2f5e" font-weight="700">'+c+'</text>'; });
+  cats.forEach(function(c, i){ svg += '<text x="'+(ox + i * gw + (series.length * bw) / 2)+'" y="'+(H - 7)+'" font-size="'+(o.compact ? 11 : 9)+'" text-anchor="middle" fill="#2a2f5e" font-weight="700">'+c+'</text>'; });
   svg += '</svg>';
   var leg = '<div class="pbi-leg">'+series.map(function(s){ return '<span><i style="background:'+s.c+'"></i>'+s.n+'</span>'; }).join('')+(o.tend ? series.map(function(s){ return '<span><u></u>Tendencia '+s.n+'</span>'; }).join('') : '')+(o.av ? (o.tl ? '<span><u></u>Tendencia (meses cerrados)</span>' : '')+(prom !== null ? '<span><u style="border-top:2px dashed #6b7280;background:none"></u>Promedio mensual</span>' : '')+(o.mx >= 0 && series.length === 1 ? '<span><i style="background:none;border:2px solid #e0a100"></i>Mejor mes</span><span><i style="background:none;border:2px solid #c0392b"></i>Mes más bajo</span>' : '')+(o.cur >= 0 ? '<span><i style="background:#9aa0c8;opacity:.6"></i>Mes en curso (no cuenta)</span>' : '') : '')+'</div>';
   return '<div class="pbi-sc">'+svg+'</div>'+leg;
