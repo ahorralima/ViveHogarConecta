@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261217-105223';
+var APP_BUILD = '20261217-110556';
 (function(){
   var de=document.documentElement;
   try{
@@ -4162,6 +4162,69 @@ function renderVentasHtml(){
     '<div class="pbi-nota">Vendida = venta aprobada, cerrada o entregada en el 2NF, más las ventas por aprobar (con observaciones por levantar); usa el filtro Estado para separarlas. Las preventas no cuentan. Histórico cargado del reporte de ventas del 2NF'+(d.hist_hasta ? ' hasta el '+esc(String(d.hist_hasta))+'' : '')+'; las ventas nuevas llegan por la sincronización'+(d.nuevas ? ' ('+d.nuevas+' sin vista ni BFH todavía)' : '')+'.'+(d.actualizado ? ' Actualizado: '+esc(new Date(d.actualizado).toLocaleString('es-PE', { timeZone: 'America/Lima' }))+'.' : '')+'</div></div>';
   return h;
 }
+// ---------- Tablero de cobranza (totales, morosidad, cobranza y programacion por mes) ----------
+function cobTableroCargar(){
+  if (!(ui.cobAdmin || ui.cobVer) || ui.cobTabCargando) return;
+  var pr = ui.cobProy || 'sullana';
+  if (ui.cobTab && ui.cobTab.proyecto === pr && Date.now() - (ui.cobTabAt || 0) < 120000) return;
+  ui.cobTabCargando = true;
+  var ll = ui.cobAdmin
+    ? (sessionToken ? sb.rpc('ec_cobranza_tablero_admin', { p_token: sessionToken, p_proyecto: pr }) : null)
+    : ((asesoraPin && asesoraIdActual) ? sb.rpc('ec_cobranza_tablero', { p_id: asesoraIdActual, p_pin: asesoraPin, p_proyecto: pr }) : null);
+  if (!ll){ ui.cobTabCargando = false; return; }
+  ll.then(function(r){
+    ui.cobTabCargando = false;
+    if (r.error){ ui.cobTabErr = (r.error.code === 'PGRST202') ? 'sin_v77' : 'red'; renderSiLibre(); return; }
+    if (r.data && r.data.ok){ ui.cobTab = r.data; ui.cobTabAt = Date.now(); ui.cobTabErr = ''; renderSiLibre(); }
+  });
+}
+function cobTableroHtml(){
+  var t = ui.cobTab, pr = ui.cobProy || 'sullana';
+  if (!t || t.proyecto !== pr || !t.pagos){
+    return (ui.cobTabErr === 'sin_v77' || (t && t.proyecto === pr && !t.pagos)) ? '<div class="cob-card"><div class="cob-tit">Tablero de cobranza</div><p class="cob-vacio">Falta activar la actualización v78 en Supabase.</p></div>' : '';
+  }
+  var fa = ui.cobFa || '', fm = ui.cobFm || '', fe = ui.cobFe || '';
+  var hoy = String(t.hoy || ''), hy = +hoy.slice(0, 4), hm = +hoy.slice(5, 7);
+  var okE = function(r){ return !fe || String(r.e) === fe; };
+  var sum = function(f){ return (t.kpi || []).filter(okE).reduce(function(a, r){ return a + (Number(r[f]) || 0); }, 0); };
+  var etapas = (t.kpi || []).map(function(r){ return String(r.e); }).filter(function(e){ return e !== '0'; }).sort(function(a, b){ return a - b; });
+  var anios = {}; (t.pagos || []).concat(t.prog || []).forEach(function(r){ anios[r.y] = 1; });
+  var anL = Object.keys(anios).map(Number).sort();
+  var venc = sum('vencido'), pcs = sum('por_cobrar_sin'), mora = pcs ? venc * 100 / pcs : 0;
+  var obj = (t.prog || []).filter(function(r){ return okE(r) && r.y === hy && r.m === hm; }).reduce(function(a, r){ return a + Number(r.monto); }, 0);
+  var sel = function(key, lab, opts, cur){ return '<div class="pbi-f"><label>'+lab+'</label><select data-ui="'+key+'" data-rerender="1"><option value="">Todas</option>'+opts.map(function(o){ return '<option value="'+o[0]+'"'+(String(o[0]) === String(cur) ? ' selected' : '')+'>'+o[1]+'</option>'; }).join('')+'</select></div>'; };
+  var h = '<div class="pbi"><div class="pbi-h"><div class="pbi-logo"><img src="portada/logo_c.png?v=2" alt="Vive Hogar" /></div>'+
+    '<div class="pbi-ht"><b>COBRANZAS Y MOROSIDAD</b><span>Proyecto "'+esc(PROY_NOMBRES[pr] || pr)+'"</span></div>'+
+    '<div class="pbi-fs">'+sel('cobFa', 'Año', anL.map(function(y){ return [y, y]; }), fa)+sel('cobFm', 'Mes', COB_MESES.map(function(m, i){ return [i + 1, m.charAt(0).toUpperCase() + m.slice(1)]; }), fm)+
+      sel('cobFe', 'Etapa', etapas.map(function(e){ return [e, e]; }), fe)+'</div></div>';
+  var kp = function(ic, v, l, c){ return '<div class="pbi-k"><em>'+ic+'</em><div><b'+(c ? ' style="color:'+c+'"' : '')+'>'+v+'</b><span>'+l+'</span></div></div>'; };
+  h += '<div class="pbi-ks">'+kp('S/', cobS0(sum('cart_bfh')), 'Total Cartera con BFH')+kp('S/', cobS0(sum('cart_sin')), 'Total Cartera sin BFH')+kp('✓', cobS0(sum('cobrado')), 'Total cobrado')+
+    kp('⏳', cobS0(sum('por_cobrar')), 'Total por Cobrar')+kp('⚠', cobS0(venc), 'Total Vencido', '#c0392b')+kp('%', mora.toFixed(2).replace('.', ',') + ' %', 'Índice de Morosidad', '#e07b00')+
+    kp('👥', Math.round(sum('ops')).toLocaleString('es-PE'), 'Operaciones')+kp('◎', cobS0(obj), 'Objetivo Cobranza ' + COB_MESES[hm - 1].charAt(0).toUpperCase() + COB_MESES[hm - 1].slice(1) + ' ' + hy)+'</div>';
+  var mesesV = fm ? [+fm] : [1,2,3,4,5,6,7,8,9,10,11,12];
+  var cats = mesesV.map(function(m){ return COB_MESES[m - 1]; });
+  var COL = ['#1d2160', '#3b82f6', '#2e8b57', '#9db7e8'];
+  var serieAnios = function(src, ys){ return ys.map(function(y, i){ return { n: String(y), c: COL[i % 4], v: mesesV.map(function(m){ return (src || []).filter(function(r){ return okE(r) && r.y === y && r.m === m; }).reduce(function(a, r){ return a + Number(r.monto); }, 0); }) }; }); };
+  var yP = anL.filter(function(y){ return (t.pagos || []).some(function(r){ return r.y === y; }) && (!fa || String(y) === fa); }).slice(-2);
+  var yG = anL.filter(function(y){ return y >= hy && y <= hy + 3 && (!fa || String(y) === fa); });
+  if (!yG.length) yG = anL.filter(function(y){ return !fa || String(y) === fa; }).slice(-4);
+  var T = function(x){ return '<div class="pbi-t">'+x+'</div>'; };
+  var formas = {}; (t.forma || []).filter(function(r){ return okE(r) && (!fa || String(r.y) === fa); }).forEach(function(r){ var k = String(r.forma).toUpperCase(); formas[k] = (formas[k] || 0) + Number(r.monto); });
+  var fk = Object.keys(formas).sort(function(a, b){ return formas[b] - formas[a]; }).slice(0, 5), fcol = ['#1d2160', '#3b82f6', '#2e8b57', '#e0a100', '#9db7e8'];
+  var mor = {}; (t.morosos || []).filter(okE).forEach(function(r){ var c = r.cuotas; mor[c] = mor[c] || { n: 0, m: 0 }; mor[c].n += Number(r.clientes); mor[c].m += Number(r.monto); });
+  var tn = 0, tm = 0; [1, 2, 3].forEach(function(c){ if (mor[c]){ tn += mor[c].n; tm += mor[c].m; } });
+  var me = (t.kpi || []).filter(okE).filter(function(r){ return Number(r.vencido) > 0; }).sort(function(a, b){ return b.vencido - a.vencido; });
+  var mx = me.length ? Number(me[0].vencido) : 1;
+  h += '<div class="pbi-g"><div class="pbi-c pbi-w">'+T('Evolución Mensual de Cobranzas')+cobSvgBarras(cats, serieAnios(t.pagos, yP), { tend: true })+'</div>'+
+    '<div class="pbi-c">'+T('Recaudación por Forma de Pago')+(fk.length ? cobSvgDona(fk.map(function(k){ return formas[k]; }), fcol, fk.map(function(k){ return toTitleCase(k); }), cobM(fk.reduce(function(a, k){ return a + formas[k]; }, 0))) : '<p class="cob-vacio">Sin datos.</p>')+'</div>'+
+    '<div class="pbi-c">'+T('Resumen de Clientes Morosos por Cuotas')+'<table class="pbi-tb"><tr><th>Cuotas Vencidas</th><th>Cantidad</th><th>Monto Vencido</th></tr>'+
+      [1, 2, 3].map(function(c){ return mor[c] ? '<tr><td>'+(c === 3 ? '3 o más' : c)+'</td><td>'+mor[c].n+'</td><td>'+cobM(mor[c].m)+'</td></tr>' : ''; }).join('')+
+      '<tr class="tot"><td>Total</td><td>'+tn+'</td><td>'+cobM(tm)+'</td></tr></table></div>'+
+    '<div class="pbi-c pbi-w">'+T('Programación de Cuotas Mes - Año')+cobSvgBarras(cats, serieAnios(t.prog, yG), {})+'</div>'+
+    '<div class="pbi-c">'+T('Morosidad por Etapa')+(me.length ? me.map(function(r){ return '<div class="pbi-hb"><span>Etapa '+esc(r.e === '0' ? '—' : r.e)+'</span><div><i style="width:'+Math.max(3, Number(r.vencido) * 100 / mx)+'%"></i></div><b>'+cobM(r.vencido)+'</b></div>'; }).join('') : '<p class="cob-vacio">Sin mora.</p>')+'</div></div>'+
+    '<div class="pbi-nota">Mora = cuotas de saldo vencidas, sin contar BFH. Índice = mora ÷ por cobrar sin BFH. Objetivo = cuotas (sin BFH) que vencen este mes.</div></div>';
+  return h;
+}
 function cobranzaPuede(){
   cosPuede(); vtaPuede();
   if (!asesoraPin || !asesoraIdActual || ui.cobPuedeId === String(asesoraIdActual)) return;
@@ -4183,6 +4246,7 @@ function cobranzaCargar(){
       if (res.data && res.data.error === 'codigo'){ if (ui.cobAdmin){ ui.cobAdmin = false; render(); toast('No tienes acceso a cobranza.'); } else salirAsesorTotal('Tu sesión venció. Ingresa de nuevo.'); }
       return;
     }
+    cobTableroCargar();
     var antes = JSON.stringify(ui.cob);
     if (res.data.fijo && res.data.proyecto) ui.cobProy = res.data.proyecto;
     ui.cobErr = ''; ui.cob = res.data;
@@ -4411,6 +4475,7 @@ function renderCobranzaHtml(){
       return '<button type="button" class="cob-chip'+(ui.cobProy === p ? ' on' : '')+'" data-action="cob-proy" data-value="'+p+'">'+esc(toTitleCase(p))+'</button>'; }).join('')+'</div>' : '')+
     '</div>';
   if (ui.cartPuede && (d.proyecto || 'sullana') === 'sullana') h += '<div class="cob-chips"><button type="button" class="cob-chip on" data-action="cart-abrir">⬆ Subir cartera</button></div>';
+  if (ui.cobAdmin || ui.cobVer) h += cobTableroHtml();
   if (!tot){
     return h + '<div class="cob-card"><div class="cob-tit">Sin cartera de cobranza</div><p class="cob-vacio">Todavía no hay clientes con cobradora asignada en este proyecto.</p></div>';
   }
