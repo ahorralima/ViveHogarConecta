@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261216-141542';
+var APP_BUILD = '20261217-105223';
 (function(){
   var de=document.documentElement;
   try{
@@ -1545,7 +1545,7 @@ a.quick-access-tile{text-decoration:none;color:inherit;}
 .cob-kpi b{display:block;font-size:1.25rem;line-height:1.1;color:#1f3b52;}
 .cob-kpi span{display:block;font-size:0.64rem;color:#5b6b78;margin-top:2px;}
 .pbi{background:#e6e9f8;border-radius:14px;padding:0 0 10px;margin-bottom:10px;overflow:hidden;color:#1d2160;}
-.pbi-h{background:#23276b;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 12px;}
+.pbi-h{background:#397EAD;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 12px;}
 .pbi-logo{background:#fff;border-radius:8px;padding:3px 6px;flex:none}.pbi-logo img{height:34px;display:block;}
 .pbi-ht{flex:1 1 150px;min-width:140px}.pbi-ht b{display:block;font-size:16px;letter-spacing:.3px}.pbi-ht span{font-size:12px;opacity:.9}
 .pbi-fs{display:flex;gap:6px;flex-wrap:wrap}
@@ -1560,13 +1560,13 @@ a.quick-access-tile{text-decoration:none;color:inherit;}
 .pbi-g{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 10px 0}
 @media(min-width:900px){.pbi-g{grid-template-columns:2fr 1fr}.pbi-w{grid-column:1}}
 .pbi-c{background:#eef0fb;border-radius:8px;padding:0 0 8px;min-width:0}
-.pbi-t{background:#2b3390;color:#fff;font-size:12px;font-weight:700;text-align:center;padding:6px 8px;border-radius:7px;margin-bottom:6px}
+.pbi-t{background:#397EAD;color:#fff;font-size:12px;font-weight:700;text-align:center;padding:6px 8px;border-radius:7px;margin-bottom:6px}
 .pbi-sc{overflow-x:auto;padding:0 6px}
 .pbi-leg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:10px;color:#2a2f5e;padding-top:4px}
 .pbi-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.pbi-leg u{display:inline-block;width:14px;border-top:2px solid #b5543a;margin-right:4px;vertical-align:middle}
 .pbi-dona{display:flex;align-items:center;gap:10px;padding:6px 10px;flex-wrap:wrap;justify-content:center}
 .pbi-dl{font-size:11px;display:grid;gap:4px;flex:1 1 120px}.pbi-dl div{display:flex;align-items:center;gap:5px}.pbi-dl i{width:9px;height:9px;border-radius:50%;flex:none}.pbi-dl span{flex:1}.pbi-dl b{font-size:11px}
-.pbi-tb{width:calc(100% - 16px);margin:0 8px;border-collapse:collapse;font-size:12px}.pbi-tb th{font-size:10px;text-align:center;color:#23276b;padding:3px}.pbi-tb td{text-align:center;padding:4px;border-top:1px solid #d6dbf3}.pbi-tb .tot td{font-weight:800}
+.pbi-tb{width:calc(100% - 16px);margin:0 8px;border-collapse:collapse;font-size:12px}.pbi-tb th{font-size:10px;text-align:center;color:#23276b;padding:3px}.pbi-tb td{text-align:center;padding:4px;border-top:1px solid #d6dbf3}.pbi-tb .tot td{font-weight:800}.pbi-tb td.geo-l{text-align:left}.pbi-yt{font-size:11px;font-weight:800;color:#23276b;text-align:center;padding:4px 0 0}.pbi-pi{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:baseline}.geo-b{display:block;height:6px;border-radius:3px;background:#3b82f6;min-width:2px}.geo-dep{font-size:11px;color:#4a4f8a;margin:2px 8px 6px}
 .pbi-hb{display:flex;align-items:center;gap:6px;padding:3px 10px;font-size:11px}.pbi-hb span{flex:none;width:52px}.pbi-hb div{flex:1;background:#dfe3f7;border-radius:4px;height:14px}.pbi-hb i{display:block;height:100%;background:#1d2160;border-radius:4px}.pbi-hb b{flex:none;min-width:48px;text-align:right}
 .vta-g{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 10px 0}.vta-col{display:flex;flex-direction:column;gap:8px;min-width:0}
 @media(min-width:900px){.vta-g{grid-template-columns:1fr 1.25fr 1.25fr}}
@@ -4044,6 +4044,38 @@ function vtaCargar(){
     else { ui.vtaErr = 'codigo'; renderSiLibre(); }
   });
 }
+function geoCargar(){
+  if (!ui.vtaVer || ui.geoCargando || !asesoraPin || !asesoraIdActual) return;
+  if (ui.geoData && Date.now() - (ui.geoAt || 0) < 120000) return;
+  ui.geoCargando = true;
+  sb.rpc('ec_geo_tablero', { p_id: asesoraIdActual, p_pin: asesoraPin }).then(function(r){
+    ui.geoCargando = false;
+    if (r.error){ ui.geoErr = (r.error.code === 'PGRST202') ? 'sin_v95' : 'red'; renderSiLibre(); return; }
+    if (r.data && r.data.ok){ ui.geoData = r.data; ui.geoAt = Date.now(); ui.geoErr = ''; renderSiLibre(); }
+    else { ui.geoErr = 'codigo'; renderSiLibre(); }
+  });
+}
+function geoHtml(fp, fa, fm, ft, otros){
+  var g = ui.geoData;
+  if (!g) return '<p class="cob-vacio">'+(ui.geoErr === 'sin_v95' ? 'Falta activar la actualización v95 en Supabase.' : (ui.geoErr === 'red' ? 'Sin conexión. Revisa tu internet.' : (ui.geoErr === 'codigo' ? 'No tienes acceso a este dato.' : 'Cargando…')))+'</p>';
+  var inc = function(arr, v){ return !arr.length || arr.indexOf(String(v)) >= 0; };
+  var L = g.lug || [], por = {}, dep = {}, tot = 0;
+  (g.f || []).forEach(function(r){
+    if (!(inc(fp, r.p) && inc(fa, r.y) && inc(fm, r.m) && inc(ft, r.st))) return;
+    var l = L[r.l]; if (!l) return; var n = Number(r.n) || 0, k = l[2] + '|' + l[1];
+    por[k] = por[k] || { d: l[2], p: l[1], n: 0 }; por[k].n += n; dep[l[0]] = (dep[l[0]] || 0) + n; tot += n;
+  });
+  if (!tot) return '<p class="cob-vacio">'+((g.f || []).length ? 'Sin ventas con esos filtros.' : 'Todavía no llegan los datos de lugar desde el 2NF.')+'</p>';
+  var ks = Object.keys(por).sort(function(a, b){ return por[b].n - por[a].n; }), top = ks.slice(0, 12), max = por[top[0]].n;
+  var resto = ks.slice(12).reduce(function(a, k){ return a + por[k].n; }, 0);
+  var dk = Object.keys(dep).sort(function(a, b){ return dep[b] - dep[a]; });
+  var pc = function(x){ return (x * 100 / tot).toFixed(1).replace('.', ',') + '%'; };
+  return '<div class="geo-dep">'+dk.slice(0, 5).map(function(k){ return '<b>'+esc(toTitleCase(k))+'</b> '+pc(dep[k]); }).join(' · ')+(dk.length > 5 ? ' · otros '+pc(dk.slice(5).reduce(function(a, k){ return a + dep[k]; }, 0)) : '')+'</div>'+
+    '<table class="pbi-tb"><tr><th>Distrito</th><th>Provincia</th><th>Cant.</th><th>%</th></tr>'+
+    top.map(function(k){ var o = por[k]; return '<tr><td class="geo-l">'+esc(toTitleCase(o.d))+'</td><td class="geo-l">'+esc(toTitleCase(o.p))+'</td><td>'+o.n+'<span class="geo-b" style="width:'+Math.max(6, Math.round(o.n * 100 / max))+'%"></span></td><td>'+pc(o.n)+'</td></tr>'; }).join('')+
+    (resto ? '<tr><td class="geo-l">Otros ('+(ks.length - 12)+')</td><td></td><td>'+resto+'</td><td>'+pc(resto)+'</td></tr>' : '')+
+    '<tr class="tot"><td>Total</td><td></td><td>'+tot+'</td><td>100%</td></tr></table>'+(otros ? '<p class="cob-vacio" style="font-size:10px">Los filtros Etapa, Asesor y Vista no se aplican a este cuadro.</p>' : '');
+}
 function renderVentasHtml(){
   var d = ui.vtaData, salir = '<button type="button" class="as-salir" data-action="vta-cerrar">Volver</button>';
   var hero = '<div class="as-hero"><div class="as-hero-top"><div><div class="as-hello">Tablero de ventas</div><div class="as-sub">Todos los proyectos · datos del 2NF</div></div>'+salir+'</div></div>';
@@ -4079,12 +4111,25 @@ function renderVentasHtml(){
   var mesesV = fm.length ? fm.map(Number).sort(function(a, b){ return a - b; }) : [1,2,3,4,5,6,7,8,9,10,11,12], cats = mesesV.map(function(m){ return COB_MESES[m - 1]; });
   var ysel = anL.filter(function(y){ return inc(fa, y); }).slice(-3);
   var serie = ysel.map(function(y, i){ return { n: String(y), c: COL[i % 4], v: mesesV.map(function(m){ return sm(all.filter(function(r){ return r.y === y && r.m === m && ok(r, 'am'); }), 'n'); }) }; });
-  // 1) Inmuebles vendidos por etapa y año
-  var filasEt = {}; f.forEach(function(r){ var k = r.e || '—'; filasEt[k] = filasEt[k] || {}; filasEt[k][r.y] = (filasEt[k][r.y] || 0) + Number(r.n); });
+  var PCOL = { castilla: '#2e8b57', sullana: '#3b82f6', ejidos: '#e0a100', lambayeque: '#b5543a' };
+  var pcol = function(p){ return PCOL[p] || '#8a8fb5'; };
+  var pnom = function(p){ return String(PROY_NOMBRES[p] || p).replace(/^Vive Hogar /, ''); };
+  var plG = proyL.filter(function(p){ return all.some(function(r){ return r.p === p && inc(fp, p); }); });
+  var graf;
+  if (plG.length > 1){   // varios proyectos: un gráfico por año, con una barra de color por proyecto
+    var ysel2 = anL.filter(function(y){ return inc(fa, y); }).slice(-2);
+    graf = ysel2.map(function(y){
+      var ser = plG.map(function(p){ return { n: pnom(p), c: pcol(p), v: mesesV.map(function(m){ return sm(all.filter(function(r){ return r.y === y && r.m === m && r.p === p && ok(r, 'am'); }), 'n'); }) }; });
+      return '<div class="pbi-yt">'+y+'</div>'+cobSvgBarras(cats, ser, {});
+    }).join('');
+  } else { graf = '<div class="pbi-yt">'+(plG.length ? esc(pnom(plG[0])) : '')+'</div>'+cobSvgBarras(cats, serie, {}); }
+  // 1) Casas vendidas por año, comparando proyectos
+  var plF = proyL.filter(function(p){ return f.some(function(r){ return r.p === p; }); });
   var anF = anL.filter(function(y){ return f.some(function(r){ return r.y === y; }); });
-  var tbEt = '<div class="pbi-sc"><table class="pbi-tb"><tr><th>Año</th>'+Object.keys(filasEt).sort(function(a, b){ return a - b; }).map(function(e){ return '<th>Etapa '+esc(e)+'</th>'; }).join('')+'<th>Total</th></tr>'+
-    anF.map(function(y){ var t = 0; return '<tr><td>'+y+'</td>'+Object.keys(filasEt).sort(function(a, b){ return a - b; }).map(function(e){ var v = filasEt[e][y] || 0; t += v; return '<td>'+(v || '')+'</td>'; }).join('')+'<td>'+t+'</td></tr>'; }).join('')+
-    '<tr class="tot"><td>Total</td>'+Object.keys(filasEt).sort(function(a, b){ return a - b; }).map(function(e){ return '<td>'+anF.reduce(function(x, y){ return x + (filasEt[e][y] || 0); }, 0)+'</td>'; }).join('')+'<td>'+n+'</td></tr></table></div>';
+  var cnt = {}; f.forEach(function(r){ var k = r.p + '|' + r.y; cnt[k] = (cnt[k] || 0) + Number(r.n); });
+  var tbEt = '<div class="pbi-sc"><table class="pbi-tb"><tr><th>Año</th>'+plF.map(function(p){ return '<th><i class="pbi-pi" style="background:'+pcol(p)+'"></i>'+esc(pnom(p))+'</th>'; }).join('')+(plF.length > 1 ? '<th>Total</th>' : '')+'</tr>'+
+    anF.map(function(y){ var t = 0; return '<tr><td>'+y+'</td>'+plF.map(function(p){ var v = cnt[p + '|' + y] || 0; t += v; return '<td>'+(v || '')+'</td>'; }).join('')+(plF.length > 1 ? '<td>'+t+'</td>' : '')+'</tr>'; }).join('')+
+    '<tr class="tot"><td>Total</td>'+plF.map(function(p){ return '<td>'+anF.reduce(function(x, y){ return x + (cnt[p + '|' + y] || 0); }, 0)+'</td>'; }).join('')+(plF.length > 1 ? '<td>'+n+'</td>' : '')+'</tr></table></div>';
   // 2) Resumen financiero
   var pc = function(x){ return venta ? (x * 100 / venta).toFixed(2).replace('.', ',') + ' %' : '—'; };
   var tbFin = '<table class="pbi-tb"><tr><th>Concepto</th><th>Monto</th><th>Participación</th></tr>'+
@@ -4095,11 +4140,15 @@ function renderVentasHtml(){
   // 3) Modalidad de pago
   var mf = sm(f.filter(function(r){ return r.mod === 'Financiamiento'; }), 'n'), mc = n - mf;
   var dona = n ? cobSvgDona([mf, mc], ['#3b82f6', '#1d2160'], ['Financiamiento directo', 'Contado'], String(n)).replace(/S\/ /g, '') : '<p class="cob-vacio">Sin datos.</p>';
-  // 4) Venta por asesor
-  var as = {}; f.forEach(function(r){ as[r.a] = as[r.a] || { n: 0, v: 0 }; as[r.a].n += Number(r.n); as[r.a].v += Number(r.venta); });
+  var modP = '<table class="pbi-tb"><tr><th>Proyecto</th><th>Financ. directo</th><th>Contado</th><th>% Financ.</th></tr>'+plF.map(function(p){
+      var rp = f.filter(function(r){ return r.p === p; }), a1 = sm(rp.filter(function(r){ return r.mod === 'Financiamiento'; }), 'n'), t1 = sm(rp, 'n');
+      return '<tr><td class="geo-l"><i class="pbi-pi" style="background:'+pcol(p)+'"></i>'+esc(pnom(p))+'</td><td>'+a1+'</td><td>'+(t1 - a1)+'</td><td>'+(t1 ? Math.round(a1 * 100 / t1) : 0)+'%</td></tr>'; }).join('')+'</table>';
+  dona = dona + (n ? modP : '');
+  // 4) Venta por asesor (con su proyecto)
+  var as = {}; f.forEach(function(r){ var k = r.a + '|' + r.p; as[k] = as[k] || { a: r.a, p: r.p, n: 0, v: 0 }; as[k].n += Number(r.n); as[k].v += Number(r.venta); });
   var ak = Object.keys(as).sort(function(a, b){ return as[b].n - as[a].n; });
-  var tbAs = '<table class="pbi-tb"><tr><th>Asesor</th><th>Cantidad</th><th>Total Venta</th><th>Participación</th></tr>'+ak.slice(0, 30).map(function(a){ return '<tr><td>'+esc(toTitleCase(a))+'</td><td>'+as[a].n+'</td><td>'+cobM(as[a].v)+'</td><td>'+(n ? (as[a].n * 100 / n).toFixed(2).replace('.', ',') : 0)+'%</td></tr>'; }).join('')+
-    '<tr class="tot"><td>Total</td><td>'+n+'</td><td>'+cobM(venta)+'</td><td>100,00%</td></tr></table>';
+  var tbAs = '<table class="pbi-tb"><tr><th>Asesor</th><th>Proyecto</th><th>Cantidad</th><th>Total Venta</th><th>Participación</th></tr>'+ak.slice(0, 30).map(function(k){ var o = as[k]; return '<tr><td>'+esc(toTitleCase(o.a))+'</td><td><i class="pbi-pi" style="background:'+pcol(o.p)+'"></i>'+esc(pnom(o.p))+'</td><td>'+o.n+'</td><td>'+cobM(o.v)+'</td><td>'+(n ? (o.n * 100 / n).toFixed(2).replace('.', ',') : 0)+'%</td></tr>'; }).join('')+
+    '<tr class="tot"><td>Total</td><td></td><td>'+n+'</td><td>'+cobM(venta)+'</td><td>100,00%</td></tr></table>';
   var vs = {}; f.forEach(function(r){ vs[r.v] = (vs[r.v] || 0) + Number(r.n); });
   var vk = Object.keys(vs).sort(function(a, b){ return vs[b] - vs[a]; }), vtop = vk.slice(0, 6), votras = vk.slice(6).reduce(function(a, k){ return a + vs[k]; }, 0);
   var vVals = vtop.map(function(k){ return vs[k]; }), vLabs = vtop.map(function(k){ return toTitleCase(k); });
@@ -4107,8 +4156,8 @@ function renderVentasHtml(){
   var vistaDona = n ? cobSvgDona(vVals, ['#1d2160', '#3b82f6', '#2e8b57', '#e0a100', '#9db7e8', '#b5543a', '#8a8fb5'], vLabs, String(n)).replace(/S\/ /g, '') : '<p class="cob-vacio">Sin datos.</p>';
   var C = function(t, x){ return '<div class="pbi-c">'+T(t)+x+'</div>'; };
   h += '<div class="vta-g">'+
-    '<div class="vta-col">'+C('Inmuebles Vendidos por Etapa y Año', tbEt)+C('Inmuebles Vendidos por Vista', vistaDona)+C('Distribución Geográfica de Ventas', PEND)+'</div>'+
-    '<div class="vta-col">'+C('Inmuebles Vendidos por Mes y Año', cobSvgBarras(cats, serie, {}))+C('Resumen Financiero', tbFin)+C('Modalidad de Pago', dona)+'</div>'+
+    '<div class="vta-col">'+C('Casas Vendidas por Año', tbEt)+C('Casas Vendidas por Vista', vistaDona)+C('Distribución Geográfica de Ventas', geoHtml(fp, fa, fm, ft, fe.length + fs.length + fv.length > 0))+'</div>'+
+    '<div class="vta-col">'+C('Casas Vendidas por Mes y Año', graf)+C('Resumen Financiero', tbFin)+C('Modalidad de Pago', dona)+'</div>'+
     '<div class="vta-col">'+C('Recaudación por Asesor', PEND)+C('Venta por Asesor', tbAs)+'</div></div>'+
     '<div class="pbi-nota">Vendida = venta aprobada, cerrada o entregada en el 2NF, más las ventas por aprobar (con observaciones por levantar); usa el filtro Estado para separarlas. Las preventas no cuentan. Histórico cargado del reporte de ventas del 2NF'+(d.hist_hasta ? ' hasta el '+esc(String(d.hist_hasta))+'' : '')+'; las ventas nuevas llegan por la sincronización'+(d.nuevas ? ' ('+d.nuevas+' sin vista ni BFH todavía)' : '')+'.'+(d.actualizado ? ' Actualizado: '+esc(new Date(d.actualizado).toLocaleString('es-PE', { timeZone: 'America/Lima' }))+'.' : '')+'</div></div>';
   return h;
@@ -4503,7 +4552,7 @@ async function asesorLogin(){
 }
 
 function salirAsesorTotal(msg){
-  ui.cobVer = false; ui.cobPuede = false; ui.cobPuedeId = null; ui.cob = null; ui.cosVer = false; ui.cosPuede = false; ui.cosPuedeId = null; ui.cosCache = {}; ui.cosData = null; ui.cosReal = null; ui.cosRealSrv = {}; ui.vtaVer = false; ui.vtaPuede = false; ui.vtaPuedeId = null; ui.vtaData = null;
+  ui.cobVer = false; ui.cobPuede = false; ui.cobPuedeId = null; ui.cob = null; ui.cosVer = false; ui.cosPuede = false; ui.cosPuedeId = null; ui.cosCache = {}; ui.cosData = null; ui.cosReal = null; ui.cosRealSrv = {}; ui.vtaVer = false; ui.vtaPuede = false; ui.vtaPuedeId = null; ui.vtaData = null; ui.geoData = null; ui.geoErr = '';
   salirModoAsesora();
   ui.asesorPanel = null; ui._panelJson = ''; ui.asesorCuentas = null;
   ui.interesadoEtapaSel = null; ui.genFocus = false; ui.genZoom = null; ui.interesadoLoteSel = null; ui.sepMsg = ''; ui.asesoraError = '';
@@ -7665,7 +7714,7 @@ document.addEventListener('click', async function(ev){
   } else if (action === 'cob-proy'){
     ui.cobProy = t.getAttribute('data-value') || 'sullana'; ui.cobGestora = ''; ui.cobEtapa = ''; ui.cobNivel = 'todos'; ui.cobBusca = ''; ui.cobAbierto = null; ui.cobDet = {}; ui.cob = null; render(); cobranzaCargar();
   } else if (action === 'vta-ver'){
-    ui.vtaVer = true; ui.cosVer = false; ui.cobVer = false; window.scrollTo(0,0); render(); vtaCargar();
+    ui.vtaVer = true; ui.cosVer = false; ui.cobVer = false; window.scrollTo(0,0); render(); vtaCargar(); geoCargar();
   } else if (action === 'vta-cerrar'){
     ui.vtaVer = false; ui.vtaAbierto = ''; render();
   } else if (action === 'vta-ms-abrir'){
