@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261217-110556';
+var APP_BUILD = '20261217-111013';
 (function(){
   var de=document.documentElement;
   try{
@@ -3993,28 +3993,52 @@ function cobSvgBarras(cats, series, o){
   var bw = series.length > 2 ? 17 : (series.length > 1 ? 20 : 26), gw = series.length * bw + 12, W = Math.max(cats.length * gw + 10, 340), ox = Math.max(8, (W - cats.length * gw) / 2), H = 210, pT = 22, pB = 22, ph = H - pT - pB;
   var mx = 1; series.forEach(function(s){ s.v.forEach(function(x){ if (x > mx) mx = x; }); });
   var svg = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:'+Math.min(W, 640)+'px;max-width:'+Math.round(W * 1.5)+'px;margin:0 auto;display:block" role="img">';
+  var prom = null;
+  if (o.av){
+    var s0 = series[0], last = -1; series.forEach(function(s){ s.v.forEach(function(x, i){ if (x && i > last) last = i; }); });
+    var cl = []; for (var q = 0; q <= last; q++){ if (q !== o.cur) cl.push(q); }
+    if (series.length === 1 && cl.length > 1){
+      var sum = 0; cl.forEach(function(q){ sum += s0.v[q] || 0; }); prom = sum / cl.length;
+      o.mx = cl.reduce(function(b, q){ return s0.v[q] > s0.v[b] ? q : b; }, cl[0]); o.mn = cl.reduce(function(b, q){ return s0.v[q] < s0.v[b] ? q : b; }, cl[0]);
+      if (s0.v[o.mx] === s0.v[o.mn]){ o.mx = -1; o.mn = -1; }
+    }
+  }
   series.forEach(function(s, j){
     s.v.forEach(function(x, i){
       if (!x) return;
       var hh = Math.max(1, x * ph / mx), bx = ox + i * gw + j * bw, by = pT + ph - hh;
-      svg += '<rect x="'+bx+'" y="'+by.toFixed(1)+'" width="'+(bw - 1)+'" height="'+hh.toFixed(1)+'" fill="'+s.c+'" rx="1.5"/>';
+      var cur = o.av && o.cur === i, est = '', tip = '';
+      if (o.av){
+        if (cur) est = ' fill-opacity="0.4" stroke="'+s.c+'" stroke-width="1.2" stroke-dasharray="3 2"';
+        else if (series.length === 1 && o.mx === i) est = ' stroke="#e0a100" stroke-width="2.2"';
+        else if (series.length === 1 && o.mn === i) est = ' stroke="#c0392b" stroke-width="2.2"';
+        tip = cats[i]+': '+x+' casas'+(cur ? ' (mes en curso, aún no cerró)' : '');
+        if (i > 0 && s.v[i - 1]) tip += ' · vs mes anterior '+(x >= s.v[i - 1] ? '+' : '')+Math.round((x - s.v[i - 1]) * 100 / s.v[i - 1])+'%';
+        var pv = o.py && o.py[j] ? o.py[j][i] : 0;
+        if (pv) tip += ' · vs mismo mes del año anterior ('+pv+'): '+(x >= pv ? '+' : '')+Math.round((x - pv) * 100 / pv)+'%';
+      }
+      svg += '<rect x="'+bx+'" y="'+by.toFixed(1)+'" width="'+(bw - 1)+'" height="'+hh.toFixed(1)+'" fill="'+s.c+'" rx="1.5"'+est+'>'+(tip ? '<title>'+esc(tip)+'</title>' : '')+'</rect>';
       svg += '<text x="'+(bx + (bw - 1) / 2)+'" y="'+(by - 3).toFixed(1)+'" font-size="'+(series.length > 2 ? 8 : 9)+'" fill="#2a2f5e" text-anchor="middle" font-weight="700">'+cobM(x)+'</text>';
     });
-    if (o.tend){
-      var pts = []; s.v.forEach(function(x, i){ if (x) pts.push([i, x]); });
+    if (o.tend || o.av){
+      var pts = []; s.v.forEach(function(x, i){ if (x && !(o.av && o.cur === i)) pts.push([i, x]); });
       if (pts.length > 2){
         var n = pts.length, sx = 0, sy = 0, sxy = 0, sxx = 0;
         pts.forEach(function(p){ sx += p[0]; sy += p[1]; sxy += p[0] * p[1]; sxx += p[0] * p[0]; });
         var den = n * sxx - sx * sx, b = den ? (n * sxy - sx * sy) / den : 0, a = (sy - b * sx) / n;
         var y = function(i){ return pT + ph - Math.max(0, Math.min(mx, a + b * i)) * ph / mx; };
         var i0 = pts[0][0], i1 = pts[n - 1][0], cx = function(i){ return ox + i * gw + (series.length * bw) / 2; };
-        svg += '<line x1="'+cx(i0).toFixed(1)+'" y1="'+y(i0).toFixed(1)+'" x2="'+cx(i1).toFixed(1)+'" y2="'+y(i1).toFixed(1)+'" stroke="#b5543a" stroke-width="1.6"/>';
+        svg += '<line x1="'+cx(i0).toFixed(1)+'" y1="'+y(i0).toFixed(1)+'" x2="'+cx(i1).toFixed(1)+'" y2="'+y(i1).toFixed(1)+'" stroke="'+(series.length > 1 ? s.c : '#b5543a')+'" stroke-width="'+(o.av ? 2.4 : 1.6)+'"'+(series.length > 1 ? ' stroke-opacity="0.9"' : '')+'/>';
       }
     }
   });
+  if (prom !== null){
+    var ya = pT + ph - Math.min(mx, prom) * ph / mx;
+    svg += '<line x1="'+(ox - 4)+'" y1="'+ya.toFixed(1)+'" x2="'+(ox + cats.length * gw)+'" y2="'+ya.toFixed(1)+'" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5 4"/><text x="'+(ox + cats.length * gw)+'" y="'+(ya - 3).toFixed(1)+'" font-size="9" fill="#4b5563" text-anchor="end" font-weight="700">Prom. '+(Math.round(prom * 10) / 10).toString().replace('.', ',')+'</text>';
+  }
   cats.forEach(function(c, i){ svg += '<text x="'+(ox + i * gw + (series.length * bw) / 2)+'" y="'+(H - 7)+'" font-size="9" text-anchor="middle" fill="#2a2f5e" font-weight="700">'+c+'</text>'; });
   svg += '</svg>';
-  var leg = '<div class="pbi-leg">'+series.map(function(s){ return '<span><i style="background:'+s.c+'"></i>'+s.n+'</span>'; }).join('')+(o.tend ? series.map(function(s){ return '<span><u></u>Tendencia '+s.n+'</span>'; }).join('') : '')+'</div>';
+  var leg = '<div class="pbi-leg">'+series.map(function(s){ return '<span><i style="background:'+s.c+'"></i>'+s.n+'</span>'; }).join('')+(o.tend ? series.map(function(s){ return '<span><u></u>Tendencia '+s.n+'</span>'; }).join('') : '')+(o.av ? '<span><u></u>Tendencia (meses cerrados)</span>'+(prom !== null ? '<span><u style="border-top:2px dashed #6b7280;background:none"></u>Promedio mensual</span>' : '')+(o.mx >= 0 && series.length === 1 ? '<span><i style="background:none;border:2px solid #e0a100"></i>Mejor mes</span><span><i style="background:none;border:2px solid #c0392b"></i>Mes más bajo</span>' : '')+(o.cur >= 0 ? '<span><i style="background:#9aa0c8;opacity:.6"></i>Mes en curso (no cuenta)</span>' : '') : '')+'</div>';
   return '<div class="pbi-sc">'+svg+'</div>'+leg;
 }
 function cobSvgDona(vals, cols, labs, centro){
@@ -4114,15 +4138,22 @@ function renderVentasHtml(){
   var PCOL = { castilla: '#2e8b57', sullana: '#3b82f6', ejidos: '#e0a100', lambayeque: '#b5543a' };
   var pcol = function(p){ return PCOL[p] || '#8a8fb5'; };
   var pnom = function(p){ return String(PROY_NOMBRES[p] || p).replace(/^Vive Hogar /, ''); };
+  var hoyD = new Date(), curIdx = function(y){ var i = mesesV.indexOf(hoyD.getMonth() + 1); return (y === hoyD.getFullYear() && i >= 0) ? i : -1; };
   var plG = proyL.filter(function(p){ return all.some(function(r){ return r.p === p && inc(fp, p); }); });
   var graf;
   if (plG.length > 1){   // varios proyectos: un gráfico por año, con una barra de color por proyecto
     var ysel2 = anL.filter(function(y){ return inc(fa, y); }).slice(-2);
     graf = ysel2.map(function(y){
       var ser = plG.map(function(p){ return { n: pnom(p), c: pcol(p), v: mesesV.map(function(m){ return sm(all.filter(function(r){ return r.y === y && r.m === m && r.p === p && ok(r, 'am'); }), 'n'); }) }; });
-      return '<div class="pbi-yt">'+y+'</div>'+cobSvgBarras(cats, ser, {});
+      var py2 = plG.map(function(p){ return mesesV.map(function(m){ return sm(all.filter(function(r){ return r.y === y - 1 && r.m === m && r.p === p && ok(r, 'am'); }), 'n'); }); });
+      return '<div class="pbi-yt">'+y+'</div>'+cobSvgBarras(cats, ser, { av: 1, cur: curIdx(y), py: py2 });
     }).join('');
-  } else { graf = '<div class="pbi-yt">'+(plG.length ? esc(pnom(plG[0])) : '')+'</div>'+cobSvgBarras(cats, serie, {}); }
+  } else {
+    var py1 = serie.map(function(se){ var y0 = Number(se.n) - 1; return mesesV.map(function(m){ return sm(all.filter(function(r){ return r.y === y0 && r.m === m && ok(r, 'am'); }), 'n'); }); });
+    graf = '<div class="pbi-yt">'+(plG.length ? esc(pnom(plG[0])) : '')+'</div>';
+    if (serie.length === 1 || !serie.length) graf += cobSvgBarras(cats, serie, { av: 1, cur: serie.length ? curIdx(Number(serie[0].n)) : -1, py: py1 });
+    else graf += serie.map(function(se, i){ return '<div class="pbi-yt">'+se.n+'</div>'+cobSvgBarras(cats, [se], { av: 1, cur: curIdx(Number(se.n)), py: [py1[i]] }); }).join('');
+  }
   // 1) Casas vendidas por año, comparando proyectos
   var plF = proyL.filter(function(p){ return f.some(function(r){ return r.p === p; }); });
   var anF = anL.filter(function(y){ return f.some(function(r){ return r.y === y; }); });
