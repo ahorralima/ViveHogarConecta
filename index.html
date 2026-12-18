@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261217-135740';
+var APP_BUILD = '20261218-100159';
 (function(){
   var de=document.documentElement;
   try{
@@ -1088,6 +1088,8 @@ html[data-visita="1"] .tour-ok{background:var(--bosque);border-radius:var(--r-m)
 .mapa-gen-sel text{font-family:inherit;font-weight:800;font-size:21px;letter-spacing:0.4px;text-anchor:middle;dominant-baseline:central;fill:#fff;stroke:#0b2a45;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;}
 .mapa-gen{background:#dfe3e8 !important;}
 .mapa-gen-leyenda{position:absolute;left:8px;bottom:8px;z-index:30;display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,0.94);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:0.72rem;font-weight:600;color:#1f2933;box-shadow:0 2px 8px rgba(0,0,0,0.2);pointer-events:none;}
+.mapa-gen-leyenda.ley-fila{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 10px;left:6px;padding:3px 8px;font-size:0.64rem;border-radius:8px;max-width:calc(100% - 80px);opacity:.92;}
+.mapa-gen-leyenda.ley-fila i{width:9px;height:9px;margin-right:4px;border-width:1.5px;vertical-align:-1px;}
 .mapa-gen-leyenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,0.25);}
 .lote-filtros-label.presup-label{width:100%;}
 .as-demo,.demo-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#fff7e0;color:#6b4a00;border:1px solid #f1d98a;border-radius:10px;padding:8px 12px;font-size:0.82rem;font-weight:700;margin:8px 0;}
@@ -6130,17 +6132,17 @@ var VISTA_RENDER_MAP = {
   'Pasaje': ['Calle y avenida principal', 'Fachada de las viviendas']
 };
 var CASA_RENDERS_NUEVOS = [
-  {src:'casas/render7.jpg', t:'Fachada con celosía y jardinera'},
+  {src:'casas/render8.jpg', pos:'center top', t:'Fachada con balcón y jardinera'},
   {src:'casas/render1.jpg', t:'Fachada con terraza'},
   {src:'casas/render2.jpg', t:'Casa con jardín en la azotea'},
   {src:'casas/render4.jpg', t:'Fachada con balcones'},
-  {src:'casas/render5.jpg', t:'Fachada con balcón y celosía'},
-  {src:'casas/render6.jpg', t:'Terraza con pérgola'}
+  {src:'casas/render9.jpg', pos:'center top', t:'Fachada con ventanal y terraza verde'},
+  {src:'casas/render10.jpg', pos:'center top', t:'Fachada con celosía y balcón de vidrio'}
 ];
 function galeriaCasaHtml(){
   var items = CASA_RENDERS_NUEVOS.slice();
   return '<div class="renders-wrap"><button type="button" class="renders-nav renders-prev" data-action="gal-scroll" data-value="-1" aria-label="Anterior">‹</button><button type="button" class="renders-nav renders-next" data-action="gal-scroll" data-value="1" aria-label="Siguiente">›</button><div class="renders-gallery">'+items.map(function(it){
-    return '<div class="renders-gallery-item"><div class="media-img-wrap"><a href="'+(it.go||it.src)+'"'+(it.go?'':' target="_blank" rel="noopener"')+'><img src="'+it.src+'" alt="'+esc(it.t)+'" loading="lazy" /></a><span class="media-badge media-badge-render">🏠 Así puede quedar tu casa</span>'+(it.go?'<span class="media-badge" style="top:auto;bottom:8px;left:8px;background:rgba(232,89,12,0.95);color:#fff;">🚶 Toca para recorrer</span>':'')+'</div><span class="media-caption">'+esc(it.t)+(it.go?' · recorrido 3D':'')+'</span></div>';
+    return '<div class="renders-gallery-item"><div class="media-img-wrap"><a href="'+(it.go||it.src)+'"'+(it.go?'':' target="_blank" rel="noopener"')+'><img src="'+it.src+'" alt="'+esc(it.t)+'" loading="lazy"'+(it.pos?' style="object-position:'+it.pos+';"':'')+' /></a><span class="media-badge media-badge-render">🏠 Así puede quedar tu casa</span>'+(it.go?'<span class="media-badge" style="top:auto;bottom:8px;left:8px;background:rgba(232,89,12,0.95);color:#fff;">🚶 Toca para recorrer</span>':'')+'</div><span class="media-caption">'+esc(it.t)+(it.go?' · recorrido 3D':'')+'</span></div>';
   }).join('')+'</div></div>';
 }
 function rendersParaVista(vista){
@@ -9978,7 +9980,7 @@ function pdfPlanoCanvas(mz, loteNum){
 
 function cotTelGuardado(){ try { return localStorage.getItem('ec_asesora_tel_v1') || ''; } catch(e){ return ''; } }
 function etapaLeyendaOverlay(){
-  return '<div class="mapa-gen-leyenda" style="bottom:calc(env(safe-area-inset-bottom,0px) + 8px);">'+
+  return '<div class="mapa-gen-leyenda ley-fila" style="bottom:calc(env(safe-area-inset-bottom,0px) + 4px);">'+
     (esVisitante() ? '<span><i class="lote-dot lote-dot-ok"></i> Disponible</span><span><i class="lote-dot lote-dot-neutral"></i> No disponible</span><span><i class="lote-dot lote-dot-area"></i> Parque</span></div>'
       : '<span><i class="lote-dot lote-dot-ok"></i> Disponible</span><span><i class="lote-dot lote-dot-sep"></i> Separada</span><span><i class="lote-dot lote-dot-neutral"></i> Vendida</span>'+
         '<span><i class="lote-dot lote-dot-sel"></i> Seleccionada</span><span><i class="lote-dot lote-dot-area"></i> Parque</span></div>');
