@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261221-112227';
+var APP_BUILD = '20261221-112419';
 (function(){
   var de=document.documentElement;
   try{
@@ -5023,6 +5023,8 @@ function peNombreAccion(a){
   return {fijar:'Poner precio nuevo', subir:'Subir precio (S/)', bajar:'Bajar precio (S/)', subir_pct:'Subir precio (%)', bajar_pct:'Bajar precio (%)'}[a] || a;
 }
 function editorPrecioHtml(p){
+  if (!ui.peAbierto) return '<div class="as-card"><h4>💲 Editor de precio</h4>'+
+    '<button type="button" class="btn btn-secondary btn-block" data-action="pe-toggle-panel">Ver editor de precio</button></div>';
   var et = peEtapaActual(p);
   var lista = ui.peCache[et];
   if (lista === undefined) peCargar(et);
@@ -5031,6 +5033,7 @@ function editorPrecioHtml(p){
   var visibles = (lista||[]).filter(function(l){ return !ui.ofMz || l.m === ui.ofMz; });
   var nSel = Object.keys(ui.peSel).length;
   var h = '<div class="as-card"><h4>💲 Editor de precio</h4>'+
+    '<button type="button" class="btn btn-secondary btn-block" style="margin-bottom:8px;" data-action="pe-toggle-panel">Ocultar editor de precio</button>'+
     '<p style="font-size:0.8rem;color:var(--ink-faint);margin:0 0 8px;">Elige las casas y sube, baja o cambia su precio como quieras. Queda guardado quién lo cambió y cuándo.</p>'+
     '<div class="as-form-grid">'+
       '<div><label>Etapa</label><select class="text-input" data-ui="ofEtapa" data-rerender="1">'+
@@ -8373,6 +8376,9 @@ document.addEventListener('click', async function(ev){
       }
       render();
     }
+  } else if (action === 'pe-toggle-panel'){
+    ui.peAbierto = !ui.peAbierto;
+    render();
   } else if (action === 'hist-toggle'){
     ui.histAbierto = !ui.histAbierto;
     render();
