@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261218-125920';
+var APP_BUILD = '20261221-112227';
 (function(){
   var de=document.documentElement;
   try{
@@ -7408,8 +7408,8 @@ function renderInteresadoMapa(){
     '</div>';
   }
 
-  if (esAsesor && esJefe() && !asesorSoloLectura) html += renderAlertaSincroHtml() + renderReporteVentasHtml() + renderReporteCastillaHtml() + renderVentasMesHtml() + renderVentas2nfHtml() + (miProySlug() === 'castilla' ? renderVentasManualesJefeHtml() : '');
-  else if (esAsesor && !asesorSoloLectura) html += renderMisVentasHtml() + renderVentasMesHtml() + renderVentas2nfHtml() + (miProySlug() === 'castilla' ? renderVentaManualAsesorHtml() : '');
+  if (esAsesor && esJefe() && !asesorSoloLectura) html += renderAlertaSincroHtml() + renderReporteVentasHtml() + renderReporteCastillaHtml() + renderVentas2nfHtml() + (miProySlug() === 'castilla' ? renderVentasManualesJefeHtml() : '');
+  else if (esAsesor && !asesorSoloLectura) html += renderMisVentasHtml() + renderVentas2nfHtml() + (miProySlug() === 'castilla' ? renderVentaManualAsesorHtml() : '');
   if (esAsesor) html += renderApagadoHtml();
   if ((esAsesor && (proy === 'sullana' || proy === 'castilla' || proy === 'ejidos')) || esVisitante()){
     html += '<div class="panel panel-flat"><h4 style="margin-bottom:6px;">'+(esAsesor ? '🏠 ' : '')+'Así puede quedar tu casa</h4>'+
