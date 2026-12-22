@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261222-104308';
+var APP_BUILD = '20261222-110230';
 (function(){
   var de=document.documentElement;
   try{
@@ -1960,6 +1960,16 @@ a.quick-access-tile{text-decoration:none;color:inherit;}
   .mapa-gen.gen-limpio.mapa-full .mapa-zoom-btn{width:56px;height:44px;}
   .mapa-gen.gen-limpio.mapa-full .mapa-zoom-btn+.mapa-zoom-btn{border-top:0;border-left:1px solid var(--border);}
   .mapa-gen.gen-limpio.mapa-full .mapa-gen-leyenda{left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);flex-direction:row;gap:10px;white-space:nowrap;padding:5px 10px;font-size:.68rem;}
+}
+/* Telefono, portada de Castilla: foto en toda la portada con el texto encima, y las tres tarjetas en una sola fila pequena */
+@media (max-width:599px){
+  html[data-visita="1"] .qm.lp.lpcw .lpc-hero{height:calc(100vw * 1.17);min-height:0;margin-bottom:10px;}
+  html[data-visita="1"] .qm.lp.lpcw .lpc-hero-bg{object-position:50% 50%;}
+  html[data-visita="1"] .qm.lp.lpcw .lpc-hero::before{background:linear-gradient(0deg,rgba(12,24,36,.72) 0%,rgba(12,24,36,.45) 24%,rgba(12,24,36,0) 48%);}
+  html[data-visita="1"] .lpc-feat-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  html[data-visita="1"] .lpc-feat-list div,html[data-visita="1"] .lpc-feat-list div:first-child{flex-direction:column;justify-content:flex-start;text-align:center;gap:4px;padding:8px 4px;border-radius:12px;}
+  html[data-visita="1"] .lpc-feat-list .lpc-ico{height:38px;max-width:100%;}
+  html[data-visita="1"] .lpc-feat-list b{font-size:.7rem;line-height:1.2;white-space:nowrap;}
 }
 a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32;background:#fff;font-weight:700;border-radius:12px;padding:11px;text-decoration:none;margin-top:8px;}
 @media (max-width:899px){.vz .vz-card .vz-photo{position:absolute;right:16px;top:52px;width:112px;margin:0;border-radius:12px;box-shadow:0 2px 8px rgba(20,48,90,.25);}.vz .vz-card .vz-photo img{aspect-ratio:4/3;}.vz .vz-card .vz-ref{font-size:.55rem;padding:1px 5px;right:4px;bottom:4px;}.vz .vz-card .vz-id,.vz .vz-card .vz-sub{padding-right:126px;}.vz .vz-card .vz-facts{margin-top:46px;}.vz .vz-note{display:none;}.vz .lote-legend{flex-direction:row;flex-wrap:wrap;}.vz-radios{flex-direction:row;flex-wrap:wrap;overflow-x:visible;}.vz-radios .chip{white-space:nowrap;}.vz .vz-card{max-height:56dvh;}a.vz-cta2{padding:9px;margin-top:6px;}.vz-side-t{display:none;}}
@@ -6484,7 +6494,7 @@ function renderProyectoLanding(){
   }
   if (proy === 'castilla'){
     var icF = 'width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
-    html += '<div class="lpc-hero"><img class="lpc-hero-bg" src="casas/portada-castilla.jpg" alt="Vista aérea de Vive Hogar Castilla" />'+
+    html += '<div class="lpc-hero"><picture><source media="(max-width:599px)" srcset="casas/portada-castilla-movil.jpg?v=1" /><img class="lpc-hero-bg" src="casas/portada-castilla.jpg" alt="Vista aérea de Vive Hogar Castilla" /></picture>'+
       '<div class="lpc-hero-in">'+
       '<h1>Tu nuevo hogar<br>empieza aquí</h1>'+
       '<button type="button" class="lpc-go" data-action="interesado-ver-mapa">Explorar etapas <span>›</span></button></div></div>';
