@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261222-111127';
+var APP_BUILD = '20261222-111703';
 (function(){
   var de=document.documentElement;
   try{
@@ -2007,6 +2007,8 @@ a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32
 .tour-pasos li{margin-bottom:4px;}
 .tour-ok{display:block;width:100%;margin-top:12px;border:0;border-radius:12px;background:#2e7d32;color:#fff;font-weight:700;font-size:1rem;font-family:inherit;padding:13px;cursor:pointer;}
 .lpc-cta-s{display:none;}
+.lpc-volver{position:absolute;top:12px;left:12px;z-index:3;min-height:44px;padding:10px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.95);color:#1f5a3c;font-family:inherit;font-weight:800;font-size:.88rem;box-shadow:0 4px 12px -4px rgba(0,0,0,.45);cursor:pointer;}
+@media (min-width:900px){.lpc-volver{display:none;}}
 .lpc-navt{font-weight:800;color:#14305a;font-size:1.05rem;border-left:1px solid #d5dde9;padding-left:14px;margin-left:4px;white-space:nowrap;}
 @media (max-width:600px){.lpc-cta-l{display:none;}.lpc-cta-s{display:inline;}.lpc-nav{gap:8px;}.lpc-nav .qm-nav-logo{height:44px;}.lpc-navt{font-size:.85rem;padding-left:8px;margin-left:0;min-width:0;white-space:normal;line-height:1.1;}.lpc-nav .qm-nav-cta{padding:10px 12px;white-space:nowrap;}}
 .lpc-hero{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;margin:6px 0 14px;background:#2a3b4a;}
@@ -6494,7 +6496,7 @@ function renderProyectoLanding(){
   }
   if (proy === 'castilla'){
     var icF = 'width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
-    html += '<div class="lpc-hero"><picture><source media="(max-width:599px)" srcset="casas/portada-castilla-movil.jpg?v=1" /><img class="lpc-hero-bg" src="casas/portada-castilla.jpg" alt="Vista aérea de Vive Hogar Castilla" /></picture>'+
+    html += '<div class="lpc-hero"><picture><source media="(max-width:599px)" srcset="casas/portada-castilla-movil.jpg?v=1" /><img class="lpc-hero-bg" src="casas/portada-castilla.jpg" alt="Vista aérea de Vive Hogar Castilla" /></picture><button type="button" class="lpc-volver" data-action="interesado-cambiar-proyecto">← Ver proyectos</button>'+
       '<div class="lpc-hero-in">'+
       '<h1>Tu nuevo hogar<br>empieza aquí</h1>'+
       '<button type="button" class="lpc-go" data-action="interesado-ver-mapa">Explorar etapas <span>›</span></button></div></div>';
@@ -7335,7 +7337,7 @@ function renderMapaGeneralLista(proy, etapas, bg){
       '<b>Etapa '+n+'</b><span class="mgl-badge '+b.c+'" data-mgl-badge="'+proy+'-'+n+'">'+b.t+'</span><i>→</i></button>';
   }).join('');
   return '<div class="mg mg-dock mg-lista" id="mapa-proyecto-panel" style="--mgbg:url('+bg+')"><div class="mg-map">'+renderMapaGeneralVisor()+'</div>'+
-    '<aside class="mg-panel mgl-panel">'+items+'<p class="mgl-note">Casas de <b>25 m²</b> sobre terrenos <b>'+TERRENO_REFERENCIAL.toLowerCase()+'</b>, con título de propiedad. El área exacta de cada lote figura en su ficha.</p></aside></div><div id="qm-lotes"></div>';
+    '<aside class="mg-panel mgl-panel">'+items+'</aside></div><div id="qm-lotes"></div>';
 }
 function renderInteresadoMapa(){
   var proy = ui.interesadoProyecto;
