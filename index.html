@@ -17,30 +17,20 @@
 <link rel="icon" type="image/png" href="https://vivehogarconecta.com/favicon-192.png" sizes="192x192">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
-/* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261222-112110';
+/* Version de la app (la sella sellar.sh). Si el sitio tiene una mas nueva, recarga mientras aun se ve la pantalla de carga (sin ocultar nada, para que no parpadee). */
+var APP_BUILD = '20261222-112559';
 (function(){
-  var de=document.documentElement;
-  try{
-    if(sessionStorage.getItem('ecRecargaTemprana')===APP_BUILD){return;}
-  }catch(e){}
-  de.classList.add('ec-chk');
-  var liberar=function(){de.classList.remove('ec-chk');};
-  var t=setTimeout(liberar,900);
   try{
     fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(x){
       var m=x&&x.match(/APP_BUILD\s*=\s*'([^']+)'/);
-      if(m&&m[1]!==APP_BUILD){
-        try{ if(sessionStorage.getItem('ecRecarga')===m[1]){clearTimeout(t);liberar();return;} sessionStorage.setItem('ecRecarga',m[1]); }catch(e){}
-        location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
-        return;
-      }
-      clearTimeout(t);liberar();
-    }).catch(function(){clearTimeout(t);liberar();});
-  }catch(e){liberar();}
+      if(!m||m[1]===APP_BUILD||!document.querySelector('#app > .spl')){return;}
+      try{ if(sessionStorage.getItem('ecRecarga')===m[1]){return;} sessionStorage.setItem('ecRecarga',m[1]); }catch(e){}
+      location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
+    }).catch(function(){});
+  }catch(e){}
 })();
 </script>
-<style>html.ec-chk body{visibility:hidden}</style>
+<style>html{background:#7fb8ea}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -898,7 +888,7 @@ html[data-visita="1"] .tour-ok{background:var(--bosque);border-radius:var(--r-m)
 
 .hr{height:1px;background:var(--border);margin:16px 0;border:none;}
 
-.spl{position:relative;min-height:100vh;width:100%;overflow:hidden;background:#7fb8ea;animation:fadeIn 0.4s ease;}
+.spl{position:relative;min-height:100vh;width:100%;overflow:hidden;background:#7fb8ea;}
 .spl picture{display:contents;}
 .spl-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 85%;}
 .spl-logo{position:absolute;top:calc(15% + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(44vw,220px);height:auto;mix-blend-mode:multiply;}
@@ -7524,6 +7514,13 @@ function renderInteresado(){
 }
 
 function renderApp(){
+  // Si la pantalla de carga ya esta puesta, no se vuelve a dibujar (eso la hacia parpadear)
+  var splActual = document.querySelector('#app > .spl');
+  if (splActual && (loading || ui.showSplash)){
+    var giro = splActual.querySelector('.spl-spin');
+    if (!loading && giro) giro.remove();
+    return;
+  }
   if (loading){
     document.getElementById('app').innerHTML = '<div class="spl"><picture><source media="(min-width:900px)" srcset="portada/splash_pc_a.jpg" /><img class="spl-photo" src="portada/splash_movil.jpg" alt="" /></picture><img class="spl-logo" src="portada/logo_c.png?v=2" alt="Vive Hogar" /><div class="spinner spl-spin"></div></div>';
     return;
