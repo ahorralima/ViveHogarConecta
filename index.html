@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Si el sitio tiene una mas nueva, recarga mientras aun se ve la pantalla de carga (sin ocultar nada, para que no parpadee). */
-var APP_BUILD = '20261222-113001';
+var APP_BUILD = '20261222-120218';
 (function(){
   try{
     fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(x){
@@ -6528,7 +6528,7 @@ function renderProyectoLanding(){
       '</div>';
   } else if (proy === 'sullana'){
     var icH = 'width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
-    html += '<div class="lps-hero"><img src="casas/portada-sullana-2.jpg?v=1" alt="Casas de Vive Hogar Sullana (imagen referencial)" />'+
+    html += '<div class="lps-hero"><img src="casas/portada-sullana-3.jpg?v=1" alt="Casas de Vive Hogar Sullana (imagen referencial)" />'+
       '<span class="lps-pill">En preventa · Proyecto en desarrollo</span><span class="lps-ref">Imagen referencial</span></div>'+
       '<div class="lps-info"><div class="lps-t"><h1>Vive Hogar <span class="lp-'+inf.cls+'">'+esc(nom)+'</span></h1>'+
       '<div class="qm-loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="#d32f2f"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'+esc(inf.loc)+'</div></div>'+
