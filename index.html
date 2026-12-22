@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261222-100130';
+var APP_BUILD = '20261222-101329';
 (function(){
   var de=document.documentElement;
   try{
@@ -1921,6 +1921,29 @@ a.quick-access-tile{text-decoration:none;color:inherit;}
 .vz-photo{margin:-16px -16px 12px;border-radius:18px 18px 0 0;overflow:hidden;position:relative;}
 .vz-ref{position:absolute;right:8px;bottom:6px;font-size:.66rem;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px;}
 .vz-photo img{width:100%;display:block;aspect-ratio:16/8;object-fit:cover;object-position:center 60%;}
+/* Telefono: caracteristicas de la casa en una sola linea */
+@media (max-width:520px){
+  html[data-visita="1"] .lp-casa2{padding:12px;}
+  html[data-visita="1"] .lp-casa2-g{gap:8px;}
+  html[data-visita="1"] .lp-casa2-g div{padding:8px 6px;gap:6px;}
+  html[data-visita="1"] .lp-casa2-i{width:32px;height:32px;flex:none;}
+  html[data-visita="1"] .lp-casa2-i svg{width:19px;height:19px;}
+  html[data-visita="1"] .lp-casa2-g b{font-size:.8rem;white-space:nowrap;overflow-wrap:normal;}
+}
+@media (max-width:350px){ html[data-visita="1"] .lp-casa2-g{grid-template-columns:1fr;} }
+/* Telefono: la ficha del lote a pantalla completa, con el numero arriba y la foto grande */
+@media (max-width:899px){
+  html[data-visita="1"] .vz .vz-card{top:0;height:100vh;height:100dvh;max-height:none;border-radius:0;display:flex;flex-direction:column;box-sizing:border-box;padding-top:calc(14px + env(safe-area-inset-top,0px));}
+  html[data-visita="1"] .vz .vz-card > *{order:5;flex-shrink:0;}
+  html[data-visita="1"] .vz .vz-card > .vz-card-head{order:1;}
+  html[data-visita="1"] .vz .vz-card > .vz-id{order:2;}
+  html[data-visita="1"] .vz .vz-card > .vz-sub{order:3;padding-right:0;}
+  html[data-visita="1"] .vz .vz-card > .vz-photo{order:4;position:relative;float:none;right:auto;top:auto;width:100%;margin:10px 0 0;border-radius:14px;}
+  html[data-visita="1"] .vz .vz-card .vz-photo img{aspect-ratio:4/3;}
+  html[data-visita="1"] .vz .vz-card .vz-ref{font-size:.66rem;padding:2px 8px;right:8px;bottom:8px;}
+  html[data-visita="1"] .vz .vz-card .vz-card-x{top:calc(10px + env(safe-area-inset-top,0px));}
+  html[data-visita="1"] .vz .vz-card .vz-facts{margin-top:10px;}
+}
 a.vz-cta2{display:block;text-align:center;border:2px solid #2e7d32;color:#2e7d32;background:#fff;font-weight:700;border-radius:12px;padding:11px;text-decoration:none;margin-top:8px;}
 @media (max-width:899px){.vz .vz-card .vz-photo{position:absolute;right:16px;top:52px;width:112px;margin:0;border-radius:12px;box-shadow:0 2px 8px rgba(20,48,90,.25);}.vz .vz-card .vz-photo img{aspect-ratio:4/3;}.vz .vz-card .vz-ref{font-size:.55rem;padding:1px 5px;right:4px;bottom:4px;}.vz .vz-card .vz-id,.vz .vz-card .vz-sub{padding-right:126px;}.vz .vz-card .vz-facts{margin-top:46px;}.vz .vz-note{display:none;}.vz .lote-legend{flex-direction:row;flex-wrap:wrap;}.vz-radios{flex-direction:row;flex-wrap:wrap;overflow-x:visible;}.vz-radios .chip{white-space:nowrap;}.vz .vz-card{max-height:56dvh;}a.vz-cta2{padding:9px;margin-top:6px;}.vz-side-t{display:none;}}
 @media (min-width:900px){
@@ -6445,7 +6468,7 @@ function renderProyectoLanding(){
   if (proy === 'castilla'){
     var icF = 'width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
     html += '<div class="lpc-hero"><img class="lpc-hero-bg" src="casas/portada-castilla.jpg" alt="Vista aérea de Vive Hogar Castilla" />'+
-      '<div class="lpc-hero-in"><span class="lpc-pill">CASTILLA · PIURA</span>'+
+      '<div class="lpc-hero-in">'+
       '<h1>Tu nuevo hogar<br>empieza aquí</h1>'+
       '<button type="button" class="lpc-go" data-action="interesado-ver-mapa">Explorar etapas <span>›</span></button></div></div>';
     html += '<div class="lpc-feat" id="lpc-feat"><div class="lpc-feat-list">'+
