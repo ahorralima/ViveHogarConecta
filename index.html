@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261221-192742';
+var APP_BUILD = '20261222-095845';
 (function(){
   var de=document.documentElement;
   try{
@@ -3510,7 +3510,7 @@ function ladoEsquina(l, lotes, dim){
   var libreEnMenor = !antes;
   return libreEnMenor === izqEsMenor ? 'izq' : 'der';
 }
-// Foto de la casa segun la vista del lote (pasaje, calle, esquina, parque). Mismo lote = misma foto siempre. Sin vista (interior) = foto de siempre.
+// Foto de la casa segun la vista del lote (pasaje, calle, esquina, parque). Mismo lote = misma foto siempre. Sin vista (interior) = casa entre vecinas.
 function fotoLoteTipo(l){
   // Solo se usan fotos que se parezcan al lote: la casa de esquina (pared lateral libre) solo para lotes de esquina.
   // Cada vista tiene sus propias fotos (aprobadas por Marcelo 2026-12-21). Cualquier esquina usa las de esquina.
@@ -3524,7 +3524,7 @@ function fotoLoteTipo(l){
   } else if (v.indexOf('parque') >= 0){ lista = ['parque-9','parque-10','parque-11','parque-12'];
   } else if (v.indexOf('pasaje') >= 0){ lista = ['pasaje-10','pasaje-11','pasaje-12','pasaje-13','pasaje-14'];
   } else if (v.indexOf('calle') >= 0 || v.indexOf('avenida') >= 0 || v.indexOf('carretera') >= 0){ lista = ['calle-9','calle-10','calle-11'];
-  } else return '';
+  } else lista = ['calle-1','calle-2','calle-3','calle-4']; // interior: casa entre vecinas
   var h = 0, k = String((l && l.m) || '')+'|'+String((l && l.l) || '');
   for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 9973;
   return 'casas/tipos/'+lista[h % lista.length]+'.jpg';
