@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261222-110230';
+var APP_BUILD = '20261222-111127';
 (function(){
   var de=document.documentElement;
   try{
@@ -6324,7 +6324,7 @@ function abrirTour(origen){
     '<div id="tour-media"><div class="tour-vacio" role="status">El video estará disponible muy pronto. Mientras tanto, mira el resumen de abajo.</div></div>'+
     '<ol class="tour-pasos"><li><b>Proyectos:</b> toca «Ver proyecto» en Castilla, Sullana o Ejidos.</li>'+
     '<li><b>Ubicación:</b> dentro del proyecto, baja hasta «Cómo llegar» para ver el mapa.</li>'+
-    '<li><b>Las casas:</b> toca «Ver mapa del proyecto» o «Conocer la vivienda» para ver lotes, fotos y recorrido 3D.</li>'+
+    '<li><b>Las casas:</b> toca «Ver mapa del proyecto» para ver los lotes; más abajo están las fotos de la vivienda y el recorrido 3D.</li>'+
     '<li><b>Explora</b> los proyectos y escríbenos por WhatsApp si tienes dudas.</li></ol>'+
     '<button type="button" class="tour-ok">Explorar los proyectos</button></div>';
   document.body.appendChild(bg);
@@ -6517,7 +6517,7 @@ function renderProyectoLanding(){
       '<div><svg '+ic+'><path d="M4 8l16-2v12L4 17z"/></svg><span><b>62,5 m²</b>de terreno referencial</span></div>'+
       '<div><svg '+ic+'><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg><span><b>Con título</b>de propiedad</span></div></div></div>'+
       '<div class="lps-acts lps-acts-c"><button type="button" class="qm-btn lp-go qm-'+inf.cls+'" data-action="interesado-ver-mapa">Ver mapa del proyecto <span>→</span></button>'+
-      '<button type="button" class="lp-sec qm-'+inf.cls+'" data-qm-scroll="lp-vivienda">Conocer la vivienda</button></div>';
+      '</div>';
   } else if (proy === 'sullana'){
     var icH = 'width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
     html += '<div class="lps-hero"><img src="casas/portada-sullana-2.jpg?v=1" alt="Casas de Vive Hogar Sullana (imagen referencial)" />'+
@@ -6527,7 +6527,7 @@ function renderProyectoLanding(){
       '<div class="lps-st"><div><svg '+icH+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>+1,200</b>vendidas</span></div>'+
       '<div><svg '+icH+'><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg><span><b>+5,600</b>proyectadas</span></div></div>'+
       '<div class="lps-acts"><button type="button" class="qm-btn lp-go qm-'+inf.cls+'" data-action="interesado-ver-mapa">Explorar etapas <span>→</span></button>'+
-      '<button type="button" class="lp-sec qm-'+inf.cls+'" data-qm-scroll="lp-vivienda">Conocer la vivienda</button></div></div>';
+      '</div></div>';
     html += '<div class="lp-stats lpc-stats">'+
       '<div><svg '+ic+'><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span><b>25 m²</b>de vivienda</span></div>'+
       '<div><svg '+ic+'><path d="M4 8l16-2v12L4 17z"/></svg><span><b>'+areaProySpan(proy)+'</b>de terreno referencial</span></div>'+
@@ -6546,7 +6546,7 @@ function renderProyectoLanding(){
     '</div></div>';
   }
   if (proy !== 'sullana' && proy !== 'ejidos') html += '<div class="lp-acts"><button type="button" class="qm-btn lp-go qm-'+inf.cls+'" data-action="interesado-ver-mapa">Ver mapa del proyecto <span>→</span></button>'+
-    '<button type="button" class="lp-sec qm-'+inf.cls+'" data-qm-scroll="lp-vivienda">Conocer la vivienda</button></div>';
+    '</div>';
   var chk = '<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2e7d32"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   {
     var pk = 'width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c0399f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
