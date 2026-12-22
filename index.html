@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ViveHogarConecta","alternateName":"Vive Hogar Conecta","url":"https://vivehogarconecta.com/","description":"Encuentra tu casa Vive Hogar: lotes disponibles, recorrido de las casas, cotización y separación con un asesor. Proyectos en Sullana, Castilla (Piura), Ejidos y Lambayeque.","inLanguage":"es-PE","publisher":{"@type":"Organization","name":"Vive Hogar","logo":"https://vivehogarconecta.com/favicon-512.png"}}</script>
 <script>
 /* Version de la app (la sella sellar.sh). Revisa de inmediato si el sitio tiene una mas nueva y, si es asi, recarga ANTES de mostrar nada (evita el parpadeo). */
-var APP_BUILD = '20261221-112419';
+var APP_BUILD = '20261221-192742';
 (function(){
   var de=document.documentElement;
   try{
@@ -3480,18 +3480,50 @@ var TERRENO_REFERENCIAL = 'Desde 50 m²';
 function areaProySpan(){ return '<span>'+TERRENO_REFERENCIAL+'</span>'; }
 function cargarAreaProy(){}
 var ETAPA_EN_VENTA = { castilla: '16', sullana: '5', ejidos: '4' };
+var PLANO_SULLANA5_DIM = [2191, 1550]; // tamano de la imagen del plano de la etapa 5 de Sullana
+// En una esquina, que punta de la fila ocupa el lote mirando su fachada: 'izq', 'der' o '' si no se puede saber.
+// Se calcula con la posicion de los lotes en el plano: la casa de atras (misma manzana) indica para donde NO mira la puerta.
+function ladoEsquina(l, lotes, dim){
+  if (!l || l.t == null || l.le == null || !lotes || !dim) return '';
+  function caja(a){ var x = a.le*dim[0]/100, y = a.t*dim[1]/100, w = a.w*dim[0]/100, h = a.h*dim[1]/100; return {cx:x+w/2, cy:y+h/2, w:w, h:h}; }
+  var mz = lotes.filter(function(a){ return a.m === l.m && a.t != null && a.le != null; });
+  if (mz.length < 2) return '';
+  // El fondo tipico del lote es su lado largo. Cada lote se orienta segun cual de sus lados se parece mas a ese fondo
+  // (asi funcionan tambien los lotes de la punta de la manzana, que van girados).
+  var fondos = lotes.filter(function(a){ return a.w != null && a.h != null; }).map(function(a){ var c = caja(a); return Math.max(c.w, c.h); }).sort(function(x,y){ return x-y; });
+  var fondo = fondos[Math.floor(fondos.length/2)], mio = caja(l);
+  var filasHorizontales = Math.abs(mio.h - fondo) <= Math.abs(mio.w - fondo);
+  // u = a lo largo de la fila, v = hacia el fondo del lote
+  function uv(a){ var c = caja(a); return filasHorizontales ? {u:c.cx, v:c.cy, lu:c.w, lv:c.h} : {u:c.cy, v:c.cx, lu:c.h, lv:c.w}; }
+  var yo = uv(l), antes = false, despues = false, atrasMenos = false, atrasMas = false;
+  mz.forEach(function(a){
+    if (String(a.l) === String(l.l)) return;
+    var o = uv(a), du = o.u - yo.u, dv = o.v - yo.v;
+    var huecoU = Math.abs(du) - (o.lu + yo.lu)/2, huecoV = Math.abs(dv) - (o.lv + yo.lv)/2;
+    if (Math.abs(dv) < yo.lv*0.5 && huecoU < yo.lu*0.35){ if (du < 0) antes = true; else despues = true; }
+    else if (Math.abs(du) < (o.lu + yo.lu)*0.25 && huecoV < yo.lv*0.35){ if (dv < 0) atrasMenos = true; else atrasMas = true; }
+  });
+  if (atrasMenos === atrasMas || antes === despues) return '';
+  var miraAlMas = atrasMenos; // la puerta mira abajo (filas horizontales) o a la derecha (verticales)
+  // Parado frente a la fachada, a su izquierda queda: el menor u si mira abajo / el mayor u si mira a la derecha
+  var izqEsMenor = filasHorizontales ? miraAlMas : !miraAlMas;
+  var libreEnMenor = !antes;
+  return libreEnMenor === izqEsMenor ? 'izq' : 'der';
+}
 // Foto de la casa segun la vista del lote (pasaje, calle, esquina, parque). Mismo lote = misma foto siempre. Sin vista (interior) = foto de siempre.
 function fotoLoteTipo(l){
   // Solo se usan fotos que se parezcan al lote: la casa de esquina (pared lateral libre) solo para lotes de esquina.
-  // Esquina con parque -> esquina-4 (se ve el parque). Esquina con pasaje -> fotos de pasaje con casa de final de fila.
-  // Calle, Parque y Pasaje (en medio de la fila) -> solo fotos de casa entre vecinas.
+  // Cada vista tiene sus propias fotos (aprobadas por Marcelo 2026-12-21). Cualquier esquina usa las de esquina.
   var v = String((l && l.v) || '').trim().toLowerCase();
   var lista;
   if (v.indexOf('esquina') >= 0){
-    lista = ['esquina-5','esquina-6','esquina-7','esquina-8','esquina-9'];
-  } else if (v.indexOf('parque') >= 0){ lista = ['parque-5','parque-6','parque-7','parque-8'];
-  } else if (v.indexOf('pasaje') >= 0){ lista = ['pasaje-5','pasaje-6','pasaje-7','pasaje-8','pasaje-9'];
-  } else if (v.indexOf('calle') >= 0 || v.indexOf('avenida') >= 0 || v.indexOf('carretera') >= 0){ lista = ['calle-5','calle-6','calle-7'];
+    // 14 a 17: costado libre a la izquierda de la fachada. 10 a 13: costado libre a la derecha.
+    lista = ladoEsquina(l, ETAPA5_LOTES_PLANO, etapaPlanoCfg().dim || PLANO_SULLANA5_DIM) === 'izq'
+      ? ['esquina-14','esquina-15','esquina-16','esquina-17']
+      : ['esquina-10','esquina-11','esquina-12','esquina-13'];
+  } else if (v.indexOf('parque') >= 0){ lista = ['parque-9','parque-10','parque-11','parque-12'];
+  } else if (v.indexOf('pasaje') >= 0){ lista = ['pasaje-10','pasaje-11','pasaje-12','pasaje-13','pasaje-14'];
+  } else if (v.indexOf('calle') >= 0 || v.indexOf('avenida') >= 0 || v.indexOf('carretera') >= 0){ lista = ['calle-9','calle-10','calle-11'];
   } else return '';
   var h = 0, k = String((l && l.m) || '')+'|'+String((l && l.l) || '');
   for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 9973;
